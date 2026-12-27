@@ -82,6 +82,11 @@ input.sv-toggle { margin:0; opacity:.62; cursor:not-allowed }
 #qr { image-rendering:pixelated; width:100%; height:auto }
 #qr-placeholder { margin:0; padding:16px; color:#374456; text-align:center }
 #pairing-help { text-align:center; margin:0 }
+.typed { box-sizing:border-box; width:100%; padding:12px; border:1px solid #2a303a; border-radius:12px; display:grid; justify-items:center; gap:4px; text-align:center }
+.typed[hidden] { display:none }
+.typed .hint { margin:0 }
+.typed b { color:#7dd3fc; overflow-wrap:anywhere }
+.typed strong { font-size:24px; letter-spacing:.08em }
 #pair,.qr-timer,progress { width:100% }
 .qr-timer div { justify-content:space-between }
 output { font:600 13px var(--sv-number); color:var(--sv-accent) }

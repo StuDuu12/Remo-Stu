@@ -195,6 +195,8 @@ type desktopState struct {
 	QR                 string                       `json:"qr"`
 	QRSeconds          int                          `json:"qrSeconds,omitempty"`
 	QRExpired          bool                         `json:"qrExpired,omitempty"`
+	TypedAddress       string                       `json:"typedAddress,omitempty"`
+	TypedCode          string                       `json:"typedCode,omitempty"`
 	Keyboard           KeyboardStatus               `json:"keyboard"`
 	CanEnable          bool                         `json:"canEnable"`
 	OutputLanguage     translation.Language         `json:"outputLanguage"`
@@ -240,6 +242,9 @@ func (c *controller) state(w http.ResponseWriter, _ *http.Request) {
 		if remaining > 0 {
 			result.QR = c.qr
 			result.QRSeconds = int((remaining + time.Second - 1) / time.Second)
+			if c.phone != nil {
+				result.TypedAddress, result.TypedCode = c.phone.TypedPairing()
+			}
 		} else {
 			result.QRExpired = true
 		}
