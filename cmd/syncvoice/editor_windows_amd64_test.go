@@ -41,7 +41,15 @@ func TestWindowsEditorWorkerStartsAndRejectsUnknownInsertions(t *testing.T) {
 	t.Cleanup(tracker.Close)
 	tracker.mu.Lock()
 	defer tracker.mu.Unlock()
-	if reply := tracker.request(map[string]any{"command": "ping"}); reply.Status != "ready" {
+	// PowerShell can take longer than one request may wait on a busy computer.
+	// That stopped the release of v1.0.1. The next request starts it again.
+	var reply editorReply
+	for range 4 {
+		if reply = tracker.request(map[string]any{"command": "ping"}); reply.Status == "ready" {
+			break
+		}
+	}
+	if reply.Status != "ready" {
 		t.Fatalf("PowerShell UI Automation worker did not start: %+v", reply)
 	}
 	if reply := tracker.request(map[string]any{"command": "select", "id": "unknown"}); reply.Status != "changed" {
