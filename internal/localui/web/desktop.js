@@ -117,6 +117,8 @@ const language = pageLanguage({
     "Dùng camera điện thoại quét mã. Mỗi mã dùng một lần trong hai phút.",
     "Scan the code with your phone camera. Each code can be used once within two minutes.",
   ],
+  typedOpen: ["Không quét được? Gõ địa chỉ này vào trình duyệt trên điện thoại", "Can’t scan? Type this address into the browser on the phone"],
+  typedEnter: ["rồi nhập mã", "then enter the code"],
   nextQR: ["Bấm Tạo mã QR để ghép đôi điện thoại tiếp theo.", "Click Create QR code to pair another phone."],
   connectNetwork: [
     "Kết nối máy tính vào mạng nội bộ rồi bấm Tạo mã QR.",
@@ -270,6 +272,9 @@ function render(state) {
     qrProgress.value = seconds;
     qrTime.textContent = Math.floor(seconds / 60) + ":" + String(seconds % 60).padStart(2, "0");
   }
+  document.querySelector("#typed").hidden = !state.typedCode;
+  document.querySelector("#typed-address").textContent = state.typedAddress || "";
+  document.querySelector("#typed-code").textContent = state.typedCode ? state.typedCode.slice(0, 3) + " " + state.typedCode.slice(3) : "";
   pair.textContent = language.text(!options.length ? "checkNetwork" : state.qr || state.qrExpired ? "newQR" : "createQR");
   help.textContent = language.text(state.qr ? "scanQR" : options.length ? "nextQR" : "connectNetwork");
 

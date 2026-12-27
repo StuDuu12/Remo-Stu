@@ -70,8 +70,8 @@
         <li data-text="pairStepLink">Tap the link to connect.</li>
       </ol>
       <form id="pair-confirm" hidden>
-        <label for="pair-confirm-code" data-text="pairConfirmLabel">6-digit code</label>
-        <input id="pair-confirm-code" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="7" required>
+        <label id="pair-confirm-label" for="pair-confirm-code">6-digit code</label>
+        <input id="pair-confirm-code" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="7" aria-describedby="pair-confirm-error" required>
         <button class="reconnect" type="submit" data-text="pairConfirmSend">Confirm</button>
         <p id="pair-confirm-error" class="message" role="status"></p>
       </form>

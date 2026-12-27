@@ -561,7 +561,7 @@ test("a phone repeats the number from the PC to finish pairing", async () => {
   phone["pair-confirm"].dispatch("submit");
   await settle();
   assert.equal(claims.length, 4);
-  assert.equal(claims[3].confirm, "654 321");
+  assert.equal(claims[3].confirm, "654321");
   assert.ok(claims.every(claim => claim.token === claims[0].token && claim.code === "c".repeat(22)));
   assert.equal(phone["pair-confirm"].hidden, true);
   assert.equal(storage.get("syncvoice-session"), claims[0].token);
@@ -3328,6 +3328,73 @@ test("installed iPhone web app offers the browser address in portrait and can pa
   phone.window.dispatch("resize");
   assert.equal(phone["phone-browser-address"].hidden, false);
   assert.equal(phone["phone-address"].value, "http://192.168.1.90:32145/");
+});
+
+const enter = async (phone, digits) => {
+  phone["pair-confirm-code"].value = digits;
+  phone["pair-confirm"].dispatch("submit");
+  await settle();
+};
+
+test("a phone that opened the address by hand pairs with the six digits", async () => {
+  const claims = [], storage = new Map();
+  const answers = [
+    [{ error: "pair_code_wrong", left: 4 }, 403], "offline", [{ error: "pair_expired" }, 410],
+    [{ name: "PC", device: "Android", next: 1, remembered: true }, 200],
+  ];
+  const phone = loadPhone(async (path, request) => {
+    if (path === "/api/session") return response({ error: "unauthorized" }, 401);
+    if (path !== "/api/pair") return response({});
+    claims.push(JSON.parse(request.body));
+    const answer = answers.shift();
+    if (answer === "offline") throw new Error("offline");
+    return response(...answer);
+  }, storage, new Map(), { userAgent: "Android" });
+  await phone.ready;
+  assert.equal(phone.connection.dataset.state, "");
+  assert.equal(phone["pair-confirm"].hidden, false);
+  assert.match(phone["pair-confirm-label"].textContent, /Không quét được/);
+  await enter(phone, "12 34");
+  assert.equal(claims.length, 0);
+  for (const [digits, problem] of [["111 111", /Còn 4 lần/], ["222222", /Wi-Fi/], ["333333", /không còn dùng được/]]) {
+    await enter(phone, digits);
+    assert.match(phone["pair-confirm-error"].textContent, problem);
+    assert.equal(phone["pair-confirm"].hidden, false);
+    // After a lost answer the phone keeps its token, because the PC may have accepted it.
+    assert.equal(Boolean(storage.get("syncvoice-session")), digits === "222222");
+  }
+  await enter(phone, "482 913");
+  assert.deepEqual(claims.map(claim => claim.code), ["111111", "222222", "333333", "482913"]);
+  assert.equal(phone.connection.dataset.state, "ready");
+  assert.equal(phone["pair-confirm"].hidden, true);
+  assert.equal(phone["pair-confirm-error"].textContent, "");
+  assert.equal(storage.get("syncvoice-session"), claims[3].token);
+});
+
+test("typed digits still lead to the confirmation when the PC asks for it", async () => {
+  const claims = [];
+  const phone = loadPhone(async (path, request) => {
+    if (path !== "/api/pair") return response({});
+    claims.push(JSON.parse(request.body));
+    return claims.length === 1 ? response({ confirm: true }, 202) : response({ name: "PC", device: "Android", next: 1 });
+  }, new Map(), new Map(), { userAgent: "Android" });
+  await phone.ready;
+  await enter(phone, "482913");
+  assert.equal(phone["connection-title"].textContent, "Nhập mã xác nhận");
+  await enter(phone, "654321");
+  assert.deepEqual(claims.map(claim => [claim.code, claim.confirm]), [["482913", undefined], ["482913", "654321"]]);
+  assert.equal(claims[0].token, claims[1].token);
+  assert.equal(phone.connection.dataset.state, "ready");
+});
+
+test("an address typed by hand moves to the PC's name before it asks for digits", async () => {
+  const moved = [];
+  const phone = loadPhone(() => response(addresses), new Map(), new Map(), { userAgent: "iPhone", moved });
+  await phone.ready;
+  assert.deepEqual(moved, [addresses.name + "/"]);
+  const icon = [];
+  await loadPhone(() => response(addresses), new Map(), new Map(), { userAgent: "iPhone", standalone: true, moved: icon }).ready;
+  assert.deepEqual(icon, [], "a Home Screen icon left its own address");
 });
 
 const addresses = { name: "http://syncvoice-0123456789abcdef.local:32145", direct: "http://192.168.1.90:32145" };

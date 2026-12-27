@@ -62,6 +62,8 @@ The phone needs Safari with iOS 15.4 or later (iPhone 6s and newer), or a curren
 
 Each QR code works once and expires after two minutes. Choose **New code** to create another one.
 
+**The phone cannot scan?** Type the address below the QR code, such as `192.168.1.12:47745`, into the browser on the phone and enter the 6-digit code shown with it. If the browser opens a search or an error, put `http://` in front of the address. The code ends together with the QR code. After 5 wrong tries it stops working until you create a new one.
+
 For an extra check, turn on **Settings → Confirm a 6-digit code when pairing**. After the scan, the phone asks for a code that only the PC shows.
 
 **Pairing a phone that needs less?** Choose what it may do above the QR code:

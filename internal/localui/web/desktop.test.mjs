@@ -79,8 +79,8 @@ function loadDesktop(update, authorized = true, savedLanguage = "vi") {
   const settle = () => new Promise(setImmediate);
   return {
     elements, calls, ready: settle(),
-    async next(update) {
-      state = desktopState(update);
+    async next(update, more) {
+      state = { ...desktopState(update), ...more };
       poll();
       await settle();
     },
@@ -198,4 +198,18 @@ test("all local panel labels have both languages and unsupported controls remain
   assert.equal(page.elements.charging.disabled, true);
   assert.equal(page.elements.brightness.disabled, true);
   assert.equal(markup.includes("style="), false);
+});
+
+test("the address and digits for a phone that cannot scan show only while they work", async () => {
+  const page = loadDesktop();
+  await page.ready;
+  const el = page.elements;
+  assert.equal(el.typed.hidden, true);
+  await page.next(undefined, { typedAddress: "192.168.1.90:47745", typedCode: "048213" });
+  assert.equal(el.typed.hidden, false);
+  assert.equal(el["typed-address"].textContent, "192.168.1.90:47745");
+  assert.equal(el["typed-code"].textContent, "048 213");
+  await page.next();
+  assert.equal(el.typed.hidden, true);
+  assert.equal(el["typed-code"].textContent, "");
 });

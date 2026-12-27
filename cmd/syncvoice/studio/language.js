@@ -91,6 +91,8 @@ const studioEnglishLabels = {
   "Quyền cho mã này": "Access for this code",
   "Chỉ gửi nhận tệp": "Files only",
   "Chỉ xem Tổng quan": "Overview only",
+  "Không quét được? Gõ địa chỉ này vào trình duyệt trên điện thoại": "Can’t scan? Type this address into the browser on the phone",
+  "rồi nhập mã": "then enter the code",
   "Trackpad và nhạc": "Trackpad & music",
   "Xem Tổng quan, sửa được lịch và danh sách coin. Không gõ chữ, điều khiển hay gửi tệp.": "Shows the Overview and can change the calendar and the coin list. No typing, control or files.",
   "Di chuột và điều khiển nhạc. Muốn xem màn hình phải hỏi trên PC. Không gõ chữ, mở ứng dụng, gửi tệp hay tắt máy.": "Moves the pointer and controls music. Viewing the screen asks on the PC first. No typing, apps, files or shutdown.",

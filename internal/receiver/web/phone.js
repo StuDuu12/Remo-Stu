@@ -18,11 +18,13 @@ const appPairOrigin = document.querySelector("#app-pair-origin");
 let appPairIssue = "";
 let appPairAttempt;
 const pairConfirm = document.querySelector("#pair-confirm");
+const pairConfirmLabel = document.querySelector("#pair-confirm-label");
 const pairConfirmCode = document.querySelector("#pair-confirm-code");
 const pairConfirmError = document.querySelector("#pair-confirm-error");
 // The pairing that waits for the number shown on the PC.
 let pairWaiting;
 let pairWrong = 0;
+let pairProblem = "";
 const pairedDevices = document.querySelector("#paired-devices");
 const pairedComputer = document.querySelector("#paired-computer");
 const pairedPhone = document.querySelector("#paired-phone");
@@ -173,6 +175,8 @@ const language = pageLanguage({
   pairConfirm: ["Nhập mã xác nhận", "Enter the confirmation code"],
   pairConfirmDetail: ["Nhập mã 6 số đang hiện trong StatHop trên máy tính.", "Enter the 6-digit code that StatHop shows on the computer."],
   pairConfirmLabel: ["Mã 6 số", "6-digit code"],
+  pairTypedLabel: ["Không quét được? Nhập mã 6 số hiện cùng mã QR", "Can’t scan? Enter the 6-digit code shown with the QR code"],
+  pairTypedExpired: ["Mã này không còn dùng được. Hãy tạo mã mới trên máy tính.", "This code no longer works. Create a new one on the computer."],
   pairConfirmSend: ["Xác nhận", "Confirm"],
   pairConfirmWrong: ["Mã chưa đúng. Còn {left} lần thử.", "That code is not right. Tries left: {left}."],
   pairConfirmNetwork: ["Chưa gửi được mã. Kiểm tra Wi-Fi rồi thử lại.", "Could not send the code. Check your Wi-Fi and try again."],
@@ -299,6 +303,7 @@ let firstPairWelcome = false;
 let submittedPreview = "";
 let connectionCheck = null;
 let movingToName = false;
+let nameTried = false;
 let sending = false;
 let composing = false;
 let connectionKey = "connecting";
@@ -1161,7 +1166,8 @@ function renderConnection() {
   appPairOrigin.textContent = location.origin;
   pairingSteps.hidden = connectionKey !== "pairRequired" || appNeedsPairing;
   appPair.hidden = !appNeedsPairing;
-  pairConfirm.hidden = !confirming;
+  pairConfirm.hidden = !confirming && connectionKey !== "pairRequired" && !rescan;
+  pairConfirmLabel.textContent = language.text(confirming ? "pairConfirmLabel" : "pairTypedLabel");
   pairedDevices.hidden = !firstPairWelcome;
   pairedComputer.textContent = computer;
   pairedPhone.textContent = device;
@@ -1310,15 +1316,19 @@ function showAppPairIssue(key = "") {
   appPairError.textContent = key ? language.text(key) : "";
 }
 
-function showPairWrong(left) {
+function showPairWrong(left, key = left ? "pairConfirmWrong" : "") {
   pairWrong = left;
-  pairConfirmError.textContent = left ? language.text("pairConfirmWrong").replace("{left}", left) : "";
+  pairProblem = key;
+  pairConfirmError.textContent = key ? language.text(key).replace("{left}", left) : "";
 }
 
+// The form takes the number that confirms a scan, or the digits next to the QR
+// code on a phone that opened this address by hand.
 async function sendPairCode() {
-  if (!pairWaiting || connectionCheck || !/^\d{3} ?\d{3}$/.test(pairConfirmCode.value.trim())) return;
-  const attempt = pairWaiting;
-  await connect(true, attempt.appPairCode, pairConfirmCode.value.trim());
+  const digits = pairConfirmCode.value.replaceAll(" ", "");
+  if (pairConfirm.hidden || connectionCheck || !/^\d{6}$/.test(digits)) return;
+  if (pairWaiting) await connect(true, pairWaiting.appPairCode, digits);
+  else await connect(true, "", "", digits);
 }
 
 const numericAddress = /^http:\/\/\d+(\.\d+){3}(:\d+)?$/;
@@ -1352,7 +1362,7 @@ async function moveToName() {
   return true;
 }
 
-async function connect(interactive = false, appPairCode = "", digits = "") {
+async function connect(interactive = false, appPairCode = "", digits = "", typedCode = "") {
   if (connectionCheck || movingToName || sending || (awaitingReconnect && !interactive)) return false;
   if (pairWaiting && !digits) {
     if (!interactive) return false;
@@ -1364,8 +1374,8 @@ async function connect(interactive = false, appPairCode = "", digits = "") {
   if (interactive && (connectionKey === "offline" || connectionKey === "resumeRequired")) showConnection("reconnecting", "", true);
   renderForm();
   try {
-    const code = pairWaiting?.code || appPairCode || location.hash.slice(1);
-    const hasCode = /^[A-Za-z0-9_-]{22}$/.test(code);
+    const code = pairWaiting?.code || appPairCode || typedCode || location.hash.slice(1);
+    const hasCode = Boolean(pairWaiting || typedCode) || /^[A-Za-z0-9_-]{22}$/.test(code);
     let pairedByQR = false;
     // A link explicitly pasted into the installed app must be tried, not
     // discarded behind an old session check that can fail while reconnecting.
@@ -1373,7 +1383,7 @@ async function connect(interactive = false, appPairCode = "", digits = "") {
     if (connectionCheck !== check) return;
     if (!result || result.status === 401) {
       if (!appPairCode && !pairWaiting) forgetSession();
-      if (hasCode && !appPairCode && !pairWaiting && await moveToName()) return false;
+      if (hasCode && !appPairCode && !typedCode && !pairWaiting && await moveToName()) return false;
       if (connectionCheck !== check) return false;
       if (hasCode) {
         const rememberKey = rememberedPhone.pairingKey();
@@ -1385,6 +1395,12 @@ async function connect(interactive = false, appPairCode = "", digits = "") {
         if (digits) claim.confirm = digits;
         result = await request("/api/pair", claim, check);
         if (connectionCheck !== check) return false;
+        if (typedCode && result.status === 403 && result.data.error === "pair_code_wrong") {
+          saveToken("");
+          pairConfirmCode.value = "";
+          showPairWrong(result.data.left);
+          return false;
+        }
         if (result.status === 202 || result.status === 403 && result.data.error === "pair_code_wrong") {
           pairWaiting = { code, token: pairToken, appPairCode };
           showPairWrong(result.status === 403 ? result.data.left : 0);
@@ -1421,6 +1437,13 @@ async function connect(interactive = false, appPairCode = "", digits = "") {
         }
         if (result?.status === 401 && result.data.error === "device_unknown") rememberedPhone.clear();
         if (!result || result.status === 401 || result.status === 404) {
+          // Somebody typed the IP address. The name may know this phone already.
+          // A Home Screen icon cannot leave its own address.
+          if (!nameTried && !presentation.inApp()) {
+            nameTried = true;
+            if (await moveToName()) return false;
+            if (connectionCheck !== check) return false;
+          }
           showConnection("pairRequired", "");
           return;
         }
@@ -1433,6 +1456,12 @@ async function connect(interactive = false, appPairCode = "", digits = "") {
         showAppPairIssue("appPairExpired");
       }
       forgetSession();
+      if (typedCode) {
+        pairConfirmCode.value = "";
+        showPairWrong(0, "pairTypedExpired");
+        showConnection("pairRequired", "");
+        return false;
+      }
       showConnection("qrExpired", "error");
       return false;
     }
@@ -1455,6 +1484,7 @@ async function connect(interactive = false, appPairCode = "", digits = "") {
     images.update(sessionDetails.images, sessionDetails.documents);
     scanner.update(sessionDetails.documents?.maxBytes, sessionDetails.scanText);
     showConnection("connected", "ready");
+    if (typedCode) pairConfirmCode.value = "";
     if (appPairCode) {
       appPairAttempt = undefined;
       appPairLink.value = "";
@@ -1472,8 +1502,13 @@ async function connect(interactive = false, appPairCode = "", digits = "") {
     if (connectionCheck === check) {
       if (pairWaiting) {
         // Keep the number field: the pairing is still open on the PC.
-        pairConfirmError.textContent = language.text("pairConfirmNetwork");
+        showPairWrong(0, "pairConfirmNetwork");
         showConnection("pairConfirm", "");
+        return false;
+      }
+      if (typedCode) {
+        showPairWrong(0, "pairConfirmNetwork");
+        showConnection("pairRequired", "");
         return false;
       }
       if (appPairCode) showAppPairIssue("appPairNetwork");
@@ -1679,7 +1714,7 @@ language.onChange(() => {
   renderMessage();
   shareStatus.textContent = language.text(shareStatusKey);
   if (appPairIssue) showAppPairIssue(appPairIssue);
-  showPairWrong(pairWrong);
+  showPairWrong(pairWrong, pairProblem);
   renderVocabularyStatus();
 });
 dashboard.recolor();

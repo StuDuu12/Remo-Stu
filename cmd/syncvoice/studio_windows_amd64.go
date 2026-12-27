@@ -444,6 +444,7 @@ type studioState struct {
 	Page, Name, Version      string
 	English, Startup         bool
 	PairProfile              string
+	TypedAddress, TypedCode  string
 	PairDigits, PairDevice   string
 	Options                  desktopOptions
 	Locked, Unlocking        bool
@@ -523,6 +524,9 @@ func (s *studioView) refresh() {
 	if d.qr != nil && time.Now().Before(d.expires) {
 		state.QR = s.qr
 		state.Expires = d.expires.UnixMilli()
+		if d.server != nil {
+			state.TypedAddress, state.TypedCode = d.server.TypedPairing()
+		}
 	}
 	state.ShutdownIn = d.remoteMedia.shutdownIn().Milliseconds()
 	remotePhones := make(map[string]studioRemotePhone)

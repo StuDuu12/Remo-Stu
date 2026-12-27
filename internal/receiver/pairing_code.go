@@ -1,9 +1,6 @@
 package receiver
 
 import (
-	"crypto/rand"
-	"fmt"
-	"math/big"
 	"net/http"
 	"strings"
 	"time"
@@ -24,6 +21,7 @@ type PairingCode struct {
 
 type pendingPairing struct {
 	code, token string
+	typed       string // what the phone may repeat instead of the code
 	digits      string
 	tries       int
 	access      Access
@@ -48,10 +46,7 @@ func (s *Server) confirmPairingLocked(code, token, userAgent, digits string) (in
 		}
 		p.tries--
 		if p.tries > 0 {
-			return http.StatusForbidden, struct {
-				Error string `json:"error"`
-				Left  int    `json:"left"`
-			}{"pair_code_wrong", p.tries}
+			return http.StatusForbidden, wrongDigits{"pair_code_wrong", p.tries}
 		}
 		s.endConfirmLocked()
 		s.log().Warn("pairing refused", "reason", "wrong number")
@@ -65,8 +60,7 @@ func (s *Server) confirmPairingLocked(code, token, userAgent, digits string) (in
 	// The QR code is used up, so a second phone cannot join or see a new number.
 	s.code = ""
 	s.endConfirmLocked()
-	number, _ := rand.Int(rand.Reader, big.NewInt(1_000_000))
-	p := &pendingPairing{code: code, token: token, digits: fmt.Sprintf("%06d", number), tries: pairingCodeTries,
+	p := &pendingPairing{code: code, typed: s.typed, token: token, digits: sixDigits(), tries: pairingCodeTries,
 		access: s.pairAccess, lifetime: s.pairLifetime, deadline: now.Add(PairingLifetime)}
 	p.timer = time.AfterFunc(PairingLifetime, func() {
 		s.mu.Lock()

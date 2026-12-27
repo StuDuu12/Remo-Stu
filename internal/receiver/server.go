@@ -175,6 +175,8 @@ type Server struct {
 	mu           sync.Mutex
 	closed       bool
 	code         string
+	typed        string // digits that stand for code on a phone that cannot scan
+	typedTries   int
 	confirming   *pendingPairing
 	pairAccess   Access
 	pairLifetime time.Duration
@@ -430,6 +432,7 @@ func (s *Server) NewPairingFor(rights Access, lifetime time.Duration) (url strin
 	rand.Read(random[:])
 	s.code = base64.RawURLEncoding.EncodeToString(random[:])
 	s.deadline = time.Now().Add(PairingLifetime)
+	s.typed, s.typedTries = sixDigits(), typedTries
 	// Put the code in the fragment so the initial page request doesn't carry it.
 	return s.direct() + "/#" + s.code, s.deadline
 }
@@ -626,6 +629,15 @@ func (s *Server) pair(w http.ResponseWriter, r *http.Request) {
 		}
 	}
 	s.mu.Lock()
+	if len(input.Code) == typedDigits {
+		code, status, answer := s.typedPairingLocked(input.Code, input.Token)
+		if status != 0 {
+			s.mu.Unlock()
+			writeJSON(w, status, answer)
+			return
+		}
+		input.Code = code
+	}
 	if status, answer := s.confirmPairingLocked(input.Code, input.Token, r.UserAgent(), input.Confirm); status != 0 {
 		s.mu.Unlock()
 		writeJSON(w, status, answer)
