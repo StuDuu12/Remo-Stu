@@ -7,8 +7,10 @@ import (
 	"encoding/base64"
 	"fmt"
 	"net/http"
+	"net/netip"
 	"os"
 	"path/filepath"
+	"slices"
 	"strings"
 	"testing"
 	"time"
@@ -51,6 +53,60 @@ func fullServer(t *testing.T) (*Server, *RememberedPhones, string) {
 		Media:     MediaOptions{Playback: func(MediaAction) bool { return true }, Apps: func() []MediaApp { return nil }, Launch: func(string) MediaLaunchResult { return MediaLaunchRequested }},
 		Dashboard: func() overview.PhoneDashboard { return overview.PhoneDashboard{} }}
 	return s, store, path
+}
+
+func TestNarrowPairingProfilesAreRememberedWithTheirLimits(t *testing.T) {
+	capabilities := []string{"input", "trackpad", "media", "dashboard", "images", "documents", "inbox", "textClipboard"}
+	for _, tc := range []struct {
+		access Access
+		name   string
+		allows []string
+	}{
+		{ViewDashboard, "view", []string{"dashboard"}},
+		{PointerAndMedia, "remote", []string{"trackpad", "media"}},
+	} {
+		s, store, _ := fullServer(t)
+		token := testToken('n')
+		if session := pairWithKey(t, s, tc.access, token, newPhoneKey(t)); !session.Remembered {
+			t.Errorf("%s: the phone was not remembered", tc.name)
+		}
+		if phones := store.Phones(); len(phones) != 1 || phones[0].Access != tc.access || tc.access.String() != tc.name {
+			t.Errorf("%s: saved %+v as %s", tc.name, phones, tc.access)
+		}
+		info := decodeJSON[map[string]any](t, request(s, "GET", "/api/session", token, ""))
+		for _, capability := range capabilities {
+			offered := info[capability] != nil && info[capability] != false
+			if offered != slices.Contains(tc.allows, capability) {
+				t.Errorf("%s: %s offered = %v", tc.name, capability, offered)
+			}
+		}
+		if response := request(s, "POST", "/api/send", token, `{"sequence":1,"text":"xin chào"}`); response.Code != http.StatusForbidden {
+			t.Errorf("%s: typing answered %d", tc.name, response.Code)
+		}
+	}
+	for _, action := range []MediaAction{MediaSystemLock, MediaSystemShutdown, MediaLaunchApp} {
+		if PointerAndMedia.Has(mediaActionAccess(action)) {
+			t.Errorf("trackpad and music allow %s", action)
+		}
+	}
+}
+
+// Only the caller knows that an address belongs to Tailscale.
+func TestListenerAcceptsATailscaleAddressOnlyWhenMarked(t *testing.T) {
+	refused := func(ip string, options SendOptions) bool {
+		s, err := Listen(netip.MustParseAddr(ip), "PC", nil, nil, options)
+		if err == nil {
+			s.Close()
+		}
+		return err != nil && strings.Contains(err.Error(), "requires a private")
+	}
+	if !refused("100.104.45.3", SendOptions{}) || !refused("203.0.113.9", SendOptions{Tailnet: true}) {
+		t.Fatal("the listener accepted an address from the internet")
+	}
+	// This computer does not have the address, so opening the port fails later.
+	if refused("100.104.45.3", SendOptions{Tailnet: true}) {
+		t.Fatal("the listener refused a Tailscale address")
+	}
 }
 
 func TestFilesOnlyPairingLimitsAndDoesNotRememberAPhone(t *testing.T) {

@@ -24,6 +24,9 @@ const (
 	// this way is not remembered after its session ends.
 	FilesOnly           = ReceiveFiles | SendFiles
 	RemoteControlAccess = UsePointer | UseMedia | OpenApps
+	// PointerAndMedia moves the pointer and controls music. It cannot type,
+	// open apps, send files or shut down the PC.
+	PointerAndMedia = UsePointer | UseMedia
 )
 
 const SessionLifetime = 8 * time.Hour
@@ -44,6 +47,10 @@ func (a Access) String() string {
 		return "full"
 	case FilesOnly:
 		return "files"
+	case ViewDashboard:
+		return "view"
+	case PointerAndMedia:
+		return "remote"
 	case 0:
 		return "none"
 	default:

@@ -81,7 +81,7 @@ type desktop struct {
 	networkLabel        *walk.Label
 	useLocalCertificate bool
 	nextLifetime        time.Duration
-	pairFilesOnly       bool
+	pairProfile         string // the ID of a pairProfile, or "" for full access
 	newCodeButton       *walk.PushButton
 	networkChoice       *walk.ComboBox
 	outputChoice        *walk.ComboBox
@@ -498,8 +498,8 @@ func (d *desktop) reloadNetworks() {
 		onlyInternet := localnet.OnlyInternet()
 		d.logger().Warn("no local network", "onlyInternet", onlyInternet, "error", err)
 		if onlyInternet {
-			d.setStatus("Không tạo được mã QR vì máy này chỉ có địa chỉ Internet, như VPS hoặc máy chủ thuê. Máy tính và điện thoại phải cùng mạng Wi-Fi hoặc LAN.",
-				"No QR code, because this PC only has an internet address, like a VPS or a rented server. The PC and the phone must be on the same Wi-Fi or local network.")
+			d.setStatus("Không tạo được mã QR vì máy này chỉ có địa chỉ Internet, như VPS hoặc máy chủ thuê. Hãy cài Tailscale trên máy này và trên điện thoại, rồi tạo mã mới.",
+				"No QR code, because this PC only has an internet address, like a VPS or a rented server. Install Tailscale on this PC and on the phone, then create a new code.")
 			return
 		}
 		d.setStatus("Máy tính chưa vào mạng nội bộ. Hãy kết nối Wi-Fi hoặc mạng dây rồi tạo mã mới.",
@@ -532,19 +532,42 @@ func (d *desktop) setNetworks(networks []localnet.Candidate, selected netip.Addr
 	d.refreshing = false
 }
 
+// pairProfiles are the narrow rights that a phone can get from a QR code.
+var pairProfiles = []struct {
+	id     string
+	access receiver.Access
+	vi, en string
+}{
+	{"view", receiver.ViewDashboard, "Chỉ xem Tổng quan", "Overview only"},
+	{"remote", receiver.PointerAndMedia, "Trackpad và nhạc", "Trackpad & music"},
+	{"files", receiver.FilesOnly, "Chỉ gửi nhận tệp", "Files only"},
+}
+
 func (d *desktop) pairingAccess() receiver.Access {
-	if d.pairFilesOnly {
-		return receiver.FilesOnly
+	for _, profile := range pairProfiles {
+		if profile.id == d.pairProfile {
+			return profile.access
+		}
 	}
 	return receiver.DefaultAccess
 }
 
-// setPairFilesOnly applies to the next code, so a visible code is replaced.
-func (d *desktop) setPairFilesOnly(filesOnly bool) {
-	if d.pairFilesOnly == filesOnly {
+// profileName is empty for rights that no profile has.
+func (d *desktop) profileName(access receiver.Access) string {
+	for _, profile := range pairProfiles {
+		if profile.access == access {
+			return d.text(profile.vi, profile.en)
+		}
+	}
+	return ""
+}
+
+// setPairProfile applies to the next code, so a visible code is replaced.
+func (d *desktop) setPairProfile(id string) {
+	if d.pairProfile == id {
 		return
 	}
-	d.pairFilesOnly = filesOnly
+	d.pairProfile = id
 	if d.qr != nil {
 		d.showQR()
 	}
