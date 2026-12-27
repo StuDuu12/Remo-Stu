@@ -64,11 +64,20 @@ Each QR code works once and expires after two minutes. Choose **New code** to cr
 
 For an extra check, turn on **Settings → Confirm a 6-digit code when pairing**. After the scan, the phone asks for a code that only the PC shows.
 
-**Lending access to someone else?** Choose **Files only** above the QR code. That phone can send and receive files, but it cannot type, control the PC or see your Overview, and it is not remembered.
+**Pairing a phone that needs less?** Choose what it may do above the QR code:
+
+| Access | What the phone can do |
+| --- | --- |
+| **Full access** | Everything: typing, control, Overview and files. |
+| **Overview only** | See the Overview, the calendar and coin prices, and change the calendar and the coin list. |
+| **Trackpad & music** | Move the pointer and control music. Viewing the screen asks on the PC first. |
+| **Files only** | Send and receive files. For someone else's phone: StatHop does not remember it. |
+
+You can change the access of a paired phone or disconnect it at any time on the PC.
 
 ### Open it again later
 
-StatHop remembers a phone paired with full access. Bookmark the page in your phone's browser and open the bookmark when both devices are on the same network.
+StatHop remembers a paired phone, except one with **Files only**. Bookmark the page in your phone's browser and open the bookmark when both devices are on the same network.
 
 The QR code opens the computer's IP address, so it works on every phone. iPhones and most phones with Android 12 or later then move to the computer's `.local` name, and their bookmark keeps working when the router gives the computer another IP address. Other phones stay on the IP address. If their bookmark stops opening, scan a new QR code.
 
@@ -265,11 +274,23 @@ A blue border and a bar with **Stop** stay on the PC screen while a phone is vie
 
 **Phone microphone (experimental).** The companion app can stream the phone's microphone to Windows. It needs [VB-CABLE](https://vb-audio.com/Cable/) on the PC and a companion app that you build from [`mobile`](https://github.com/qthanhfc/StatHop/tree/main/mobile).
 
+## Use StatHop with Tailscale
+
+[Tailscale](https://tailscale.com) puts your own devices in one private network, wherever they are. With it, StatHop works from another network and on a VPS or rented server. This needs StatHop on Windows or Linux.
+
+1. Install Tailscale on the computer and on the phone, and sign in with the same account.
+2. If the computer has no local network, StatHop uses Tailscale by itself. Otherwise open **Devices → Advanced** and choose **Tailscale** under the local network. On Linux, choose the network on the StatHop page.
+3. Scan the QR code while Tailscale is on in the phone.
+
+The bookmark then works at home and away, as long as Tailscale is on in both devices. StatHop listens on one network at a time, so phones without Tailscale cannot connect while it is chosen. Every device in your Tailscale network can open the StatHop page, but only paired phones can use it.
+
+StatHop does not open itself to the internet. Do not forward its port on your router.
+
 ## Block ads on Windows
 
-StatHop includes a DNS filter for known advertising domains. **It starts by default** when StatHop opens and a network is available, and Windows may ask for permission to change DNS.
+StatHop includes a DNS filter for known advertising domains. **It is off until you turn it on**, because it changes the DNS settings of the PC. If you used StatHop before v1.0.3, your setting stays as it was.
 
-Go to **Settings → Ad filtering → DNS ad blocking** to turn it off, pause it for 15 minutes or allow specific domains. Turning it off restores your previous DNS settings.
+Go to **Settings → Ad filtering → DNS ad blocking** to turn it on. Windows asks for permission to change DNS, and from then on the filter starts together with StatHop. In the same place you can pause it for 15 minutes, allow specific domains or turn it off, which restores your previous DNS settings.
 
 From the same section you can also:
 
@@ -306,7 +327,7 @@ Download the archive for your computer from the [latest release](https://github.
 | Problem | What to try |
 | --- | --- |
 | The page opens but no button works | The browser is too old. iPhone 6, 6 Plus and older stop at iOS 12 and cannot run StatHop. Update iOS on a newer iPhone, or update Chrome on Android. |
-| StatHop shows no QR code | The PC needs an address in a local network. A VPS or rented server usually has only an internet address, so StatHop cannot pair there. If StatHop says that port 47745 is in use, quit StatHop in the other Windows session. |
+| StatHop shows no QR code | The PC needs an address in a local network. A VPS or rented server usually has only an internet address, so it needs [Tailscale](#use-stathop-with-tailscale). If StatHop says that port 47745 is in use, quit StatHop in the other Windows session. |
 | The phone cannot open the page | Check that StatHop is running and both devices are on the same network. Guest Wi-Fi often blocks devices from reaching each other. |
 | The bookmark no longer connects | Open **Settings → Remembered phones** and switch the QR address to IP. Scan a new code and replace the bookmark. |
 | The window only says that StatHop couldn't open | Install the [Microsoft Edge WebView2 Runtime](https://developer.microsoft.com/microsoft-edge/webview2/), then quit StatHop from the tray and open it again. |
