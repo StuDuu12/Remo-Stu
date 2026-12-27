@@ -7,7 +7,7 @@ export const site = {
   updated: "2026-12-27",
   // The page asks GitHub for the newest numbers. These are used until it answers, or if it does not.
   stars: 25,
-  release: { tag: "v1.0.2", mb: 16 },
+  release: { tag: "v1.0.3", mb: 16 },
 };
 
 const repo = site.repo;
@@ -185,11 +185,11 @@ export const en = {
       ["Do I need to install an app on my phone?", "No. The phone opens StatHop in its browser: Safari on iPhone (iOS 15.4 or later) or a current browser on Android. Only the experimental phone microphone needs a companion app, which you build yourself."],
       ["Which AI limits can StatHop show?", "StatHop shows the remaining 5-hour and weekly limits of Claude, Codex and Antigravity when their app or command-line tool is signed in on your PC. You can add up to 12 more sources with an OpenRouter key, a JSON API or a local JSON file."],
       ["Does StatHop work on Mac and Linux?", "Partly. On macOS 13 or later and on Linux you can type text from the phone and receive photos and documents. The dashboard, calendar, alerts, trackpad and screen view need Windows 10 or 11."],
-      ["Do the phone and the computer have to be on the same Wi-Fi?", "Yes. Both must be on the same Wi-Fi or router. Guest Wi-Fi often stops devices from reaching each other, so use your main network."],
+      ["Do the phone and the computer have to be on the same Wi-Fi?", "Yes, unless you use Tailscale. Both must be on the same Wi-Fi or router, and guest Wi-Fi often stops devices from reaching each other. With Tailscale on the phone and on a Windows or Linux computer, StatHop also works from another network and on a rented server."],
       ["Do my text and files pass through a server?", "No. They go directly from the phone to your computer over the local network. The default connection uses HTTP, so use StatHop on a private network that you trust."],
       ["Why does Windows warn me when I open StatHop?", "StatHop has no digital signature yet, so Windows SmartScreen may show “Windows protected your PC”. If you downloaded it from the StatHop releases page on GitHub, choose More info and then Run anyway."],
       ["How do I update StatHop?", "On Windows, StatHop looks for a new version once a day and shows it at the bottom of the sidebar. Choose Update now, and StatHop checks the download, closes and opens again. If the new version does not start, the old one comes back. Nothing is installed without your click. On macOS and Linux, and from versions before 1.0.0, download the new version yourself."],
-      ["Does StatHop change my DNS settings?", "On Windows, yes, unless you turn it off. StatHop includes a DNS filter for known advertising domains that starts with the app. Turn it off under Settings, Ad filtering, and StatHop restores your previous DNS settings."],
+      ["Does StatHop change my DNS settings?", "Only if you turn on its ad filter on Windows. The filter blocks known advertising domains through DNS and is off on a new computer. You find it under Settings, Ad filtering. When you turn it off, StatHop restores your previous DNS settings. A computer that used StatHop before v1.0.3 keeps its setting."],
       ["What happened to SyncVoice?", "SyncVoice is now called StatHop. Quit SyncVoice, download StatHop and open it. Your settings, remembered phones and received files stay in place."],
     ],
   },
@@ -390,11 +390,11 @@ export const vi = {
       ["Có phải cài ứng dụng trên điện thoại không?", "Không. Điện thoại mở StatHop bằng trình duyệt: Safari trên iPhone (iOS 15.4 trở lên) hoặc trình duyệt mới trên Android. Chỉ tính năng dùng điện thoại làm mic, đang thử nghiệm, mới cần ứng dụng riêng và bạn phải tự build."],
       ["StatHop xem được hạn mức của AI nào?", "StatHop hiển thị hạn mức 5 giờ và hạn mức tuần còn lại của Claude, Codex và Antigravity khi ứng dụng hoặc công cụ dòng lệnh của chúng đã đăng nhập trên máy tính. Bạn thêm được tối đa 12 nguồn khác bằng khóa OpenRouter, API JSON hoặc tệp JSON trên máy."],
       ["StatHop có chạy trên Mac và Linux không?", "Có, nhưng chỉ một phần. Trên macOS 13 trở lên và Linux, bạn gõ chữ từ điện thoại và nhận ảnh, tài liệu. Bảng tổng quan, lịch, cảnh báo, trackpad và xem màn hình cần Windows 10 hoặc 11."],
-      ["Điện thoại và máy tính có phải dùng chung Wi-Fi không?", "Có. Cả hai phải ở cùng Wi-Fi hoặc cùng router. Wi-Fi khách thường chặn các thiết bị kết nối với nhau, nên hãy dùng mạng chính."],
+      ["Điện thoại và máy tính có phải dùng chung Wi-Fi không?", "Có, trừ khi bạn dùng Tailscale. Cả hai phải ở cùng Wi-Fi hoặc cùng router, và Wi-Fi khách thường chặn các thiết bị kết nối với nhau. Nếu cài Tailscale trên điện thoại và trên máy tính Windows hoặc Linux, bạn dùng được StatHop từ mạng khác và cả với máy chủ thuê."],
       ["Chữ và tệp của tôi có đi qua máy chủ nào không?", "Không. Dữ liệu đi thẳng từ điện thoại tới máy tính trong mạng nội bộ. Kết nối mặc định dùng HTTP, vì vậy hãy dùng StatHop trong mạng riêng mà bạn tin tưởng."],
       ["Vì sao Windows cảnh báo khi mở StatHop?", "StatHop chưa có chữ ký số nên Windows SmartScreen có thể hiện “Windows đã bảo vệ PC của bạn”. Nếu bạn tải từ trang phát hành StatHop trên GitHub, chọn Thông tin thêm rồi Vẫn chạy."],
       ["Cập nhật StatHop thế nào?", "Trên Windows, StatHop tìm bản mới mỗi ngày một lần và báo ở cuối thanh bên trái. Bấm Cập nhật ngay, StatHop kiểm tra tệp tải về, tự đóng rồi mở lại. Nếu bản mới không chạy được, bản cũ sẽ trở lại. StatHop không tự cài gì khi bạn chưa bấm. Trên macOS, Linux hoặc khi dùng bản trước 1.0.0, bạn tự tải bản mới."],
-      ["StatHop có thay đổi cài đặt DNS không?", "Trên Windows thì có, trừ khi bạn tắt. StatHop có bộ lọc DNS chặn các tên miền quảng cáo và bộ lọc này chạy cùng ứng dụng. Bạn tắt trong Cài đặt, mục lọc quảng cáo, và StatHop trả lại cài đặt DNS cũ."],
+      ["StatHop có thay đổi cài đặt DNS không?", "Chỉ khi bạn bật bộ lọc quảng cáo trên Windows. Bộ lọc này chặn các tên miền quảng cáo qua DNS và tắt sẵn trên máy mới. Bạn bật trong Cài đặt, mục Lọc quảng cáo. Khi bạn tắt, StatHop trả lại cài đặt DNS cũ. Máy đã dùng StatHop trước v1.0.3 giữ nguyên cài đặt."],
       ["SyncVoice đâu rồi?", "SyncVoice nay có tên là StatHop. Bạn thoát SyncVoice, tải StatHop rồi mở lên. Cài đặt, điện thoại đã ghi nhớ và tệp đã nhận vẫn giữ nguyên."],
     ],
   },
