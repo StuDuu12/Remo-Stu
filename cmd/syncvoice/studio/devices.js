@@ -114,6 +114,11 @@ webview.addEventListener("message", ({data}) => {
     box.querySelector("strong").textContent = data.PairDigits ? data.PairDigits.slice(0, 3) + " " + data.PairDigits.slice(3) : "";
     box.querySelector("[data-pair-device]").textContent = data.PairDevice || "";
   }
+  for (const box of document.querySelectorAll("[data-pair-typed]")) {
+    box.hidden = !data.TypedCode;
+    box.querySelector("b").textContent = data.TypedAddress || "";
+    box.querySelector("strong").textContent = data.TypedCode ? data.TypedCode.slice(0, 3) + " " + data.TypedCode.slice(3) : "";
+  }
   byID("qr").parentElement.hidden = byID("setup-qr").parentElement.hidden = !!data.PairDigits;
   byID("qr").hidden = !data.QR;
   byID("qr-hint").hidden = !!data.QR;

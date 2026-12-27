@@ -9,6 +9,10 @@
 #secrets-status[data-ready=true] { color:#6ee7b7; background:#12302a; }
 #secrets-status[data-ready=false] { color:#fca5a5; background:#311d24; }
 .pair-digits { text-align:center; display:grid; gap:6px; min-height:120px; align-content:center; }
+.pair-typed { align-self:stretch; box-sizing:border-box; padding:12px 14px; border:1px solid #2a303a; border-radius:12px; display:grid; justify-items:center; gap:4px; text-align:center; }
+.pair-typed[hidden] { display:none; }
+.pair-typed b { font-size:14px; font-weight:600; color:#7dd3fc; overflow-wrap:anywhere; user-select:text; }
+.pair-typed strong { font-size:24px; letter-spacing:.08em; user-select:text; }
 .pair-digits strong { font-size:36px; letter-spacing:.08em; }
 #lock-screen { position:fixed; inset:0; z-index:40; display:grid; place-items:center; background:var(--sv-bg); color:var(--sv-ink); padding:16px; font:13.5px Inter,sans-serif; }
 #lock-screen > div { display:grid; justify-items:center; gap:10px; padding:28px; width:min(100%,340px); text-align:center; }
