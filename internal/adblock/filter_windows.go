@@ -62,7 +62,11 @@ func OpenWindowsFilter() *WindowsFilter {
 	saved, err := os.ReadFile(filter.automaticPath)
 	switch {
 	case errors.Is(err, os.ErrNotExist):
-		filter.automatic = true
+		// The filter changes the DNS settings of the PC, so it waits until
+		// somebody turns it on. Up to v1.0.2 it started by itself. A PC that has
+		// used StatHop before keeps that, and the answer is saved for next time.
+		filter.automatic = usedBefore(dir)
+		_ = filter.saveAutomatic(filter.automatic)
 	case err == nil:
 		filter.automatic, err = strconv.ParseBool(strings.TrimSpace(string(saved)))
 		if err != nil {
@@ -112,6 +116,12 @@ func (f *WindowsFilter) SaveAllowlist(text string) error {
 	f.allowed, f.loadErr = allowed, nil
 	f.updatePolicy()
 	return nil
+}
+
+// usedBefore must run before this start writes its log.
+func usedBefore(dir string) bool {
+	entries, _ := os.ReadDir(dir)
+	return slices.ContainsFunc(entries, func(entry os.DirEntry) bool { return !entry.IsDir() || entry.Name() == "logs" })
 }
 
 func saveDNSSetting(path, value string) error {

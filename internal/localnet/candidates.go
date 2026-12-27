@@ -4,12 +4,36 @@ import (
 	"net"
 	"net/netip"
 	"slices"
+	"strings"
 )
 
 type Candidate struct {
 	Name   string
 	IP     netip.Addr
 	Subnet netip.Prefix
+	// Tailnet marks the address that Tailscale gives this computer. Only
+	// devices in the same tailnet reach it, from any network.
+	Tailnet bool
+}
+
+// Tailnet has the addresses that Tailscale gives to devices. Internet providers
+// use the same range, so the name of the interface counts too.
+var Tailnet = netip.MustParsePrefix("100.64.0.0/10")
+
+// candidate accepts private addresses and the one from Tailscale. Its interface
+// is called Tailscale on Windows and tailscale0 on Linux.
+func candidate(name string, prefix netip.Prefix) (Candidate, bool) {
+	ip := prefix.Addr()
+	switch {
+	case !ip.Is4():
+		return Candidate{}, false
+	case ip.IsPrivate():
+		return Candidate{Name: name, IP: ip, Subnet: prefix.Masked()}, true
+	case Tailnet.Contains(ip) && strings.HasPrefix(strings.ToLower(name), "tailscale"):
+		// The interface itself reports a single address.
+		return Candidate{Name: name, IP: ip, Subnet: Tailnet, Tailnet: true}, true
+	}
+	return Candidate{}, false
 }
 
 // OnlyInternet reports whether this computer is online but not in a local
@@ -53,12 +77,12 @@ func Candidates() ([]Candidate, error) {
 		}
 		for _, address := range addresses {
 			prefix, err := netip.ParsePrefix(address.String())
-			ip := prefix.Addr()
-			if err != nil || !ip.Is4() || !ip.IsPrivate() || seen[ip] {
+			network, ok := candidate(nic.Name, prefix)
+			if err != nil || !ok || seen[network.IP] {
 				continue
 			}
-			networks = append(networks, Candidate{Name: nic.Name, IP: ip, Subnet: prefix.Masked()})
-			seen[ip] = true
+			networks = append(networks, network)
+			seen[network.IP] = true
 		}
 	}
 
@@ -67,9 +91,19 @@ func Candidates() ([]Candidate, error) {
 	if err == nil {
 		preferred := probe.LocalAddr().(*net.UDPAddr).AddrPort().Addr().Unmap()
 		probe.Close()
-		if index := slices.IndexFunc(networks, func(candidate Candidate) bool { return candidate.IP == preferred }); index > 0 {
+		if index := slices.IndexFunc(networks, func(network Candidate) bool { return network.IP == preferred }); index > 0 {
 			networks[0], networks[index] = networks[index], networks[0]
 		}
 	}
+	// The local network needs no extra app on the phone, so it comes first.
+	slices.SortStableFunc(networks, func(a, b Candidate) int {
+		switch {
+		case a.Tailnet == b.Tailnet:
+			return 0
+		case a.Tailnet:
+			return 1
+		}
+		return -1
+	})
 	return networks, nil
 }

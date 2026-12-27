@@ -29,6 +29,7 @@ import (
 	"syncvoice/internal/applog"
 	"syncvoice/internal/imagestore"
 	"syncvoice/internal/locale"
+	"syncvoice/internal/localnet"
 	"syncvoice/internal/market"
 	"syncvoice/internal/overview"
 	ui "syncvoice/internal/receiver/web"
@@ -69,6 +70,7 @@ type FocusGuard struct {
 type SendOptions struct {
 	SiteTLS             *SiteTLS
 	PrivateTLS          bool
+	Tailnet             bool // the address belongs to Tailscale
 	LANHost             string
 	Port                uint16
 	Remembered          *RememberedPhones
@@ -262,7 +264,7 @@ var screenAwakeScript []byte
 var screenAwakeVideo []byte
 
 func Listen(ip netip.Addr, name string, deliver func(string) Delivery, paired func(*Server, time.Time), options SendOptions) (*Server, error) {
-	if !ip.Is4() || (!ip.IsPrivate() && !ip.IsLoopback()) {
+	if !ip.Is4() || (!ip.IsPrivate() && !ip.IsLoopback() && !(options.Tailnet && localnet.Tailnet.Contains(ip))) {
 		return nil, errors.New("listener requires a private IPv4 address")
 	}
 	if site := options.SiteTLS; site != nil {

@@ -7,6 +7,13 @@ let generation = 0;
 let expires = 0;
 let devices = [];
 
+const pairProfiles = {
+  full: "Cho điện thoại của bạn: gõ chữ, điều khiển, xem Tổng quan và gửi nhận tệp.",
+  view: "Xem Tổng quan, sửa được lịch và danh sách coin. Không gõ chữ, điều khiển hay gửi tệp.",
+  remote: "Di chuột và điều khiển nhạc. Muốn xem màn hình phải hỏi trên PC. Không gõ chữ, mở ứng dụng, gửi tệp hay tắt máy.",
+  files: "Cho điện thoại của người khác. Không gõ chữ, điều khiển hay xem Tổng quan, và không được ghi nhớ.",
+};
+
 function action(Action, ID = 0, Page = "", extra = {}, files) {
   const message = JSON.stringify({...extra, Nonce: nonce, Action, ID, Page, Generation: generation});
   if (files) webview.postMessageWithAdditionalObjects(message, files);
@@ -91,12 +98,12 @@ webview.addEventListener("message", ({data}) => {
   byID("notice").hidden = !data.Notice;
   byID("port").value = data.Port || "—";
   expires = data.Expires;
+  const profile = data.PairProfile || "full";
   for (const button of document.querySelectorAll("[data-pair-access]")) {
-    button.setAttribute("aria-pressed", String((button.dataset.pairAccess === "files") === !!data.PairFilesOnly));
+    button.setAttribute("aria-pressed", String(button.dataset.pairAccess === profile));
   }
-  byID("pair-access-hint").textContent = studioText(data.PairFilesOnly
-    ? "Cho điện thoại của người khác. Không gõ chữ, điều khiển hay xem Tổng quan, và không được ghi nhớ."
-    : "Cho điện thoại của bạn: gõ chữ, điều khiển, xem Tổng quan và gửi nhận tệp.");
+  byID("pair-access-hint").textContent = studioText(pairProfiles[profile]);
+  byID("pair-network").textContent = studioText(data.Tailnet ? "Bật Tailscale trên điện thoại, cùng tài khoản với PC" : "Kết nối điện thoại cùng mạng với PC");
   for (const image of [byID("qr"), byID("setup-qr")]) {
     const value = data.QR && "data:image/png;base64," + data.QR;
     if (value && image.getAttribute("src") !== value) image.src = value;

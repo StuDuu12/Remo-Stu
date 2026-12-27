@@ -376,14 +376,19 @@ func (s *studioView) action(r studioAction) {
 			s.remoteFeedback = ""
 			if r.Page == "setup" {
 				// First setup is for the owner's phone.
-				d.setPairFilesOnly(false)
+				d.setPairProfile("")
 			}
 		}
 	case "pair":
 		d.reloadNetworks()
 	case "pair-access":
-		if r.Value == "full" || r.Value == "files" {
-			d.setPairFilesOnly(r.Value == "files")
+		if r.Value == "full" {
+			d.setPairProfile("")
+		}
+		for _, profile := range pairProfiles {
+			if r.Value == profile.id {
+				d.setPairProfile(profile.id)
+			}
 		}
 	case "revoke-all":
 		d.revokeAllPhones()
@@ -438,7 +443,7 @@ type studioState struct {
 	NoNetwork                bool
 	Page, Name, Version      string
 	English, Startup         bool
-	PairFilesOnly            bool
+	PairProfile              string
 	PairDigits, PairDevice   string
 	Options                  desktopOptions
 	Locked, Unlocking        bool
@@ -473,7 +478,7 @@ func (s *studioView) refresh() {
 	state := studioState{Generation: s.generation, Phones: []studioDevice{}, Notice: d.statusText.In(d.english), Expired: d.dashboard.qrExpired,
 		NoNetwork: d.dashboard.noNetwork}
 	state.Page, state.Name, state.Version = s.page, d.name, d.updateView.state.CurrentVersion
-	state.PairFilesOnly = d.pairFilesOnly
+	state.PairProfile = d.pairProfile
 	state.Options, state.Unlocking = d.options, d.unlocking
 	if code := d.pairingCode; code.Digits != "" {
 		state.PairDigits, state.PairDevice = code.Digits, code.Device
@@ -543,8 +548,8 @@ func (s *studioView) refresh() {
 			}
 			if info.Access == receiver.FullAccess {
 				phone.Profile = d.text("Đầy đủ", "Full access")
-			} else if info.Access == receiver.FilesOnly {
-				phone.Profile = d.text("Chỉ gửi nhận tệp", "Files only")
+			} else if name := d.profileName(info.Access); name != "" {
+				phone.Profile = name
 			} else if info.Access == 0 {
 				phone.Profile = d.text("Tạm khóa", "Paused")
 			}

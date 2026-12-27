@@ -38,25 +38,25 @@ type studioSession struct {
 	marketNotice                         string
 }
 type studioDesktop struct {
-	Alerts                                                     *alertStudio       `json:",omitempty"`
-	Settings                                                   *studioSettings    `json:",omitempty"`
-	Layout                                                     *studioLayoutState `json:",omitempty"`
-	Jump, Feedback                                             string
-	AppIDs                                                     []string
-	Networks                                                   []studioOption
-	Network                                                    int
-	IP, CanChangeAddress, Checking, UpdateAvailable, Extension bool
-	UpdateInstall, Updating, UpdateProblem, UpdateBlocked      bool
-	UpdateVersion                                              string
-	UpdatePercent                                              int
-	UpdateText                                                 string
-	Folder                                                     string
-	Outputs                                                    []studioOption
-	Output, OutputHint                                         string
-	Files                                                      []studioFile
-	Received                                                   *studioFile `json:",omitempty"`
-	Sending, Copying                                           bool
-	Sources                                                    *studioSources
+	Alerts                                                              *alertStudio       `json:",omitempty"`
+	Settings                                                            *studioSettings    `json:",omitempty"`
+	Layout                                                              *studioLayoutState `json:",omitempty"`
+	Jump, Feedback                                                      string
+	AppIDs                                                              []string
+	Networks                                                            []studioOption
+	Network                                                             int
+	Tailnet, IP, CanChangeAddress, Checking, UpdateAvailable, Extension bool
+	UpdateInstall, Updating, UpdateProblem, UpdateBlocked               bool
+	UpdateVersion                                                       string
+	UpdatePercent                                                       int
+	UpdateText                                                          string
+	Folder                                                              string
+	Outputs                                                             []studioOption
+	Output, OutputHint                                                  string
+	Files                                                               []studioFile
+	Received                                                            *studioFile `json:",omitempty"`
+	Sending, Copying                                                    bool
+	Sources                                                             *studioSources
 }
 type studioOption struct {
 	Code, Label string
@@ -148,6 +148,7 @@ func (s *studioView) desktopState(state *studioState) {
 	if d.networkChoice != nil {
 		state.Network = d.networkChoice.CurrentIndex()
 	}
+	state.Tailnet = state.Network >= 0 && state.Network < len(d.networks) && d.networks[state.Network].Tailnet
 	for _, n := range d.networks {
 		state.Networks = append(state.Networks, studioOption{Code: n.IP.String(), Label: n.Name + " · " + n.IP.String()})
 	}

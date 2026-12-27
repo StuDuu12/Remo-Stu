@@ -20,6 +20,10 @@ var hostMemory = hostKernel.NewProc("GlobalMemoryStatusEx")
 var hostUptime = hostKernel.NewProc("GetTickCount64")
 var hostPower = hostKernel.NewProc("GetSystemPowerStatus")
 
+// Windows Server 2016 has no GetIfEntry2Ex. GetIfEntry2 gives the same values
+// and exists since Windows Vista.
+var hostInterface = windows.NewLazySystemDLL("iphlpapi.dll").NewProc("GetIfEntry2")
+
 type HostSnapshot struct {
 	At                      time.Time
 	CPU                     float64
@@ -182,7 +186,7 @@ func (s *HostSampler) readNetwork(now time.Time) HostNetwork {
 			continue
 		}
 		row := windows.MibIfRow2{InterfaceIndex: uint32(iface.Index)}
-		if windows.GetIfEntry2Ex(windows.MibIfEntryNormal, &row) != nil {
+		if status, _, _ := hostInterface.Call(uintptr(unsafe.Pointer(&row))); status != 0 {
 			if iface.Flags&net.FlagUp != 0 {
 				complete = false
 			}
