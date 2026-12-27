@@ -37,7 +37,8 @@ func (d *desktop) startReceiver(network localnet.Candidate) bool {
 	if d.remembered != nil {
 		port = rememberedPort
 		savedHost, useIP := d.remembered.Endpoint()
-		if managed == nil && !d.useLocalCertificate && !useIP {
+		// Tailscale does not carry the announcement of a .local name.
+		if managed == nil && !d.useLocalCertificate && !useIP && !network.Tailnet {
 			cancel, err := localnet.Announce(network, savedHost, port, func(error) {
 				d.onUI(func() {
 					d.logger().Warn("local name not advertised")
@@ -56,7 +57,7 @@ func (d *desktop) startReceiver(network localnet.Candidate) bool {
 		d.onUI(func() { d.onPaired(server, expires) })
 	}, receiver.SendOptions{
 		SiteTLS: managed, PrivateTLS: d.useLocalCertificate,
-		LANHost: host, Port: port, Remembered: d.remembered,
+		LANHost: host, Port: port, Remembered: d.remembered, Tailnet: network.Tailnet,
 		RememberedInterface: network.Name,
 		ReceivePolicy:       d.images.Policy, ProtectDocument: protectReceivedDocument,
 		DisplayOutput: d.output.Selected, SelectedOutput: d.output.Selected, CaptureFocus: captureWindowsFocus, TrackInsertion: d.editor.Insert,

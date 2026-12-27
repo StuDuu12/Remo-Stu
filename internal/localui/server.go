@@ -279,11 +279,11 @@ func (c *controller) newPairing(requested string) error {
 		return errors.New("networkRequired")
 	}
 	c.networks = networks
-	selected := networks[0].IP
+	network := networks[0]
 	if requested == "" && c.selected.IsValid() {
 		for _, candidate := range networks {
 			if candidate.IP == c.selected {
-				selected = c.selected
+				network = candidate
 				break
 			}
 		}
@@ -294,8 +294,9 @@ func (c *controller) newPairing(requested string) error {
 		if index < 0 {
 			return errors.New("networkChanged")
 		}
-		selected = networks[index].IP
+		network = networks[index]
 	}
+	selected := network.IP
 
 	if c.phone != nil && c.selected != selected {
 		c.phone.CancelPairing()
@@ -319,7 +320,7 @@ func (c *controller) newPairing(requested string) error {
 			siteTLS = &site
 		}
 		phone, err := receiver.Listen(selected, c.name, c.keyboard.Type, c.paired, receiver.SendOptions{
-			SiteTLS:        siteTLS,
+			SiteTLS: siteTLS, Tailnet: network.Tailnet,
 			SelectedOutput: c.output.Selected, CaptureFocus: c.keyboard.CaptureFocus, Images: images,
 			Documents: receiver.DocumentOptions{Folder: images.Folder},
 		})
