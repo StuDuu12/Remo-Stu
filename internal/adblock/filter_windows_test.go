@@ -10,10 +10,41 @@ import (
 	"golang.org/x/sys/windows"
 )
 
+func TestDNSFilterStaysOffOnANewPC(t *testing.T) {
+	root := t.TempDir()
+	t.Setenv("APPDATA", root)
+	for _, start := range []string{"first", "second"} {
+		f := OpenWindowsFilter()
+		if state := f.State(); state.Automatic || state.Problem != nil {
+			t.Fatalf("%s start: %+v", start, state)
+		}
+		f.Close()
+		// StatHop writes its log after it has opened the filter.
+		if err := os.MkdirAll(filepath.Join(root, "SyncVoice", "logs"), 0700); err != nil {
+			t.Fatal(err)
+		}
+	}
+}
+
+func TestDNSFilterKeepsStartingWhereItDidBefore(t *testing.T) {
+	root := t.TempDir()
+	t.Setenv("APPDATA", root)
+	if err := os.MkdirAll(filepath.Join(root, "SyncVoice", "logs"), 0700); err != nil {
+		t.Fatal(err)
+	}
+	for _, start := range []string{"first", "second"} {
+		f := OpenWindowsFilter()
+		if !f.State().Automatic {
+			t.Fatalf("the %s start after the update turned the filter off", start)
+		}
+		f.Close()
+	}
+}
+
 func TestDNSPreferenceSurvivesReopeningAndShutdown(t *testing.T) {
 	f := openWithInvalidAllowlist(t)
 	if !f.State().Automatic {
-		t.Fatal("automatic filtering should be the default")
+		t.Fatal("a PC that used StatHop before lost its automatic filtering")
 	}
 	if err := f.enable(context.Background(), 0, false); err == nil {
 		t.Fatal("default startup did not attempt to use the saved allowlist")
