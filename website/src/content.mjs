@@ -4,10 +4,10 @@
 export const site = {
   url: "https://stathop.cc",
   repo: "https://github.com/qthanhfc/StatHop",
-  updated: "2026-12-26",
+  updated: "2026-12-27",
   // The page asks GitHub for the newest numbers. These are used until it answers, or if it does not.
   stars: 25,
-  release: { tag: "v1.0.0", mb: 16 },
+  release: { tag: "v1.0.2", mb: 16 },
 };
 
 const repo = site.repo;
