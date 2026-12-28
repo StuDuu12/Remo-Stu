@@ -133,7 +133,7 @@ StatHop can use it when:
 - this job measures exactly one server.
 - the server can reach Prometheus itself at `127.0.0.1:9090`. For another address or port, fill in **Prometheus host** and **Prometheus port** under **Advanced options**.
 
-If Prometheus runs in Docker, publish its port to the server only, with `127.0.0.1:9090:9090`. The address of a container, such as `172.18.0.9`, can change when the container starts again. Never open Prometheus to the internet, because it has no password by default.
+If Prometheus runs in Docker, publish its port to the server only, with `127.0.0.1:9090:9090`. The address of a container, such as `172.18.0.3`, can change when the container starts again. Never open Prometheus to the internet, because it has no password by default.
 
 ## You can only sign in with a password
 

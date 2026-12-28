@@ -133,7 +133,7 @@ StatHop dùng được Prometheus có sẵn khi:
 - Job này chỉ đo đúng một máy chủ.
 - Chính VPS mở được Prometheus tại `127.0.0.1:9090`. Nếu là địa chỉ hoặc cổng khác, điền **Máy Prometheus** và **Cổng Prometheus** trong **Tùy chọn nâng cao**.
 
-Nếu Prometheus chạy trong Docker, hãy mở cổng cho riêng VPS bằng `127.0.0.1:9090:9090`. Địa chỉ của container, ví dụ `172.18.0.9`, có thể đổi khi container khởi động lại. Đừng mở Prometheus ra Internet, vì mặc định nó không có mật khẩu.
+Nếu Prometheus chạy trong Docker, hãy mở cổng cho riêng VPS bằng `127.0.0.1:9090:9090`. Địa chỉ của container, ví dụ `172.18.0.3`, có thể đổi khi container khởi động lại. Đừng mở Prometheus ra Internet, vì mặc định nó không có mật khẩu.
 
 ## Chỉ đăng nhập được bằng mật khẩu
 
