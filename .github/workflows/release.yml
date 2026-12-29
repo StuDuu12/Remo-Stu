@@ -1,0 +1,39 @@
+name: Release
+
+# Pushing a version tag, such as v1.0.5, builds and publishes that version.
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    env:
+      CGO_ENABLED: '0'
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@v7.1.0
+        with:
+          go-version: '1.27.5'
+      - run: go generate ./cmd/syncvoice
+      - run: go test ./...
+      - run: node internal/receiver/web/phone.test.mjs
+      - run: ./scripts/build.ps1 -Version $env:GITHUB_REF_NAME
+        shell: pwsh
+      - name: Publish
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $tag = $env:GITHUB_REF_NAME
+          $zip = "dist/Remo-Stu-$tag-windows-x64.zip"
+          $options = @('--verify-tag', '--title', "Remo-Stu $tag")
+          $notes = "docs/releases/remo-stu-$tag.md"
+          $options += if (Test-Path $notes) { '--notes-file', $notes } else { '--generate-notes' }
+          if ($tag.Contains('-')) { $options += '--prerelease' }
+          gh release create $tag $zip "$zip.sha256" --repo $env:GITHUB_REPOSITORY @options
