@@ -2,7 +2,7 @@
 <header style="display: flex; flex-wrap: wrap; align-items: flex-end; gap: 16px;">
 <div style="flex: 1 1 320px; min-width: 0px;">
 <h1 style="margin: 0px; font-size: 24px; font-weight: 700; letter-spacing: -0.01em;">Điều khiển từ xa</h1>
-<p style="margin: 4px 0px 0px; font-size: 13px; color: rgb(154, 162, 173);">Cho điện thoại làm trackpad, xem màn hình, điều khiển nhạc và mở nhanh ứng dụng trên máy tính này.</p>
+<p style="margin: 4px 0px 0px; font-size: 13px; color: var(--c-muted);">Cho điện thoại làm trackpad, xem màn hình, điều khiển nhạc và mở nhanh ứng dụng trên máy tính này.</p>
 </div>
 </header>
 <section class="card remote-session" aria-label="Phiên điều khiển">
@@ -59,37 +59,37 @@
 <span class="lbl" style="margin-left: auto;">Chọn ứng dụng được phép mở từ điện thoại</span>
 </div>
 <div id="shortcuts" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 10px;">
-<button id="shortcut-add" style="display: flex; align-items: center; justify-content: center; gap: 8px; border-radius: 12px; border: 1px dashed rgb(42, 48, 58); background: transparent; color: rgb(174, 181, 191); font: 500 13px Inter, sans-serif; cursor: pointer; min-height: 60px;">+ Thêm lối tắt</button>
+<button id="shortcut-add" style="display: flex; align-items: center; justify-content: center; gap: 8px; border-radius: 10px; border: 1px dashed var(--c-line-strong); background: transparent; color: var(--c-soft); font: 500 13px Inter, sans-serif; cursor: pointer; min-height: 60px;">+ Thêm lối tắt</button>
 </div>
 <div class="shortcut-editor">
 <div class="shortcut-editor-header"><strong id="shortcut-title">Sửa lối tắt</strong><div role="group" aria-label="Loại lối tắt" id="shortcut-kinds"><button type="button" class="btn" data-shortcut-kind="app">Ứng dụng</button><button type="button" class="btn" data-shortcut-kind="website">Trang web</button><button type="button" class="btn" data-shortcut-kind="command">Lệnh</button><button type="button" class="btn" data-shortcut-kind="keys">Tổ hợp phím</button></div></div>
 <div class="shortcut-fields"><label>Tên trên điện thoại<input id="app-title" class="in" maxlength="80" type="text"/></label><label id="shortcut-target-label">Nội dung<input id="shortcut-target" class="in" type="url" placeholder="Địa chỉ trang web"/></label><label id="shortcut-keys-label" hidden>Thao tác<select id="shortcut-keys" class="in"><option value="switch-window">Đổi cửa sổ</option><option value="task-view">Xem mọi cửa sổ</option><option value="show-desktop">Hiện Desktop</option><option value="copy">Sao chép</option><option value="paste">Dán</option><option value="undo">Hoàn tác</option></select></label><label>Mở tại thư mục<input id="shortcut-dir" class="in" type="text"/></label><label>Lệnh chạy kèm (không bắt buộc)<input id="shortcut-args" class="in" type="text" maxlength="2048"/></label></div>
 <div class="shortcut-footer"><div class="shortcut-colors"><span class="lbl">Màu ô</span><button type="button" aria-label="Màu xám" data-color="gray"></button><button type="button" aria-label="Màu xanh" data-color="blue"></button><button type="button" aria-label="Màu tím" data-color="purple"></button><button type="button" aria-label="Màu ngọc" data-color="teal"></button><button type="button" aria-label="Màu vàng" data-color="yellow"></button></div><label class="row">Hỏi xác nhận trên điện thoại trước khi chạy<input id="shortcut-confirm" class="tg" type="checkbox"/></label></div>
-<div class="shortcut-actions"><button type="button" class="btn" id="shortcut-up">Lên</button><button type="button" class="btn" id="shortcut-down">Xuống</button><button type="button" class="btn" id="app-delete" style="color:#fca5a5">Xoá</button><button type="button" class="btn" data-act="remote">Chọn ứng dụng</button><button type="button" class="btn pri" id="shortcut-save">Lưu lối tắt</button></div>
+<div class="shortcut-actions"><button type="button" class="btn" id="shortcut-up">Lên</button><button type="button" class="btn" id="shortcut-down">Xuống</button><button type="button" class="btn" id="app-delete" style="color:var(--c-rose)">Xoá</button><button type="button" class="btn" data-act="remote">Chọn ứng dụng</button><button type="button" class="btn pri" id="shortcut-save">Lưu lối tắt</button></div>
 </div>
 </section>
 <section aria-label="Thao tác hệ thống" class="card" style="padding: 18px; display: flex; flex-direction: column; gap: 12px;">
 <div style="display: flex; align-items: baseline; gap: 10px;"><h2 style="margin: 0px; font-size: 16px; font-weight: 600;">Thao tác hệ thống</h2><span class="lbl">Hàng nút dưới lối tắt trên điện thoại</span></div>
 <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); column-gap: 24px;">
-<label class="row" style="justify-content: space-between; font-size: 13px; border-bottom: 1px solid rgb(26, 31, 38);"><span>Khoá máy <span class="lbl"></span></span><input class="tg" data-system-setting="system_lock" type="checkbox"/></label>
-<label class="row" style="justify-content: space-between; font-size: 13px; border-bottom: 1px solid rgb(26, 31, 38);"><span>Chụp màn hình <span class="lbl"></span></span><input class="tg" data-system-setting="system_capture" type="checkbox"/></label>
-<label class="row" style="justify-content: space-between; font-size: 13px; border-bottom: 1px solid rgb(26, 31, 38);"><span>Tắt tiếng <span class="lbl"></span></span><input class="tg" data-system-setting="system_mute" type="checkbox"/></label>
-<label class="row" style="justify-content: space-between; font-size: 13px; border-bottom: 1px solid rgb(26, 31, 38);"><span>Tắt mic <span class="lbl">mọi mic</span></span><input class="tg" data-system-setting="system_mic" type="checkbox"/></label>
-<label class="row" style="justify-content: space-between; font-size: 13px; border-bottom: 1px solid rgb(26, 31, 38);"><span>Hiện Desktop <span class="lbl"></span></span><input class="tg" data-system-setting="system_desktop" type="checkbox"/></label>
-<label class="row" style="justify-content: space-between; font-size: 13px; border-bottom: 1px solid rgb(26, 31, 38);"><span>Ngủ <span class="lbl">cần xác nhận</span></span><input class="tg" data-system-setting="system_sleep" type="checkbox"/></label>
-<label class="row" style="justify-content: space-between; font-size: 13px; border-bottom: 1px solid rgb(26, 31, 38);"><span>Tắt máy <span class="lbl">cần xác nhận</span></span><input class="tg" data-system-setting="system_shutdown" type="checkbox"/></label>
+<label class="row" style="justify-content: space-between; font-size: 13px; border-bottom: 1px solid var(--c-rail-line);"><span>Khoá máy <span class="lbl"></span></span><input class="tg" data-system-setting="system_lock" type="checkbox"/></label>
+<label class="row" style="justify-content: space-between; font-size: 13px; border-bottom: 1px solid var(--c-rail-line);"><span>Chụp màn hình <span class="lbl"></span></span><input class="tg" data-system-setting="system_capture" type="checkbox"/></label>
+<label class="row" style="justify-content: space-between; font-size: 13px; border-bottom: 1px solid var(--c-rail-line);"><span>Tắt tiếng <span class="lbl"></span></span><input class="tg" data-system-setting="system_mute" type="checkbox"/></label>
+<label class="row" style="justify-content: space-between; font-size: 13px; border-bottom: 1px solid var(--c-rail-line);"><span>Tắt mic <span class="lbl">mọi mic</span></span><input class="tg" data-system-setting="system_mic" type="checkbox"/></label>
+<label class="row" style="justify-content: space-between; font-size: 13px; border-bottom: 1px solid var(--c-rail-line);"><span>Hiện Desktop <span class="lbl"></span></span><input class="tg" data-system-setting="system_desktop" type="checkbox"/></label>
+<label class="row" style="justify-content: space-between; font-size: 13px; border-bottom: 1px solid var(--c-rail-line);"><span>Ngủ <span class="lbl">cần xác nhận</span></span><input class="tg" data-system-setting="system_sleep" type="checkbox"/></label>
+<label class="row" style="justify-content: space-between; font-size: 13px; border-bottom: 1px solid var(--c-rail-line);"><span>Tắt máy <span class="lbl">cần xác nhận</span></span><input class="tg" data-system-setting="system_shutdown" type="checkbox"/></label>
 </div>
 </section>
 </div>
 <div style="flex: 1 1 360px; min-width: 0px; display: flex; flex-direction: column; gap: 16px;">
 <section aria-label="Trackpad" class="card" style="padding: 6px 18px 12px;">
 <div class="row" style="min-height: 48px;"><h2 style="margin: 0px; font-size: 16px; font-weight: 600;">Trackpad</h2></div>
-<div class="row" style="border-top:1px solid #1a1f26;min-height:52px"><label for="remote-track-speed" style="flex:1;font-size:13px">Độ nhạy</label><input id="remote-track-speed" type="range" min="0.5" max="3" step="0.1" style="width:140px;accent-color:#7dd3fc"/><output id="remote-track-speed-value" class="mono" style="font-size:12px;width:36px;text-align:right"></output></div>
-<label class="row" style="border-top:1px solid #1a1f26;min-height:48px;justify-content:space-between;font-size:13px">Tăng tốc con trỏ<input id="remote-track-acceleration" class="tg" type="checkbox"/></label>
-<label class="row" style="border-top:1px solid #1a1f26;min-height:48px;justify-content:space-between;font-size:13px">Cuộn tự nhiên<input id="remote-track-natural" class="tg" type="checkbox"/></label>
-<label class="row" style="border-top:1px solid #1a1f26;min-height:48px;justify-content:space-between;font-size:13px">Rung nhẹ khi click<input id="remote-track-vibrate" class="tg" type="checkbox"/></label>
+<div class="row" style="border-top:1px solid var(--c-rail-line);min-height:52px"><label for="remote-track-speed" style="flex:1;font-size:13px">Độ nhạy</label><input id="remote-track-speed" type="range" min="0.5" max="3" step="0.1" style="width:140px;accent-color:var(--c-accent)"/><output id="remote-track-speed-value" class="mono" style="font-size:12px;width:36px;text-align:right"></output></div>
+<label class="row" style="border-top:1px solid var(--c-rail-line);min-height:48px;justify-content:space-between;font-size:13px">Tăng tốc con trỏ<input id="remote-track-acceleration" class="tg" type="checkbox"/></label>
+<label class="row" style="border-top:1px solid var(--c-rail-line);min-height:48px;justify-content:space-between;font-size:13px">Cuộn tự nhiên<input id="remote-track-natural" class="tg" type="checkbox"/></label>
+<label class="row" style="border-top:1px solid var(--c-rail-line);min-height:48px;justify-content:space-between;font-size:13px">Rung nhẹ khi click<input id="remote-track-vibrate" class="tg" type="checkbox"/></label>
 <p class="lbl" style="margin:0">Thiết lập áp dụng cho các điện thoại. Rung phụ thuộc trình duyệt và thiết bị. Cử chỉ ba ngón dùng quyền nhập liệu.</p>
-<div style="border-top:1px solid #1a1f26;padding-top:10px;display:flex;flex-direction:column;gap:6px"><span class="sec">Cử chỉ</span>
+<div style="border-top:1px solid var(--c-rail-line);padding-top:10px;display:flex;flex-direction:column;gap:6px"><span class="sec">Cử chỉ</span>
 <label class="row" style="gap:10px"><span style="flex:1;font-size:12.5px">Chạm 2 ngón</span><select id="remote-track-two" class="in" style="width:150px"><option value="right">Click phải</option><option value="left">Click trái</option><option value="off">Tắt</option></select></label>
 <label class="row" style="gap:10px"><span style="flex:1;font-size:12.5px">Vuốt 3 ngón trái / phải</span><select id="remote-track-horizontal" class="in" style="width:150px"><option value="switch">Đổi cửa sổ</option><option value="off">Tắt</option></select></label>
 <label class="row" style="gap:10px"><span style="flex:1;font-size:12.5px">Vuốt 3 ngón lên</span><select id="remote-track-up" class="in" style="width:150px"><option value="task-view">Xem mọi cửa sổ</option><option value="off">Tắt</option></select></label>
@@ -98,16 +98,16 @@
 </section>
 <section aria-label="Media" class="card" style="padding: 6px 18px 12px;">
 <div class="row" style="min-height: 48px;"><h2 style="margin: 0px; font-size: 16px; font-weight: 600;">Media</h2></div>
-<div class="row" style="border-top: 1px solid rgb(26, 31, 38); min-height: 52px;"><label for="remote-media-source" style="flex: 1 1 0%; font-size: 13px;">Nguồn phát</label><select id="remote-media-source" class="in" style="width: 190px;"><option value="">Theo hệ thống</option></select></div>
-<div class="row" style="border-top: 1px solid rgb(26, 31, 38); min-height: 52px;"><label for="remote-media-device" style="flex: 1 1 0%; font-size: 13px;">Thiết bị âm thanh</label><select id="remote-media-device" class="in" style="width: 190px;"><option value="">Theo hệ thống</option></select></div>
-<label class="row" style="border-top: 1px solid rgb(26, 31, 38); min-height: 48px; justify-content: space-between; font-size: 13px;">Gửi ảnh bìa xuống điện thoại<input id="remote-media-cover" class="tg" type="checkbox"/></label>
-<!-- planned --><label class="row" style="border-top: 1px solid rgb(26, 31, 38); min-height: 48px; justify-content: space-between; font-size: 13px;">Nút âm lượng điện thoại chỉnh loa máy tính<input class="tg" disabled title="Chưa hỗ trợ" type="checkbox"/></label><!-- /planned -->
+<div class="row" style="border-top: 1px solid var(--c-rail-line); min-height: 52px;"><label for="remote-media-source" style="flex: 1 1 0%; font-size: 13px;">Nguồn phát</label><select id="remote-media-source" class="in" style="width: 190px;"><option value="">Theo hệ thống</option></select></div>
+<div class="row" style="border-top: 1px solid var(--c-rail-line); min-height: 52px;"><label for="remote-media-device" style="flex: 1 1 0%; font-size: 13px;">Thiết bị âm thanh</label><select id="remote-media-device" class="in" style="width: 190px;"><option value="">Theo hệ thống</option></select></div>
+<label class="row" style="border-top: 1px solid var(--c-rail-line); min-height: 48px; justify-content: space-between; font-size: 13px;">Gửi ảnh bìa xuống điện thoại<input id="remote-media-cover" class="tg" type="checkbox"/></label>
+<!-- planned --><label class="row" style="border-top: 1px solid var(--c-rail-line); min-height: 48px; justify-content: space-between; font-size: 13px;">Nút âm lượng điện thoại chỉnh loa máy tính<input class="tg" disabled title="Chưa hỗ trợ" type="checkbox"/></label><!-- /planned -->
 </section>
 <section aria-label="An toàn" class="card" style="padding: 6px 18px 12px;">
 <div class="row" style="min-height: 48px;"><h2 style="margin: 0px; font-size: 16px; font-weight: 600;">An toàn</h2></div>
-<label class="row" style="border-top: 1px solid rgb(26, 31, 38); min-height: 48px; justify-content: space-between; font-size: 13px;">Chỉ nhận lệnh trong mạng LAN<input class="tg" checked disabled title="Luôn bật" type="checkbox"/></label>
-<label class="row" style="border-top: 1px solid rgb(26, 31, 38); min-height: 48px; justify-content: space-between; font-size: 13px;">Viền sáng quanh màn hình khi đang bị điều khiển<input id="remote-border" class="tg" type="checkbox"/></label>
-<label class="row" style="border-top: 1px solid rgb(26, 31, 38); min-height: 52px;"><span style="flex: 1 1 0%; font-size: 13px;">Tự ngắt trackpad khi không dùng</span><select id="remote-idle" class="in" style="width: 130px;"><option value="10">10 phút</option><option value="30">30 phút</option><option value="0">Không</option></select></label>
+<label class="row" style="border-top: 1px solid var(--c-rail-line); min-height: 48px; justify-content: space-between; font-size: 13px;">Chỉ nhận lệnh trong mạng LAN<input class="tg" checked disabled title="Luôn bật" type="checkbox"/></label>
+<label class="row" style="border-top: 1px solid var(--c-rail-line); min-height: 48px; justify-content: space-between; font-size: 13px;">Viền sáng quanh màn hình khi đang bị điều khiển<input id="remote-border" class="tg" type="checkbox"/></label>
+<label class="row" style="border-top: 1px solid var(--c-rail-line); min-height: 52px;"><span style="flex: 1 1 0%; font-size: 13px;">Tự ngắt trackpad khi không dùng</span><select id="remote-idle" class="in" style="width: 130px;"><option value="10">10 phút</option><option value="30">30 phút</option><option value="0">Không</option></select></label>
 </section>
 </div>
 </div>

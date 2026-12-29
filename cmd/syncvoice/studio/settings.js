@@ -12,6 +12,7 @@ function sendOption(key, value) {
 function optionValue(options, key) {
   switch (key) {
     case "tray": return options.closeQuits ? "off" : "on";
+    case "autoUpdate": return options.askUpdate ? "off" : "on";
     case "backup": return options.backupOff ? "off" : "on";
     case "background": case "accent": case "numberFont": case "density": case "radius": return String(options.appearance?.[key] ?? "");
     case "lunar": return options.lunar || "auto";

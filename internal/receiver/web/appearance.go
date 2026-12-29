@@ -20,7 +20,7 @@ type Appearance struct {
 const maxWidgetRadius = 28
 
 var (
-	defaultAppearance = Appearance{Background: "dark", Accent: "sky", NumberFont: "mono", Density: "normal", Radius: 18}
+	defaultAppearance = Appearance{Background: "dark", Accent: "sky", NumberFont: "mono", Density: "normal", Radius: 10}
 
 	numberFonts = map[string]string{
 		"mono":    `"Dashboard Mono", "JetBrains Mono", monospace`,
@@ -30,8 +30,8 @@ var (
 	densities = map[string]string{"comfortable": "1.3", "normal": "1", "compact": ".65"}
 	// The second color of each accent has enough contrast on a light background.
 	accents = map[string][2]string{
-		"sky": {"7dd3fc", "0369a1"}, "teal": {"5eead4", "0d6660"}, "violet": {"a78bfa", "6d28d9"},
-		"amber": {"fbbf24", "8f5d00"}, "orange": {"fb923c", "9f4307"},
+		"sky": {"8cc8e6", "1b6687"}, "teal": {"8fdcb8", "0d6660"}, "violet": {"b3a4e6", "6d28d9"},
+		"amber": {"e6b54a", "8f5d00"}, "orange": {"eb9a5c", "9f4307"},
 	}
 	// Tints of the accent over the widget background, in percent.
 	accentTints = []struct {
@@ -88,9 +88,9 @@ func (a Appearance) CSS() string {
 	}
 	var sheet strings.Builder
 	fmt.Fprintf(&sheet, ":root {\n--widget-radius:%d;\n--density:%s;\n--number-font:%s;\n", a.Radius, densities[a.Density], numberFonts[a.NumberFont])
-	card := "12151a"
+	card := "1a1e1c"
 	if a.Background == "oled" {
-		card = "08090b"
+		card = "090a0a"
 		sheet.WriteString(themeColors("theme-oled.css"))
 	}
 	sheet.WriteString(accentColors(a.Accent, 0, card) + "}\n")

@@ -70,7 +70,7 @@ func desktopText(assign **walk.TextLabel, size int, color walk.Color, bold bool)
 
 func (d *desktop) dashboardWidgets() []declarative.Widget {
 	studio := &d.studio
-	canvas := declarative.SolidColorBrush{Color: walk.RGB(7, 9, 12)}
+	canvas := declarative.SolidColorBrush{Color: walk.RGB(15, 18, 17)}
 	return []declarative.Widget{
 		declarative.Composite{
 			AssignTo: &studio.host, Visible: false, StretchFactor: 1, Background: canvas,

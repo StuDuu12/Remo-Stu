@@ -19,7 +19,8 @@ func TestPreviewHasTheStylesOfTheBoard(t *testing.T) {
 		t.Fatal("the page has no board")
 	}
 	// These names only mark a card and take the shared style.
-	seen := map[string]bool{"dash-cpu": true, "dash-drive": true}
+	seen := map[string]bool{"dash-cpu": true, "dash-drive": true, "dash-claude": true, "dash-codex": true,
+		"dash-ram": true, "dash-gpu": true, "dash-heat": true, "dash-vps-ram": true, "dash-vps-disk": true}
 	for _, list := range regexp.MustCompile(`class="([^"]+)"`).FindAllStringSubmatch(board, -1) {
 		for _, class := range strings.Fields(list[1]) {
 			if !strings.HasPrefix(class, "dash-") || seen[class] {

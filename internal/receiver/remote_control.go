@@ -60,6 +60,14 @@ func (s *Server) RemoteControlActive() bool {
 	return false
 }
 
+// MovingFiles reports an upload in progress or a file that still waits for a
+// phone. Both are lost when Remo-Stu closes.
+func (s *Server) MovingFiles() bool {
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	return s.fileUploads > 0 || len(s.outbound.files) > 0
+}
+
 // SetRemoteControlPaused blocks new control actions for the selected session.
 // Pairing and its saved permissions are independent of this local stop button.
 func (s *Server) SetRemoteControlPaused(id uint64, paused bool) error {

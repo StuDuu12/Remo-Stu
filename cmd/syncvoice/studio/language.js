@@ -687,6 +687,8 @@ const studioEnglishLabels = {
   "Đang cập nhật…": "Updating…",
   "Kiểm tra cập nhật": "Check for updates",
   "Kênh phát hành": "Release channel",
+  "Tự động cập nhật": "Update automatically",
+  "Tự cài bản mới khi không ai điều khiển máy hay chuyển tệp. Nếu đang bật chặn quảng cáo, hãy bấm Cập nhật ngay.": "Installs new versions while nobody controls the PC or moves files. With the ad filter on, choose Update now.",
   "Ổn định": "Stable",
   "Nhật ký hoạt động": "Activity log",
   "Ghi lỗi kết nối và lần đồng bộ": "Log connection errors and sync events",

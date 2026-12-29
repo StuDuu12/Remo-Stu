@@ -33,6 +33,7 @@ func (d *desktop) restorePreferences(path string) {
 	defer d.publishOptions()
 	b, err := os.ReadFile(path)
 	saved := desktopPreferences{desktopOptions: defaultOptions()}
+	saved.Look = 0
 	if err != nil || len(b) > 8192 || json.Unmarshal(b, &saved) != nil {
 		return
 	}

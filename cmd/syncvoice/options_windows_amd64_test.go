@@ -35,7 +35,7 @@ func TestSettingsChoicesReachThePhoneAndSurviveRestart(t *testing.T) {
 			t.Fatal("accepted", change)
 		}
 	}
-	want := desktopOptions{HidePersonal: true, ConfirmPair: true, BackupOff: true, displayOptions: displayOptions{TimeZone: "Asia/Tokyo", Hour12: true,
+	want := desktopOptions{Look: 1, HidePersonal: true, ConfirmPair: true, BackupOff: true, displayOptions: displayOptions{TimeZone: "Asia/Tokyo", Hour12: true,
 		Fahrenheit: true, Lunar: "off", CloseQuits: true, Appearance: ui.Appearance{Background: "oled", Accent: "violet", NumberFont: "inter", Density: "compact"}}}
 	for name, d := range map[string]*desktop{"running": d, "restarted": configDesktop(t, appData)} {
 		if d.options != want {
@@ -170,6 +170,16 @@ func TestWinRTInterfaceIDs(t *testing.T) {
 }
 
 // Every control on the Settings page must be one that Go accepts.
+func TestOldDefaultCornersBecomeTheNewOnesOnce(t *testing.T) {
+	for _, tc := range []struct{ look, radius, want int }{{0, 18, ui.DefaultAppearance().Radius}, {0, 24, 24}, {1, 18, 18}} {
+		options := defaultOptions()
+		options.Look, options.Appearance.Radius = tc.look, tc.radius
+		if got := options.repaired(); got.Appearance.Radius != tc.want || got.Look != 1 {
+			t.Errorf("%+v = %+v", tc, got)
+		}
+	}
+}
+
 func TestSettingsPageMatchesTheOptions(t *testing.T) {
 	page, err := studioAssets.ReadFile("studio/settings.html")
 	if err != nil {
@@ -212,7 +222,7 @@ func TestSettingsPageMatchesTheOptions(t *testing.T) {
 			}
 		}
 	}
-	if len(seen) != 13 {
+	if len(seen) != 14 {
 		t.Errorf("found %d options: %v", len(seen), seen)
 	}
 	_, list, _ := strings.Cut(string(page), `id="lock-after"`)

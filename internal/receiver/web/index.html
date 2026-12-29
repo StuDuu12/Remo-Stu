@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#07090c">
+  <meta name="theme-color" content="#0f1211">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <link rel="manifest" href="/syncvoice.webmanifest">
   <link rel="icon" type="image/png" sizes="64x64" href="/stathop-icon-64.png">
@@ -533,7 +533,7 @@
       <div class="dash-providers">
         <article class="dash-provider dash-claude" aria-label="Claude">
           <div class="dash-row dash-provider-heading">
-            <img class="dash-provider-icon" src="/dashboard-logos/claude.png" alt=""><h3>Claude</h3><span class="dash-chip" id="db-claude-plan">—</span>
+            <img class="dash-provider-icon" src="/dashboard-logos/claude.png" alt=""><h3>Claude</h3><span class="dash-label dash-no-usage" data-en="No data yet">Chưa có dữ liệu</span><span class="dash-chip" id="db-claude-plan">—</span>
             <span class="dash-trailing dash-label"><span data-en="Today">Hôm nay</span> <b class="dash-mono" id="db-claude-today">—</b></span>
           </div>
           <div class="dash-limit" id="db-claude-short">
@@ -553,7 +553,7 @@
         </article>
         <article class="dash-provider dash-codex" aria-label="Codex">
           <div class="dash-row dash-provider-heading">
-            <img class="dash-provider-icon" src="/dashboard-logos/codex.png" alt=""><h3>Codex</h3><span class="dash-chip" id="db-codex-plan">—</span>
+            <img class="dash-provider-icon" src="/dashboard-logos/codex.png" alt=""><h3>Codex</h3><span class="dash-label dash-no-usage" data-en="No data yet">Chưa có dữ liệu</span><span class="dash-chip" id="db-codex-plan">—</span>
             <span class="dash-trailing dash-label"><span data-en="Today">Hôm nay</span> <b class="dash-mono" id="db-codex-today">—</b></span>
           </div>
           <div class="dash-limit" id="db-codex-short">
@@ -573,7 +573,7 @@
         </article>
         <article class="dash-provider dash-antigravity" aria-label="Antigravity">
           <div class="dash-row dash-provider-heading">
-            <img class="dash-provider-icon" src="/dashboard-logos/antigravity.png" alt=""><h3>Antigravity</h3><span class="dash-chip" id="db-antigravity-plan">—</span>
+            <img class="dash-provider-icon" src="/dashboard-logos/antigravity.png" alt=""><h3>Antigravity</h3><span class="dash-label dash-no-usage" data-en="No data yet">Chưa có dữ liệu</span><span class="dash-chip" id="db-antigravity-plan">—</span>
             <span class="dash-trailing dash-label"><span data-en="Today">Hôm nay</span> <b class="dash-mono" id="db-antigravity-today">—</b></span>
           </div>
           <div class="dash-limit" id="db-antigravity-short">
@@ -604,30 +604,26 @@
         </header>
         <div class="dash-gauges">
           <div class="dash-gauge dash-cpu">
-            <div class="dash-ring">
-              <svg viewBox="0 0 58 58" aria-hidden="true"><circle cx="29" cy="29" r="24"/><circle id="db-cpu-arc" cx="29" cy="29" r="24" pathLength="100" stroke-dasharray="0 100" transform="rotate(-90 29 29)" hidden/></svg>
-              <span class="dash-mono" id="db-cpu">—</span>
+            <div class="dash-meter">
+              <span class="dash-mono" id="db-cpu">—</span><svg viewBox="0 0 100 4" preserveAspectRatio="none" aria-hidden="true"><path d="M0 2h100"/><path id="db-cpu-arc" d="M0 2h100" pathLength="100" stroke-dasharray="0 100" hidden/></svg>
             </div>
             <strong>CPU</strong><span class="dash-label dash-mono dash-gauge-detail" id="db-cpu-detail">—</span>
           </div>
           <div class="dash-gauge dash-ram">
-            <div class="dash-ring">
-              <svg viewBox="0 0 58 58" aria-hidden="true"><circle cx="29" cy="29" r="24"/><circle id="db-ram-arc" cx="29" cy="29" r="24" pathLength="100" stroke-dasharray="0 100" transform="rotate(-90 29 29)" hidden/></svg>
-              <span class="dash-mono" id="db-ram">—</span>
+            <div class="dash-meter">
+              <span class="dash-mono" id="db-ram">—</span><svg viewBox="0 0 100 4" preserveAspectRatio="none" aria-hidden="true"><path d="M0 2h100"/><path id="db-ram-arc" d="M0 2h100" pathLength="100" stroke-dasharray="0 100" hidden/></svg>
             </div>
             <strong>RAM</strong><span class="dash-label dash-mono dash-gauge-detail" id="db-ram-detail">—</span>
           </div>
           <div class="dash-gauge dash-gpu">
-            <div class="dash-ring">
-              <svg viewBox="0 0 58 58" aria-hidden="true"><circle cx="29" cy="29" r="24"/><circle id="db-gpu-arc" cx="29" cy="29" r="24" pathLength="100" stroke-dasharray="0 100" transform="rotate(-90 29 29)" hidden/></svg>
-              <span class="dash-mono" id="db-gpu">—</span>
+            <div class="dash-meter">
+              <span class="dash-mono" id="db-gpu">—</span><svg viewBox="0 0 100 4" preserveAspectRatio="none" aria-hidden="true"><path d="M0 2h100"/><path id="db-gpu-arc" d="M0 2h100" pathLength="100" stroke-dasharray="0 100" hidden/></svg>
             </div>
             <strong>GPU</strong><span class="dash-label dash-mono dash-gauge-detail" id="db-gpu-detail">—</span>
           </div>
           <div class="dash-gauge dash-heat">
-            <div class="dash-ring">
-              <svg viewBox="0 0 58 58" aria-hidden="true"><circle cx="29" cy="29" r="24"/><circle id="db-heat-arc" cx="29" cy="29" r="24" pathLength="100" stroke-dasharray="0 100" transform="rotate(-90 29 29)" hidden/></svg>
-              <span class="dash-mono" id="db-heat">—</span>
+            <div class="dash-meter">
+              <span class="dash-mono" id="db-heat">—</span><svg viewBox="0 0 100 4" preserveAspectRatio="none" aria-hidden="true"><path d="M0 2h100"/><path id="db-heat-arc" d="M0 2h100" pathLength="100" stroke-dasharray="0 100" hidden/></svg>
             </div>
             <strong data-en="Temperature">Nhiệt độ</strong><span class="dash-label dash-mono dash-gauge-detail" id="db-heat-detail">CPU pkg</span>
           </div>

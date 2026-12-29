@@ -106,12 +106,15 @@ node internal/receiver/web/phone.test.mjs
 
 The Windows build script also accepts `-Target macos-x64`, `-Target macos-arm64`, `-Target linux-x64`, or `-Target linux-arm64` to produce ZIPs and checksums. macOS packages contain a Finder-launchable app. GitHub Actions runs tests and builds the release targets when a version tag is pushed. A tag with a suffix, such as `v1.1.0-beta.1`, becomes a pre-release that only the Beta channel offers. Add release notes as `docs/releases/<tag>.md` before you push the tag.
 
-### Sign a release for Update now
+### Publish and sign updates
 
-Remo-Stu installs a new version by itself only when the Windows ZIP has a signature from a key in `internal/updates/release-keys.txt`. The private key stays on the maintainer's PC and never goes to GitHub, so access to the GitHub account alone is not enough to send an update to people. This is separate from a Windows digital signature.
+The **Release** workflow runs when a change of the app reaches `main`. It tests the code, raises the last number of the version, builds the Windows ZIP, signs it and publishes the release. Running copies of Remo-Stu install it by themselves. Push a tag such as `v1.1.0` to choose the version. A change of only the documents publishes nothing.
 
-1. Once, run `go run ./cmd/stathop-release key` and choose a password. It adds the public key to `release-keys.txt`, which belongs in the repository. Copy the private key it creates to a safe place outside this PC. **Without that file and its password you cannot sign, and everyone has to download the next version by hand.**
-2. After GitHub Actions has published a tag, run `go run ./cmd/stathop-release sign v1.1.0`. It downloads the published ZIP, compares its SHA-256 and writes `Remo-Stu-v1.1.0-windows-x64.zip.sig`.
-3. Add that file to the release on GitHub. Until then, Remo-Stu offers a normal download.
+Remo-Stu installs only a ZIP that has a signature from a key in `internal/updates/release-keys.txt`. This is separate from a Windows digital signature.
 
-To change the key, add the new public key on another line and publish a version signed with the old key. Sign later versions with the new key. GitHub Actions refuses to publish a tag when `release-keys.txt` has no key.
+1. Once, run `go run ./cmd/stathop-release ci-key FILE` with a file outside the repository. It adds the public key to `release-keys.txt`.
+2. On GitHub, open **Settings → Secrets and variables → Actions** and save the content of that file as `REMO_STU_SIGNING_KEY`. Without it the workflow stops before it publishes.
+3. Keep a copy of the file in a safe place. **Without the key, everyone has to download the next version by hand.**
+
+Whoever can change workflows in the repository can publish an update to every PC, so protect the GitHub account with two-factor authentication. To change the key, add the new public key on another line and publish a version signed with the old key. Sign later versions with the new key.
+

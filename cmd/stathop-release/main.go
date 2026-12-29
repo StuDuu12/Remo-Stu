@@ -26,6 +26,7 @@ import (
 const usage = `Remo-Stu – ký bản phát hành
 
   stathop-release key            Tạo khóa ký. Chỉ làm một lần.
+  stathop-release ci-key FILE    Tạo khóa ký cho GitHub Actions và ghi vào FILE.
   stathop-release sign v1.0.0    Tải bản Windows đã phát hành từ GitHub rồi ký.
 
 Khóa riêng được cất tại:
@@ -45,6 +46,8 @@ func main() {
 	switch args := flag.Args(); {
 	case len(args) == 1 && args[0] == "key":
 		err = createKey(*keyPath, readPassword, os.Stdout)
+	case len(args) == 2 && args[0] == "ci-key":
+		err = createCIKey(args[1], os.Stdout)
 	case len(args) == 2 && args[0] == "sign":
 		err = signRelease(ctx, *keyPath, args[1], *archive, *out, readPassword, os.Stdout)
 	case len(args) == 0:
@@ -154,6 +157,45 @@ func createKey(path string, password passwordReader, out io.Writer) error {
 	return nil
 }
 
+// ciKeyName is the GitHub Actions secret with the seed of the key in base64.
+const ciKeyName = "REMO_STU_SIGNING_KEY"
+
+func ciKey() (ed25519.PrivateKey, error) {
+	text := strings.TrimSpace(os.Getenv(ciKeyName))
+	if text == "" {
+		return nil, nil
+	}
+	seed, err := base64.StdEncoding.DecodeString(text)
+	if err != nil || len(seed) != ed25519.SeedSize {
+		return nil, errors.New(ciKeyName + " không phải khóa ký hợp lệ")
+	}
+	return ed25519.NewKeyFromSeed(seed), nil
+}
+
+// createCIKey writes a key without a password, because nobody can type one on
+// GitHub. It never prints the key.
+func createCIKey(path string, out io.Writer) error {
+	keys := publicKeyFile()
+	if keys == "" {
+		return errors.New("hãy chạy lệnh này trong thư mục mã nguồn Remo-Stu")
+	}
+	public, private, err := ed25519.GenerateKey(rand.Reader)
+	if err != nil {
+		return err
+	}
+	if err := os.MkdirAll(filepath.Dir(path), 0o700); err != nil {
+		return err
+	}
+	if err := writeNew(path, []byte(base64.StdEncoding.EncodeToString(private.Seed())+"\n")); err != nil {
+		return err
+	}
+	if err := addPublicKey(keys, base64.StdEncoding.EncodeToString(public)); err != nil {
+		return err
+	}
+	fmt.Fprintf(out, "Đã tạo khóa ký: %s\nLưu nội dung tệp vào secret %s trên GitHub và cất một bản ở nơi an toàn. Không gửi cho ai.\n", path, ciKeyName)
+	return nil
+}
+
 // publicKeyFile finds the Remo-Stu source folder from where the tool runs.
 func publicKeyFile() string {
 	starts := []string{}
@@ -195,7 +237,14 @@ func addPublicKey(path, line string) error {
 }
 
 func signRelease(ctx context.Context, keyPath, tag, archive, folder string, password passwordReader, out io.Writer) error {
-	sealed, err := os.ReadFile(keyPath)
+	automatic, err := ciKey()
+	if err != nil {
+		return err
+	}
+	var sealed []byte
+	if automatic == nil {
+		sealed, err = os.ReadFile(keyPath)
+	}
 	if errors.Is(err, os.ErrNotExist) {
 		return errors.New("chưa có khóa ký trên máy này. Hãy chạy: stathop-release key")
 	}
@@ -219,13 +268,15 @@ func signRelease(ctx context.Context, keyPath, tag, archive, folder string, pass
 		return err
 	}
 	fmt.Fprintf(out, "\nPhiên bản:  %s\nTệp:        %s\nDung lượng: %d byte\nSHA-256:    %s\n\n", s.Tag, s.Asset, s.Size, s.SHA256)
-	text, err := password("Mật khẩu của khóa: ")
-	if err != nil {
-		return err
-	}
-	key, err := openKey(sealed, text)
-	if err != nil {
-		return err
+	key := automatic
+	if key == nil {
+		text, err := password("Mật khẩu của khóa: ")
+		if err != nil {
+			return err
+		}
+		if key, err = openKey(sealed, text); err != nil {
+			return err
+		}
 	}
 	public := key.Public().(ed25519.PublicKey)
 	signature := updates.Sign(key, s)
@@ -233,6 +284,9 @@ func signRelease(ctx context.Context, keyPath, tag, archive, folder string, pass
 		return err
 	}
 	if !trusted(public) {
+		if automatic != nil {
+			return errors.New("khóa trong " + ciKeyName + " không khớp với internal/updates/release-keys.txt")
+		}
 		fmt.Fprintln(out, "\nChú ý: khóa này chưa có trong internal/updates/release-keys.txt, nên Remo-Stu sẽ không nhận chữ ký.")
 	}
 	file := filepath.Join(folder, name+updates.SignatureSuffix)

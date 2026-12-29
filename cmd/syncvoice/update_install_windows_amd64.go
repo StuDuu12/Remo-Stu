@@ -12,6 +12,7 @@ import (
 	"time"
 
 	"github.com/lxn/walk"
+	"github.com/lxn/win"
 	"golang.org/x/sys/windows"
 
 	"syncvoice/internal/updates"
@@ -21,6 +22,8 @@ const (
 	// The new version signals the event in this argument once it works.
 	updatedArgument      = "--updated="
 	updateFailedArgument = "--update-failed"
+	// The window was closed before an automatic update, so it stays closed.
+	updatedQuietArgument = "--updated-quiet="
 	updateEventPrefix    = `Local\Remo-Stu-updated-`
 	// A crash within this time brings the old version back.
 	updateTrial   = 5 * time.Second
@@ -37,15 +40,24 @@ func readLaunchOptions(arguments []string) launchOptions {
 	if len(arguments) != 1 {
 		return launchOptions{}
 	}
-	event, updated := strings.CutPrefix(arguments[0], updatedArgument)
-	if updated && strings.HasPrefix(event, updateEventPrefix) {
-		return launchOptions{updated: event}
+	for _, argument := range []string{updatedArgument, updatedQuietArgument} {
+		event, updated := strings.CutPrefix(arguments[0], argument)
+		if updated && strings.HasPrefix(event, updateEventPrefix) {
+			return launchOptions{updated: event, background: argument == updatedQuietArgument}
+		}
 	}
 	return launchOptions{background: arguments[0] == backgroundArgument, updateFailed: arguments[0] == updateFailedArgument}
 }
 
 // installUpdate downloads and checks the new version while Remo-Stu stays in use.
 func (d *desktop) installUpdate() {
+	if !d.updateView.installing {
+		d.updateView.automatic = false
+		d.startUpdate()
+	}
+}
+
+func (d *desktop) startUpdate() {
 	view, o := &d.updateView, &d.dashboard.overview
 	offer := view.state.Package
 	if view.installing || offer == nil || o.ctx == nil {
@@ -79,13 +91,15 @@ func (d *desktop) installUpdate() {
 				d.updateProblem(err)
 				return
 			}
-			if !d.confirmUpdateRestart() {
+			// Somebody may have started to use Remo-Stu during the download.
+			if view.automatic && !d.quiet() || !view.automatic && !d.confirmUpdateRestart() {
 				next.Discard()
 				view.installing = false
 				d.renderUpdate()
 				return
 			}
-			d.logger().Info("update ready", "version", offer.Tag)
+			d.logger().Info("update ready", "version", offer.Tag, "automatic", view.automatic)
+			next.Hidden = !win.IsWindowVisible(d.window.Handle())
 			d.quitThen(next)
 		})
 	}()
@@ -107,24 +121,26 @@ func (d *desktop) updateProblem(err error) {
 
 // confirmUpdateRestart asks only when the restart would interrupt something.
 func (d *desktop) confirmUpdateRestart() bool {
-	server := d.server
-	if server == nil {
-		return true
-	}
-	interrupts := server.RemoteControlActive()
-	for _, device := range server.Devices() {
-		// A phone without Remember needs a new QR code after the restart.
-		if connection, ok := server.DeviceConnection(device.ID); ok && connection.Online && !connection.Remembered {
-			interrupts = true
-		}
-	}
-	if !interrupts {
+	if d.server == nil || !d.restartInterruptsPhone() {
 		return true
 	}
 	return walk.MsgBox(d.window, "Remo-Stu", d.text(
 		"Đã tải xong bản mới. Remo-Stu sẽ đóng rồi tự mở lại, nên việc đang làm trên điện thoại sẽ dừng. Điện thoại chưa được ghi nhớ cần quét lại mã QR.\n\nCập nhật ngay?",
 		"The new version is ready. Remo-Stu will close and open again, which stops what your phone is doing. A phone that is not remembered must scan the QR code again.\n\nUpdate now?"),
 		walk.MsgBoxYesNo|walk.MsgBoxIconQuestion) == walk.DlgCmdYes
+}
+
+func (d *desktop) restartInterruptsPhone() bool {
+	if d.server.RemoteControlActive() {
+		return true
+	}
+	for _, device := range d.server.Devices() {
+		// A phone without Remember needs a new QR code after the restart.
+		if connection, ok := d.server.DeviceConnection(device.ID); ok && connection.Online && !connection.Remembered {
+			return true
+		}
+	}
+	return false
 }
 
 // afterLaunch reports the result of an update and removes the old version.
@@ -138,6 +154,7 @@ func (d *desktop) afterLaunch(ctx context.Context, launch launchOptions) {
 	}
 	switch {
 	case launch.updateFailed:
+		d.updateView.rolledBack = true
 		d.logger().Error("the new version did not start; the old one is back")
 		d.onUI(func() {
 			walk.MsgBox(d.window, "Remo-Stu", fmt.Sprintf(d.text(
@@ -195,7 +212,7 @@ func signalUpdated(name string) error {
 func finishUpdate(next *updates.Replacement, trial time.Duration) {
 	err := next.Apply()
 	if err == nil {
-		if err = startUpdated(startProgram(next.Program()), trial); err == nil {
+		if err = startUpdated(startProgram(next.Program()), next.Hidden, trial); err == nil {
 			return
 		}
 		if undo := next.Rollback(); undo != nil {
@@ -215,7 +232,7 @@ func startProgram(program string, arguments ...string) *exec.Cmd {
 }
 
 // startUpdated starts the new version and waits until it works.
-func startUpdated(command *exec.Cmd, timeout time.Duration) error {
+func startUpdated(command *exec.Cmd, hidden bool, timeout time.Duration) error {
 	name := updateEventPrefix + rand.Text()
 	path, err := windows.UTF16PtrFromString(name)
 	if err != nil {
@@ -226,7 +243,11 @@ func startUpdated(command *exec.Cmd, timeout time.Duration) error {
 		return err
 	}
 	defer windows.CloseHandle(event)
-	command.Args = append(command.Args, updatedArgument+name)
+	argument := updatedArgument
+	if hidden {
+		argument = updatedQuietArgument
+	}
+	command.Args = append(command.Args, argument+name)
 	if err := command.Start(); err != nil {
 		return err
 	}

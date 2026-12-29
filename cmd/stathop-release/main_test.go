@@ -97,6 +97,47 @@ func TestCreateKeyThenSign(t *testing.T) {
 	}
 }
 
+func TestCIKeySignsWithoutAPassword(t *testing.T) {
+	root := t.TempDir()
+	keys := filepath.Join(root, "internal", "updates", "release-keys.txt")
+	if err := errors.Join(os.MkdirAll(filepath.Dir(keys), 0o755), os.WriteFile(keys, []byte("# keys\n"), 0o600)); err != nil {
+		t.Fatal(err)
+	}
+	t.Chdir(root)
+	path := filepath.Join(t.TempDir(), "new", "ci.key")
+	var text strings.Builder
+	if err := createCIKey(path, &text); err != nil {
+		t.Fatal(err)
+	}
+	secret, _ := os.ReadFile(path)
+	if strings.Contains(text.String(), strings.TrimSpace(string(secret))) {
+		t.Error("the key was printed")
+	}
+	if err := createCIKey(path, io.Discard); err == nil {
+		t.Error("the existing key was replaced")
+	}
+	t.Setenv(ciKeyName, string(secret))
+	out, archive := t.TempDir(), writeArchive(t, "Remo-Stu.exe")
+	if err := signRelease(context.Background(), "missing", "v1.2.3", archive, out, answers(), io.Discard); err != nil {
+		t.Fatal(err)
+	}
+	content, _ := os.ReadFile(keys)
+	signature, _ := os.ReadFile(filepath.Join(out, "Remo-Stu-v1.2.3-windows-x64.zip.sig"))
+	if s, err := updates.Verify(updates.ParseKeys(string(content)), signature); err != nil || s.Tag != "v1.2.3" {
+		t.Errorf("signature = %+v, %v", s, err)
+	}
+	if err := os.WriteFile(keys, []byte("# keys\n"), 0o600); err != nil {
+		t.Fatal(err)
+	}
+	if err := signRelease(context.Background(), "missing", "v1.2.3", archive, out, answers(), io.Discard); err == nil {
+		t.Error("signed with a key that Remo-Stu does not trust")
+	}
+	t.Setenv(ciKeyName, "damaged")
+	if err := signRelease(context.Background(), "missing", "v1.2.3", archive, out, answers(), io.Discard); err == nil {
+		t.Error("a damaged key was accepted")
+	}
+}
+
 func TestDamagedKeyFile(t *testing.T) {
 	for _, text := range []string{"", keyTitle, keyTitle + "\nAAAA\n", keyTitle + "\n?\n", "other\nAAAA\n"} {
 		if _, err := openKey([]byte(text), "x"); err == nil {

@@ -2,8 +2,11 @@
 #phone-fullscreen-open {
   position:fixed; z-index:5; right:var(--sv-right); bottom:var(--sv-bottom);
   margin:0; min-height:44px; padding:8px 14px; border:1px solid var(--sv-line);
-  border-radius:12px; background:var(--sv-card); color:var(--sv-accent); font:600 13px var(--sv-ui);
+  border-radius:8px; background:var(--c-control-raised); color:var(--sv-ink); font:600 13px var(--sv-ui);
 }
+/* The board needs this corner. The settings of the phone page keep the button. */
+html[data-phone-dashboard=true] #phone-fullscreen-open { animation:sv-leave .3s 6s both; }
+@keyframes sv-leave { to { opacity:0; visibility:hidden; } }
 html[data-trackpad-expanded=true] #phone-fullscreen-open { display:none; }
 #app-pair { margin-top:14px; }
 #pair-confirm { margin-top:14px; display:grid; gap:8px; }
@@ -49,13 +52,13 @@ html[data-mode=ocr] #scan-panel { grid-template-columns:minmax(0,1fr) clamp(270p
 #panel-images :is(.work-file-pick,.work-file-send),#panel-ocr :is(.scan-source,.scan-result),
 #panel-media :is(.media-card,.empty-state),#panel-mouse :is(#trackpad-settings,.empty-state) {
   min-height:0; min-width:0; margin:0; padding:calc(12px * var(--density)); border-radius:calc(var(--widget-radius) * 1px);
-  background:var(--sv-card); border:1px solid var(--sv-line); overflow:auto; color:var(--sv-ink);
+  background:var(--sv-card); border:0; overflow:auto; color:var(--sv-ink);
 }
 :is(#panel-media,#panel-images,#panel-mouse,#panel-ocr) :is(h2,h3) { font:600 13px var(--sv-ui); color:var(--sv-ink); margin:0; }
 :is(#panel-media,#panel-images,#panel-mouse,#panel-ocr) :is(p,small,.hint,.message) { font-size:12px; line-height:1.5; }
 :is(#panel-media,#panel-images,#panel-mouse,#panel-ocr) button:not(.scan-corner),
 #panel-images :is(.file-source,.file-destinations label,#image-queue li,#inbox-files li) {
-  margin:0; min-height:40px; border:1px solid var(--c-field-line); border-radius:12px;
+  margin:0; min-height:40px; border:0; border-radius:8px;
   background:var(--c-control); color:var(--sv-ink); font:500 12px var(--sv-ui); padding:6px 9px;
 }
 :is(#panel-media,#panel-images,#panel-mouse,#panel-ocr) button:disabled { opacity:.52; }
@@ -242,7 +245,7 @@ html[data-mode=ocr] #page-screen-awake { display:none; }
 #panel-mouse #trackpad-help { margin:0; }
 html:not([data-trackpad-expanded=true]) #trackpad-settings #trackpad-area {
   background:radial-gradient(var(--c-touchpad) 1px,transparent 1px) 0 0/16px 16px,var(--c-sunken);
-  border:1px solid var(--sv-line); color:var(--c-soft-muted); border-radius:14px; flex:1; min-height:110px; height:auto; margin:0;
+  border:1px solid var(--sv-line); color:var(--c-soft-muted); border-radius:8px; flex:1; min-height:110px; height:auto; margin:0;
   position:relative; overflow:hidden; padding:0;
 }
 #trackpad-area .pad-help { position:absolute; inset:0 44px 0 0; display:flex; flex-direction:column; gap:8px; align-items:center; justify-content:center; text-align:center; font:12px var(--sv-ui); pointer-events:none; }
@@ -414,7 +417,7 @@ html[data-control=true] #panel-media { display:flex; flex-direction:column; gap:
 #panel-text .sv-tools button { min-width:44px; }
 #phone-settings summary { min-height:44px; align-content:center; }
 /* The camera area stays dark on every background, like a viewfinder. */
-#panel-ocr .scan-source { --sv-ink:#e8ebef; --sv-muted:#9aa2ad; --sv-detail:#c3c9d2; --sv-card:#12151a; --sv-line:#1e232b; --sv-accent:#7dd3fc; --sv-bg:#07090c; --c-card-glass:#12151ad9; --c-line-strong:#2a303a; --c-chip:#1c2129; --c-control:#171b21; color:var(--sv-ink); }
+#panel-ocr .scan-source { --sv-ink:#eaedec; --sv-muted:#a0a8a5; --sv-detail:#c7cecc; --sv-card:#1a1e1c; --sv-line:#262c2a; --sv-accent:#8cc8e6; --sv-bg:#0f1211; --c-card-glass:#1a1e1cd9; --c-line-strong:#323937; --c-chip:#242927; --c-control:#1f2422; color:var(--sv-ink); }
 
 /* What is open on the PC, before it sleeps or shuts down. */
 .run-sheet ul { list-style: none; margin: 0; padding: 0; }

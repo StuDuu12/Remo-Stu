@@ -16,8 +16,8 @@ html[data-phone-dashboard=true][data-mode-rail=bottom] #phone-dashboard { paddin
 html[data-mode-rail=bottom] #db-layout-mode { display: none; }
 /* Landscape has no bar, so the PC heading is the way into the other pages. */
 html[data-mode-rail=side] #db-host-title {
-  position: relative; margin-block: -4rem; padding: 3rem 9rem; border: 1rem solid var(--c-rail-badge-line); border-radius: 9rem;
-  background: var(--sv-selected); color: var(--sv-accent); cursor: pointer;
+  position: relative; margin-block: -4rem; padding: 3rem 8rem; border-radius: 6rem;
+  background: var(--c-control-raised); color: var(--sv-ink); cursor: pointer;
 }
 html[data-mode-rail=side] #db-host-title::before { content: "☰"; margin-inline-end: 6rem; }
 html[data-mode-rail=side] #db-host-title::after {
@@ -29,11 +29,12 @@ html[data-phone-dashboard=true] #phone-settings { font-size:16px; }
 #mode-rail {
   position: fixed;
   z-index: 31;
-  inset: var(--sv-top) auto var(--sv-bottom) var(--sv-left);
-  width: var(--sv-rail-width);
-  padding: 8px 4px;
-  border: 1px solid var(--c-rail-line);
-  border-radius: 18px;
+  inset: 0 auto 0 0;
+  box-sizing: border-box;
+  width: calc(var(--sv-rail-width) + var(--sv-left) - 4px);
+  padding: var(--sv-top) 6px var(--sv-bottom) calc(var(--sv-left) - 10px);
+  border: 0 solid var(--c-rail-line);
+  border-inline-end-width: 1px;
   background: var(--c-rail);
   display: flex;
   align-items: center;
@@ -51,7 +52,7 @@ html[data-phone-dashboard=true] #phone-settings { font-size:16px; }
   background: transparent;
   color: var(--sv-muted);
   font: 500 10px var(--sv-ui);
-  border-radius: 12px;
+  border-radius: 8px;
   border: 0;
   display: flex;
   align-items: center;
@@ -59,7 +60,8 @@ html[data-phone-dashboard=true] #phone-settings { font-size:16px; }
   flex-direction: column;
   gap: 3px;
 }
-#mode-rail [aria-current="page"] { background: var(--sv-selected); color: var(--sv-accent); }
+#mode-rail [aria-current="page"] { color: var(--sv-ink); font-weight: 600; box-shadow: inset 3px 0 var(--sv-accent); border-radius: 0; }
+#mode-rail [aria-current="page"] svg { color: var(--sv-accent); }
 #mode-rail #mode-pc { margin-top: auto; height: 40px; min-height: 40px; }
 /* Share the space reserved for navigation across all workspace panels. */
 html[data-workspace=true] { scroll-padding-bottom: var(--sv-workspace-bottom); }
@@ -68,16 +70,18 @@ html[data-workspace=true][data-mode-rail=side] {
   --sv-workspace-left: calc(var(--sv-left) + var(--sv-rail-width) + 10px);
 }
 html:is([data-workspace=true],[data-phone-dashboard=true])[data-mode-rail=bottom] #mode-rail {
-  inset: auto var(--sv-right) var(--sv-bottom) var(--sv-left);
-  width: auto; height: var(--sv-nav-height);
-  padding: 4px; flex-direction: row; gap: 2px; overflow: hidden;
+  inset: auto 0 0 0;
+  width: auto; height: calc(var(--sv-nav-height) + var(--sv-bottom) - 4px);
+  padding: 0 var(--sv-right) calc(var(--sv-bottom) - 8px) var(--sv-left); border-width: 1px 0 0;
+  flex-direction: row; gap: 2px; overflow: hidden;
 }
+html[data-mode-rail=bottom] #mode-rail [aria-current="page"] { box-shadow: inset 0 3px var(--sv-accent); }
 html:is([data-workspace=true],[data-phone-dashboard=true])[data-mode-rail=bottom] #mode-rail button {
   /* Longer names get more room, so that seven tabs fit without wrapping. */
-  flex: 1 1 auto; width: auto; min-width: min(40px, 11vw); height: 44px; gap: 2px; line-height: 1; white-space: nowrap;
+  flex: 1 1 auto; width: auto; min-width: min(40px, 11vw); height: 100%; gap: 2px; line-height: 1; white-space: nowrap;
 }
 html:is([data-workspace=true],[data-phone-dashboard=true])[data-mode-rail=bottom] #mode-rail button span { max-width: 100%; text-align: center; }
-html:is([data-workspace=true],[data-phone-dashboard=true])[data-mode-rail=bottom] #mode-rail #mode-pc { margin: 0; height: 44px; min-height: 44px; }
+html:is([data-workspace=true],[data-phone-dashboard=true])[data-mode-rail=bottom] #mode-rail #mode-pc { margin: 0; height: 100%; min-height: 44px; }
 #mode-pc i { background: var(--c-green); width: 8px; height: 8px; border-radius: 50%; }
 #mode-rail button:disabled { color: var(--c-faint); opacity: .75; }
 html[data-composer="true"], html[data-composer="true"] body { background: var(--sv-bg); }
@@ -96,7 +100,6 @@ html[data-composer="true"] #panel-text {
   margin: 0;
   color: var(--sv-ink);
   font: 13px var(--sv-ui);
-  --sv-radius: 18px;
   --switch-width: 40px;
   --switch-height: 24px;
 }
@@ -107,7 +110,6 @@ html[data-composer="true"] #panel-text {
   margin: 0;
   padding: calc(12px * var(--density));
   gap: calc(10px * var(--density));
-  border: 1px solid var(--sv-line);
   background: var(--sv-card);
   overflow: auto;
 }

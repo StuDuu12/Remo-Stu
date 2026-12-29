@@ -25,8 +25,11 @@ type windowsUpdateView struct {
 	installing bool
 	percent    int
 	problem    string
-	blocked    bool   // Remo-Stu may not write to its folder.
-	told       string // version that a balloon already announced
+	blocked    bool      // Remo-Stu may not write to its folder.
+	told       string    // version that a balloon already announced
+	automatic  bool      // the update in progress started by itself
+	rolledBack bool      // the version on offer did not start on this PC
+	wait       time.Time // no automatic attempt before this
 }
 
 func (d *desktop) updateWidgets() declarative.Composite {
@@ -55,8 +58,10 @@ func (d *desktop) updateWidgets() declarative.Composite {
 }
 
 const (
-	updateInterval = 24 * time.Hour
-	updateRetry    = 4 * time.Hour
+	updateInterval = time.Hour
+	updateRetry    = time.Hour
+	// How often a version on offer looks for a quiet moment.
+	updateQuiet = time.Minute
 )
 
 // updateDue uses the clock on the wall, because timers stand still while the PC
@@ -69,7 +74,7 @@ func updateDue(now, last time.Time, state updates.State) bool {
 	return state != updates.Development && (age >= updateInterval || age < 0)
 }
 
-// checkForUpdates looks at launch and then once a day.
+// checkForUpdates looks at launch and then once an hour.
 func (d *desktop) checkForUpdates(ctx context.Context) {
 	d.tray.MessageClicked().Attach(func() {
 		d.openStudioPage("settings")
@@ -77,7 +82,7 @@ func (d *desktop) checkForUpdates(ctx context.Context) {
 	beta := make(chan bool, 1)
 	beta <- d.options.Beta
 	go func() {
-		ticker := time.NewTicker(time.Hour)
+		ticker := time.NewTicker(updateQuiet)
 		defer ticker.Stop()
 		var last time.Time
 		var state updates.State
@@ -102,9 +107,42 @@ func (d *desktop) checkForUpdates(ctx context.Context) {
 			case <-ctx.Done():
 				return
 			case <-ticker.C:
+				d.onUI(d.autoUpdate)
 			}
 		}
 	}()
+}
+
+// quiet reports that a restart interrupts nobody. A remembered phone that only
+// shows the Board reconnects by itself.
+func (d *desktop) quiet() bool {
+	hwnd := d.window.Handle()
+	if win.IsWindowVisible(hwnd) && win.GetForegroundWindow() == hwnd {
+		return false
+	}
+	if d.server == nil {
+		return true
+	}
+	return !d.server.MovingFiles() && !d.restartInterruptsPhone()
+}
+
+// installsAlone reports that the version on offer needs no button. The ad
+// filter asks for administrator rights at every start, so somebody must be there.
+func (d *desktop) installsAlone() bool {
+	return d.updateView.automaticOffer(d.options.AskUpdate, d.options.FailedUpdate) && !d.dnsFilter.State().Automatic
+}
+
+func (v *windowsUpdateView) automaticOffer(ask bool, failed string) bool {
+	return !ask && !v.installing && !v.blocked && v.state.Package != nil && v.state.Package.Tag != failed
+}
+
+// autoUpdate installs the version on offer as soon as that disturbs nobody.
+func (d *desktop) autoUpdate() {
+	if !time.Now().Before(d.updateView.wait) && d.installsAlone() && d.quiet() {
+		d.updateView.wait = time.Now().Add(updateRetry)
+		d.updateView.automatic = true
+		d.startUpdate()
+	}
 }
 
 func (d *desktop) foundUpdate(found updates.Status, beta bool) {
@@ -121,6 +159,14 @@ func (d *desktop) foundUpdate(found updates.Status, beta bool) {
 		return
 	}
 	view.told = found.LatestVersion
+	if view.rolledBack && view.state.Package != nil {
+		view.rolledBack = false
+		d.options.FailedUpdate = view.state.Package.Tag
+		d.savePreferences()
+	}
+	if d.installsAlone() {
+		return // It installs by itself. The sidebar shows it until then.
+	}
 	// The sidebar still shows the version if Windows suppresses the balloon.
 	_ = d.tray.ShowInfo("Remo-Stu", fmt.Sprintf(d.text(
 		"Đã có Remo-Stu %s. Mở Remo-Stu để cập nhật.",
@@ -191,6 +237,9 @@ func (d *desktop) updateMessage() string {
 		return fmt.Sprintf(d.text("Đang tải %s… %d%%", "Downloading %s… %d%%"), view.state.LatestVersion, view.percent)
 	case view.problem != "":
 		return view.problem
+	case d.installsAlone():
+		return fmt.Sprintf(d.text("Có phiên bản %s. Remo-Stu tự cài khi bạn không dùng, rồi tự mở lại.",
+			"Version %s is available. Remo-Stu installs it when you are not using it, then opens again."), view.state.LatestVersion)
 	case view.state.Package != nil:
 		return fmt.Sprintf(d.text("Có phiên bản %s. Remo-Stu sẽ tự mở lại sau khi cập nhật.",
 			"Version %s is available. Remo-Stu opens again after the update."), view.state.LatestVersion)

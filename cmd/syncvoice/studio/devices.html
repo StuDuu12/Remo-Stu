@@ -8,23 +8,23 @@
 <style>__CSS__</style>
 </head>
 <body>
-<div id="shell" style="min-height: 100vh; background: #07090C; color: #E8EBEF; font-family: Inter, system-ui, sans-serif; display: flex; flex-wrap: wrap">
-<div id="sidebar" style="background: #0B0E12; border-right: 1px solid #1A1F26">
-<nav aria-label="Điều hướng chính" style="box-sizing: border-box; padding: 20px 14px; display: flex; flex-direction: column; gap: 18px; font-family: Inter, system-ui, sans-serif; color: #E8EBEF; background: #0B0E12; min-height: 800px">
+<div id="shell" style="min-height: 100vh; background: var(--c-bg); color: var(--c-ink); font-family: Inter, system-ui, sans-serif; display: flex; flex-wrap: wrap">
+<div id="sidebar" style="background: var(--c-bg); border-right: 1px solid var(--c-rail-line)">
+<nav aria-label="Điều hướng chính" style="box-sizing: border-box; padding: 20px 14px; display: flex; flex-direction: column; gap: 18px; font-family: Inter, system-ui, sans-serif; color: var(--c-ink); background: var(--c-bg); min-height: 800px">
 <div style="display: flex; align-items: center; gap: 10px; padding: 0 6px">
 <img src="__APP_ICON__" width="32" height="32" alt="" style="flex: none">
 <div style="display: flex; flex-direction: column">
 <span style="font-size: 15px; font-weight: 700">Remo-Stu</span>
-<span style="font-size: 11.5px; color: #9AA2AD">Cấu hình dashboard</span>
+<span style="font-size: 11.5px; color: var(--c-muted)">Cấu hình dashboard</span>
 </div>
 </div>
-<button class="summary" title="Chọn điện thoại" data-page-link="devices" style="display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 12px; background: #12151A; border: 1px solid #1E232B">
-<svg aria-hidden="true" fill="none" height="18" viewBox="0 0 24 24" stroke="#C3C9D2" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" width="18"><rect height="12" rx="2.5" width="20" x="2" y="6"></rect><path d="M18 12h.01"></path></svg>
+<button class="summary" title="Chọn điện thoại" data-page-link="devices" style="display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 10px; background: var(--c-card); border: 1px solid var(--c-line)">
+<svg aria-hidden="true" fill="none" height="18" viewBox="0 0 24 24" stroke="#c7cecc" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" width="18"><rect height="12" rx="2.5" width="20" x="2" y="6"></rect><path d="M18 12h.01"></path></svg>
 <div style="display: flex; flex-direction: column; min-width: 0">
 <span id="name" style="font-size: 13px; font-weight: 600">Điện thoại chính</span>
-<span id="presence" style="font-size: 11.5px; color: #9AA2AD; display: flex; align-items: center; gap: 5px"><span style="width: 7px; height: 7px; border-radius: 50%; background: #4ADE80"></span>Chưa kết nối</span>
+<span id="presence" style="font-size: 11.5px; color: var(--c-muted); display: flex; align-items: center; gap: 5px"><span style="width: 7px; height: 7px; border-radius: 50%; background: var(--c-green)"></span>Chưa kết nối</span>
 </div>
-<!-- planned --><span style="margin-left: auto; font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #C3C9D2">—</span><!-- /planned -->
+<!-- planned --><span style="margin-left: auto; font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--c-detail)">—</span><!-- /planned -->
 </button>
 <div class="group"><span class="sec">Thiết kế</span><button data-page-link="layout"><svg aria-hidden="true" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24" width="18"><path d="M3 3h7v9H3zM14 3h7v5h-7zM14 12h7v9h-7zM3 16h7v5H3z"></path></svg><span>Bố cục màn hình</span></button></div>
 <div class="group"><span class="sec">Dữ liệu</span><button data-page-link="sources"><svg aria-hidden="true" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24" width="18"><path d="M4 6c0-1.7 3.6-3 8-3s8 1.3 8 3-3.6 3-8 3-8-1.3-8-3zM4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"></path></svg><span>Nguồn dữ liệu</span></button>
@@ -46,7 +46,7 @@ __PAGES__
 <header style="display: flex; flex-wrap: wrap; align-items: flex-end; gap: 16px">
 <div style="flex: 1 1 320px; min-width: 0">
 <h1 style="margin: 0; font-size: 24px; font-weight: 700; letter-spacing: -0.01em">Thiết bị</h1>
-<p style="margin: 4px 0 0; font-size: 13px; color: #9AA2AD">Điện thoại đã ghép đôi và mã QR để ghép thêm.</p>
+<p style="margin: 4px 0 0; font-size: 13px; color: var(--c-muted)">Điện thoại đã ghép đôi và mã QR để ghép thêm.</p>
 </div>
 <button class="btn pri" data-act="pair"><svg aria-hidden="true" fill="none" height="16" viewBox="0 0 24 24" stroke="currentColor" stroke-linecap="round" stroke-width="2" width="16"><path d="M12 5v14M5 12h14"></path></svg>Ghép đôi thiết bị mới</button>
 </header><div hidden="" id="notice" role="status"></div>
@@ -72,7 +72,7 @@ __PAGES__
 </div>
 <div style="display: flex; gap: 8px">
 <button class="btn" data-act="access" data-value="primary" style="flex: 1">—</button>
-<button class="btn" data-act="disconnect" style="flex: 1; color: #FCA5A5">Ngắt kết nối</button>
+<button class="btn" data-act="disconnect" style="flex: 1; color: var(--c-rose)">Ngắt kết nối</button>
 </div>
 </div>
 </template>
@@ -94,7 +94,7 @@ __PAGES__
 </div>
 <div class="set">
 <div style="flex: 1; min-width: 0"><div style="font-size: 13.5px; font-weight: 500">Độ sáng ban ngày</div><div class="lbl">Ghi đè độ sáng hệ thống khi mở dashboard</div></div>
-<input aria-label="Độ sáng ban ngày" disabled="" max="100" min="0" style="width: 200px; accent-color: #7DD3FC" title="Chưa hỗ trợ" type="range" value="70"/>
+<input aria-label="Độ sáng ban ngày" disabled="" max="100" min="0" style="width: 200px; accent-color: var(--c-accent)" title="Chưa hỗ trợ" type="range" value="70"/>
 <span class="mono" style="font-size: 13px; width: 40px; text-align: right">—</span>
 </div>
 <div class="set">
@@ -117,40 +117,21 @@ __PAGES__
 <div class="schedule"><span>Làm việc</span><span>Chưa hỗ trợ</span></div>
 <div class="schedule"><span>Buổi tối</span><span>Chưa hỗ trợ</span></div>
 <div class="schedule"><span>Cuối tuần</span><span>Chưa hỗ trợ</span></div>
-<button class="btn" disabled="" style="height: 36px; border-style: dashed; background: transparent; color: #AEB5BF" title="Chưa hỗ trợ">+ Thêm khung giờ</button>
+<button class="btn" disabled="" style="height: 36px; border-style: dashed; background: transparent; color: var(--c-soft)" title="Chưa hỗ trợ">+ Thêm khung giờ</button>
 </div>
 </div>
 </section><!-- /planned -->
-</div>
-<div class="pairing" style="flex: 1 1 340px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
-<section aria-label="Ghép đôi thiết bị mới" class="sv-card" style="padding: 20px; display: flex; flex-direction: column; gap: 14px; align-items: center">
-<div style="align-self: stretch; display: flex; justify-content: space-between; align-items: center"><h2 style="margin: 0; font-size: 16px; font-weight: 600">Ghép đôi bằng mã QR</h2><span class="sv-chip mono" id="clock">—</span></div>
-<div class="pair-access"><span class="lbl" id="pair-access-label">Quyền cho mã này</span>
-<div class="seg" role="group" aria-labelledby="pair-access-label"><button data-pair-access="full" aria-pressed="true">Đầy đủ</button><button data-pair-access="view" aria-pressed="false">Chỉ xem Tổng quan</button><button data-pair-access="remote" aria-pressed="false">Trackpad và nhạc</button><button data-pair-access="files" aria-pressed="false">Chỉ gửi nhận tệp</button></div>
-<p class="lbl" id="pair-access-hint"></p></div>
-<div class="qr" style="width: 200px; height: 200px; padding: 14px; box-sizing: border-box; background: #F4F6F8; border-radius: 14px">
-<img alt="Mã QR ghép đôi" height="172" hidden="" id="qr" width="172"/><span id="qr-hint">Tạo mã mới</span>
-</div>
-<div class="pair-digits" data-pair-digits hidden><div class="lbl">Nhập mã này trên điện thoại</div><strong class="mono"></strong><div class="lbl" data-pair-device></div></div>
-<div class="pair-typed" data-pair-typed hidden><span class="lbl">Không quét được? Gõ địa chỉ này vào trình duyệt trên điện thoại</span><b class="mono"></b><span class="lbl">rồi nhập mã</span><strong class="mono"></strong></div>
-<ol style="align-self: stretch; margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 6px; font-size: 12.5px; color: #C3C9D2">
-<li id="pair-network">Kết nối điện thoại cùng mạng với PC</li>
-<li>Mở Camera và quét mã QR trên đây</li>
-<li>Chạm liên kết để mở Remo-Stu</li>
-</ol>
-<button class="btn" data-act="pair" style="align-self: stretch">Tạo mã mới</button>
-</section>
 <section aria-label="Kết nối" class="sv-card" style="padding: 8px 20px 12px">
 <div style="display: flex; align-items: center; min-height: 48px"><h2 style="margin: 0; font-size: 16px; font-weight: 600">Kết nối</h2>
 <button class="more" data-dialog="connection">Nâng cao</button></div>
 <!-- planned --><fieldset style="border: none; margin: 0; padding: 0 0 10px; display: flex; flex-direction: column; gap: 8px">
 <legend class="sec" style="padding: 0 0 8px">Cách điện thoại nhận dữ liệu</legend>
-<label style="display: flex; gap: 10px; align-items: flex-start; padding: 10px 12px; border-radius: 10px; border: 1px solid #2B4256; background: #111A23; cursor: pointer">
-<input checked="" disabled="" name="conn" style="margin: 3px 0 0; accent-color: #7DD3FC" title="Chưa hỗ trợ" type="radio"/>
+<label style="display: flex; gap: 10px; align-items: flex-start; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--c-accent-focus); background: var(--c-picked); cursor: pointer">
+<input checked="" disabled="" name="conn" style="margin: 3px 0 0; accent-color: var(--c-accent)" title="Chưa hỗ trợ" type="radio"/>
 <span><span style="font-size: 13.5px; font-weight: 500">Mạng nội bộ (LAN)</span><br/><span class="lbl">Nhanh nhất, chỉ khi cùng Wi-Fi</span></span>
 </label>
-<label style="display: flex; gap: 10px; align-items: flex-start; padding: 10px 12px; border-radius: 10px; border: 1px solid #1E232B; cursor: pointer">
-<input disabled="" name="conn" style="margin: 3px 0 0; accent-color: #7DD3FC" title="Chưa hỗ trợ" type="radio"/>
+<label style="display: flex; gap: 10px; align-items: flex-start; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--c-line); cursor: pointer">
+<input disabled="" name="conn" style="margin: 3px 0 0; accent-color: var(--c-accent)" title="Chưa hỗ trợ" type="radio"/>
 <span><span style="font-size: 13.5px; font-weight: 500">Qua Internet (relay)</span><br/><span class="lbl">Mã hoá đầu-cuối, dùng khi ra ngoài</span></span>
 </label>
 </fieldset><!-- /planned -->
@@ -158,6 +139,26 @@ __PAGES__
 <!-- planned --><div class="set"><div style="flex: 1"><div style="font-size: 13.5px; font-weight: 500">Điều khiển từ điện thoại</div><div class="lbl">Bấm Pomodoro, làm mới, đổi trang</div></div><input aria-label="Điều khiển từ điện thoại" class="sv-toggle" disabled="" title="Chưa hỗ trợ" type="checkbox"/></div><!-- /planned -->
 <!-- planned --><div class="set"><div style="flex: 1"><div style="font-size: 13.5px; font-weight: 500">Lưu bản sao ngoại tuyến</div><div class="lbl">Hiện số liệu cuối khi mất kết nối</div></div><input aria-label="Lưu bản sao ngoại tuyến" class="sv-toggle" disabled="" title="Chưa hỗ trợ" type="checkbox"/></div><!-- /planned -->
 </section>
+</div>
+<div class="pairing" style="flex: 1 1 340px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+<section aria-label="Ghép đôi thiết bị mới" class="sv-card" style="padding: 20px; display: flex; flex-direction: column; gap: 14px; align-items: center">
+<div style="align-self: stretch; display: flex; justify-content: space-between; align-items: center"><h2 style="margin: 0; font-size: 16px; font-weight: 600">Ghép đôi bằng mã QR</h2><span class="sv-chip mono" id="clock">—</span></div>
+<div class="pair-access"><span class="lbl" id="pair-access-label">Quyền cho mã này</span>
+<div class="seg" role="group" aria-labelledby="pair-access-label"><button data-pair-access="full" aria-pressed="true">Đầy đủ</button><button data-pair-access="view" aria-pressed="false">Chỉ xem Tổng quan</button><button data-pair-access="remote" aria-pressed="false">Trackpad và nhạc</button><button data-pair-access="files" aria-pressed="false">Chỉ gửi nhận tệp</button></div>
+<p class="lbl" id="pair-access-hint"></p></div>
+<div class="qr" style="width: 200px; height: 200px; padding: 14px; box-sizing: border-box; background: #F4F6F8; border-radius: 10px">
+<img alt="Mã QR ghép đôi" height="172" hidden="" id="qr" width="172"/><span id="qr-hint">Tạo mã mới</span>
+</div>
+<div class="pair-digits" data-pair-digits hidden><div class="lbl">Nhập mã này trên điện thoại</div><strong class="mono"></strong><div class="lbl" data-pair-device></div></div>
+<div class="pair-typed" data-pair-typed hidden><span class="lbl">Không quét được? Gõ địa chỉ này vào trình duyệt trên điện thoại</span><b class="mono"></b><span class="lbl">rồi nhập mã</span><strong class="mono"></strong></div>
+<ol style="align-self: stretch; margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 6px; font-size: 12.5px; color: var(--c-detail)">
+<li id="pair-network">Kết nối điện thoại cùng mạng với PC</li>
+<li>Mở Camera và quét mã QR trên đây</li>
+<li>Chạm liên kết để mở Remo-Stu</li>
+</ol>
+<button class="btn" data-act="pair" style="align-self: stretch">Tạo mã mới</button>
+</section>
+
 </div>
 </div>
 </main>

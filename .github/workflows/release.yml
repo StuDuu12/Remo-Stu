@@ -1,9 +1,15 @@
 name: Release
 
-# Pushing a version tag, such as v1.0.5, builds and publishes that version.
+# A change of the app on main becomes the next patch version, which running
+# copies install by themselves. Push a tag, such as v1.1.0, to choose the
+# version. A tag that this workflow creates does not start it again.
 on:
   push:
+    branches: ['main']
     tags: ['v*']
+    paths: ['cmd/syncvoice/**', 'internal/**', 'go.mod', 'go.sum']
+
+concurrency: release
 
 permissions:
   contents: write
@@ -20,20 +26,43 @@ jobs:
       - uses: actions/setup-go@v7.1.0
         with:
           go-version: '1.27.5'
+      - name: Choose the version
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SIGNING_KEY: ${{ secrets.REMO_STU_SIGNING_KEY }}
+        run: |
+          if [ -z "$SIGNING_KEY" ]; then
+            echo "::error::Add the repository secret REMO_STU_SIGNING_KEY. Remo-Stu only installs signed versions."
+            exit 1
+          fi
+          if [ "$GITHUB_REF_TYPE" = tag ]; then
+            tag=$GITHUB_REF_NAME
+          else
+            last=$(gh release list --repo "$GITHUB_REPOSITORY" --limit 100 --exclude-drafts --json tagName --jq '.[].tagName' |
+              grep -E '^v[0-9]+\.[0-9]+\.[0-9]+$' | sort -V | tail -n 1)
+            tag=${last%.*}.$((${last##*.} + 1))
+          fi
+          echo "TAG=$tag" >> "$GITHUB_ENV"
       - run: go generate ./cmd/syncvoice
       - run: go test ./...
       - run: node internal/receiver/web/phone.test.mjs
-      - run: ./scripts/build.ps1 -Version $env:GITHUB_REF_NAME
+      - run: ./scripts/build.ps1 -Version $env:TAG
         shell: pwsh
+      - name: Sign
+        shell: pwsh
+        env:
+          REMO_STU_SIGNING_KEY: ${{ secrets.REMO_STU_SIGNING_KEY }}
+        run: go run ./cmd/stathop-release -zip "dist/Remo-Stu-$env:TAG-windows-x64.zip" -out dist sign $env:TAG
       - name: Publish
         shell: pwsh
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          $tag = $env:GITHUB_REF_NAME
+          $tag = $env:TAG
           $zip = "dist/Remo-Stu-$tag-windows-x64.zip"
-          $options = @('--verify-tag', '--title', "Remo-Stu $tag")
+          $options = @('--target', $env:GITHUB_SHA, '--title', "Remo-Stu $tag")
           $notes = "docs/releases/remo-stu-$tag.md"
           $options += if (Test-Path $notes) { '--notes-file', $notes } else { '--generate-notes' }
           if ($tag.Contains('-')) { $options += '--prerelease' }
-          gh release create $tag $zip "$zip.sha256" --repo $env:GITHUB_REPOSITORY @options
+          gh release create $tag $zip "$zip.sha256" "$zip.sig" --repo $env:GITHUB_REPOSITORY @options

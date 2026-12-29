@@ -11,9 +11,8 @@ import (
 )
 
 // releaseKeys holds the public keys that may sign a release, one on each line.
-// cmd/stathop-release writes it. The private key stays with the maintainer and
-// never reaches GitHub, so someone who takes over the GitHub account still
-// cannot make Remo-Stu install anything.
+// cmd/stathop-release writes it. The private key is a secret of the GitHub
+// repository, so whoever can change its workflows can also publish an update.
 //
 //go:embed release-keys.txt
 var releaseKeys string

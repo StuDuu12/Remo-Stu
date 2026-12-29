@@ -20,6 +20,12 @@ type desktopOptions struct {
 	LockMinutes  int    `json:"lockMinutes,omitempty"`
 	BackupOff    bool   `json:"backupOff,omitempty"`
 	BackupDir    string `json:"backupDir,omitempty"`
+	// AskUpdate waits for the button instead of installing new versions alone.
+	AskUpdate bool `json:"askUpdate,omitempty"`
+	// FailedUpdate is a version that did not start here. Only the button tries it again.
+	FailedUpdate string `json:"failedUpdate,omitempty"`
+	// Look is 1 after the old default corners became the new ones.
+	Look int `json:"look,omitempty"`
 }
 
 // displayOptions also travel in an exported settings file.
@@ -36,7 +42,7 @@ type displayOptions struct {
 var lockChoices = []int{0, 5, 15, 30, 60}
 
 func defaultOptions() desktopOptions {
-	return desktopOptions{displayOptions: displayOptions{Appearance: ui.DefaultAppearance()}}
+	return desktopOptions{Look: 1, displayOptions: displayOptions{Appearance: ui.DefaultAppearance()}}
 }
 
 func (o displayOptions) valid() bool {
@@ -54,6 +60,10 @@ func (o desktopOptions) repaired() desktopOptions {
 	if !o.Appearance.Valid() {
 		o.Appearance = ui.DefaultAppearance()
 	}
+	if o.Look == 0 && o.Appearance.Radius == 18 {
+		o.Appearance.Radius = ui.DefaultAppearance().Radius
+	}
+	o.Look = 1
 	if !slices.Contains(lockChoices, o.LockMinutes) {
 		o.LockMinutes = 0
 	}
@@ -135,6 +145,8 @@ func (d *desktop) setOption(key, value string) bool {
 			next.ConfirmPair = on
 		case "beta":
 			next.Beta = on
+		case "autoUpdate":
+			next.AskUpdate = !on
 		case "backup":
 			next.BackupOff = !on
 		default:
@@ -150,6 +162,9 @@ func (d *desktop) setOption(key, value string) bool {
 	d.savePreferences()
 	if beta {
 		d.checkUpdatesNow()
+	}
+	if key == "autoUpdate" && on {
+		d.autoUpdate()
 	}
 	if key == "backup" && on {
 		d.autoBackup.next = time.Time{}

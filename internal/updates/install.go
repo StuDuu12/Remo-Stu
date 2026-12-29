@@ -159,6 +159,8 @@ type Replacement struct {
 	stage   string
 	names   []string // unpacked files and folders to put in place
 	done    []string
+	// Hidden keeps the window of the new version closed.
+	Hidden bool
 }
 
 func (r *Replacement) fresh(name string) string { return filepath.Join(r.stage, "new", name) }

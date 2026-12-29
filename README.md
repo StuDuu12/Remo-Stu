@@ -107,7 +107,12 @@ Settings, remembered phones and received files stay in place.
 
 ### Update Remo-Stu
 
-Remo-Stu looks for a new version when it opens and once a day after that. On Windows, a card then appears at the bottom of the sidebar. Choose **Update now** there or in **Settings**. Remo-Stu downloads the new version, checks that it comes from the Remo-Stu maintainer, closes and opens again. If the new version does not start, the old one comes back by itself. Nothing is installed until you choose the button.
+Remo-Stu looks for a new version when it opens and once an hour after that. On Windows it installs the version by itself while nobody controls the PC, moves files or has the Remo-Stu window in front. It checks that the version comes from the Remo-Stu maintainer, closes and opens again, and remembered phones reconnect. If the new version does not start, the old one comes back.
+
+- To update at once, choose **Update now** in the sidebar.
+- To decide yourself, turn off **Settings → Update automatically**.
+- With the ad filter on, Windows asks for administrator rights at every start, so Remo-Stu waits for **Update now**.
+- Version 1.0.4 and earlier cannot install this by themselves. Download the next version once.
 
 - If Remo-Stu cannot write to its own folder, choose **Download update** and replace **Remo-Stu.exe** yourself.
 - On macOS and Linux, download the new version yourself.

@@ -648,7 +648,7 @@ function phoneDashboard({ request, recheckSession, language, showAppearance, the
 
   // The browser bar uses the background color of the current style sheet.
   function recolor() {
-    theme?.setAttribute("content", getComputedStyle(root).getPropertyValue("--c-bg").trim() || "#07090c");
+    theme?.setAttribute("content", getComputedStyle(root).getPropertyValue("--c-bg").trim() || "#0f1211");
   }
 
   const labels = [...page.querySelectorAll("[data-en]")].map(element => [element, element.textContent, element.dataset.en]);

@@ -8,6 +8,7 @@ import (
 
 	"golang.org/x/sys/windows"
 
+	"syncvoice/internal/adblock"
 	"syncvoice/internal/updates"
 )
 
@@ -51,12 +52,12 @@ func TestNewVersionMustWork(t *testing.T) {
 	} {
 		t.Setenv(updateTestMode, tc.mode)
 		command := startProgram(program)
-		if err := startUpdated(command, tc.timeout); (err == nil) != tc.works {
+		if err := startUpdated(command, tc.mode == "closed", tc.timeout); (err == nil) != tc.works {
 			t.Errorf("%s: %v", tc.mode, err)
 		}
 		stopProgram(t, command.Process)
 	}
-	if err := startUpdated(startProgram(program+".missing"), time.Second); err == nil {
+	if err := startUpdated(startProgram(program+".missing"), false, time.Second); err == nil {
 		t.Error("a missing program works")
 	}
 }
@@ -88,6 +89,8 @@ func TestReadLaunchOptions(t *testing.T) {
 		{[]string{"--update-failed"}, launchOptions{updateFailed: true}},
 		{[]string{"--updated=" + event}, launchOptions{updated: event}},
 		{[]string{"--updated=Global\\Other"}, launchOptions{}},
+		{[]string{"--updated-quiet=" + event}, launchOptions{updated: event, background: true}},
+		{[]string{"--updated-quiet=Global\\Other"}, launchOptions{}},
 	} {
 		if got := readLaunchOptions(tc.arguments); got != tc.want {
 			t.Errorf("%q = %+v", tc.arguments, got)
@@ -95,18 +98,18 @@ func TestReadLaunchOptions(t *testing.T) {
 	}
 }
 
-func TestUpdateCheckRunsDaily(t *testing.T) {
+func TestUpdateCheckRunsHourly(t *testing.T) {
 	last := time.Date(2026, 12, 24, 8, 0, 0, 0, time.UTC)
 	for _, tc := range []struct {
 		after time.Duration
 		state updates.State
 		want  bool
 	}{
-		{time.Hour, updates.Current, false},
-		{24 * time.Hour, updates.Current, true},
-		{25 * time.Hour, updates.Available, true},
-		{time.Hour, updates.Unavailable, false},
-		{4 * time.Hour, updates.Unavailable, true},
+		{59 * time.Minute, updates.Current, false},
+		{time.Hour, updates.Current, true},
+		{2 * time.Hour, updates.Available, true},
+		{59 * time.Minute, updates.Unavailable, false},
+		{time.Hour, updates.Unavailable, true},
 		{-time.Hour, updates.Current, true}, // The clock was set back.
 		{48 * time.Hour, updates.Development, false},
 	} {
@@ -116,8 +119,30 @@ func TestUpdateCheckRunsDaily(t *testing.T) {
 	}
 }
 
+func TestAutomaticUpdateOnlyTakesASignedVersionThatDidNotFail(t *testing.T) {
+	offer := &updates.Package{Tag: "v1.1.0"}
+	for name, tc := range map[string]struct {
+		view windowsUpdateView
+		ask  bool
+		want bool
+		tag  string
+	}{
+		"signed":        {windowsUpdateView{state: updates.Status{Package: offer}}, false, true, ""},
+		"not signed":    {windowsUpdateView{}, false, false, ""},
+		"switched off":  {windowsUpdateView{state: updates.Status{Package: offer}}, true, false, ""},
+		"in progress":   {windowsUpdateView{state: updates.Status{Package: offer}, installing: true}, false, false, ""},
+		"no access":     {windowsUpdateView{state: updates.Status{Package: offer}, blocked: true}, false, false, ""},
+		"failed before": {windowsUpdateView{state: updates.Status{Package: offer}}, false, false, "v1.1.0"},
+		"newer":         {windowsUpdateView{state: updates.Status{Package: offer}}, false, true, "v1.0.9"},
+	} {
+		if got := tc.view.automaticOffer(tc.ask, tc.tag); got != tc.want {
+			t.Errorf("%s = %v", name, got)
+		}
+	}
+}
+
 func TestStudioShowsUpdateProgress(t *testing.T) {
-	d := desktop{}
+	d := desktop{dnsFilter: new(adblock.WindowsFilter)}
 	d.studio.owner = &d
 	d.studio.page = "settings"
 	show := func() studioState {
@@ -134,7 +159,7 @@ func TestStudioShowsUpdateProgress(t *testing.T) {
 		t.Errorf("unsigned version: %+v", s.UpdateText)
 	}
 	d.updateView.state.Package = &updates.Package{Tag: "v1.1.0"}
-	if s := show(); !s.UpdateInstall || s.Updating || !strings.Contains(s.UpdateText, "tự mở lại") {
+	if s := show(); !s.UpdateInstall || s.Updating || !strings.Contains(s.UpdateText, "tự cài khi bạn không dùng") {
 		t.Errorf("signed version: %+v", s.UpdateText)
 	}
 	d.updateView.installing, d.updateView.percent = true, 43
