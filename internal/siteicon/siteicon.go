@@ -83,7 +83,7 @@ func get(ctx context.Context, client *http.Client, address string, limit int64, 
 		return nil, nil, err
 	}
 	// Some sites answer unknown programs with an error page.
-	request.Header.Set("User-Agent", "Mozilla/5.0 (Windows NT 10.0; Win64; x64) StatHop")
+	request.Header.Set("User-Agent", "Mozilla/5.0 (Windows NT 10.0; Win64; x64) Remo-Stu")
 	response, err := client.Do(request)
 	if err != nil {
 		return nil, nil, err

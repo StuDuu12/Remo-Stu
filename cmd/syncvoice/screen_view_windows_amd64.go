@@ -160,8 +160,8 @@ func screenQuestion(english bool, request receiver.ScreenRequest) *popup {
 		explain = text("Điện thoại sẽ thấy mọi thứ đang mở, kể cả tin nhắn. Điện thoại không bấm chuột hay gõ phím được.",
 			"The phone will see everything that is open, including messages. It cannot click or type.")
 	}
-	p := &popup{title: "StatHop", width: width, texts: []popupText{
-		{popupLabel("StatHop"), [4]int32{margin, 18, 200, 20}, 13, 400, popupSoft, win.DT_LEFT | win.DT_SINGLELINE},
+	p := &popup{title: "Remo-Stu", width: width, texts: []popupText{
+		{popupLabel("Remo-Stu"), [4]int32{margin, 18, 200, 20}, 13, 400, popupSoft, win.DT_LEFT | win.DT_SINGLELINE},
 		{func() string { return popupClock(time.Until(request.Expires)) }, [4]int32{width - margin - 80, 18, 80, 20}, 13, 400, popupSoft, win.DT_RIGHT | win.DT_SINGLELINE},
 		{popupLabel(text("Cho "+name+" xem màn hình này?", "Let "+name+" view this screen?")), [4]int32{margin, 44, inner, 30}, 20, 600, popupInk, win.DT_LEFT | win.DT_SINGLELINE | win.DT_END_ELLIPSIS},
 		{popupLabel(explain), [4]int32{margin, 80, inner, 46}, 14, 400, popupSoft, win.DT_LEFT | win.DT_WORDBREAK},
@@ -208,7 +208,7 @@ func screenBar(english bool, view receiver.ScreenView, stop func()) *popup {
 		}
 	}
 	width := int32(420)
-	return &popup{title: "StatHop", width: width, height: 46, bar: true, dot: true,
+	return &popup{title: "Remo-Stu", width: width, height: 46, bar: true, dot: true,
 		texts: []popupText{
 			{popupLabel(label), [4]int32{36, 0, width - 36 - 150, 46}, 14, 600, popupInk, win.DT_LEFT | win.DT_VCENTER | win.DT_SINGLELINE | win.DT_END_ELLIPSIS},
 			{func() string { return popupClock(time.Since(view.Since)) }, [4]int32{width - 148, 0, 60, 46}, 13, 400, popupSoft, win.DT_RIGHT | win.DT_VCENTER | win.DT_SINGLELINE},

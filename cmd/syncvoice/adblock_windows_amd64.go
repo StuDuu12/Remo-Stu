@@ -63,7 +63,7 @@ func (d *desktop) showAdBlockSettings(owner walk.Form, filter desktopDNSFilter) 
 			color, background = settingsWarningInk, settingsWarning
 		case state.On:
 			headline = d.text("Đang bật", "On")
-			note = d.text("Truy vấn DNS trên PC đang qua bộ lọc StatHop.", "DNS queries on this PC are passing through StatHop.")
+			note = d.text("Truy vấn DNS trên PC đang qua bộ lọc Remo-Stu.", "DNS queries on this PC are passing through Remo-Stu.")
 			color, background = desktopGreen, settingsSuccess
 		case state.Automatic && (state.WaitingForNetwork || state.Problem == nil):
 			headline = d.text("Đang chờ mạng", "Waiting for network")
@@ -203,7 +203,7 @@ func (d *desktop) showAdBlockSettings(owner walk.Form, filter desktopDNSFilter) 
 		},
 	}
 	if err := settings.create(owner); err != nil {
-		walk.MsgBox(owner, "StatHop", err.Error(), walk.MsgBoxIconError)
+		walk.MsgBox(owner, "Remo-Stu", err.Error(), walk.MsgBoxIconError)
 		return
 	}
 	defer dialog.Dispose()
@@ -245,14 +245,14 @@ func (d *desktop) youtubeExtensionSettings(owner walk.Form) {
 		},
 	}
 	if err := settings.create(owner); err != nil {
-		walk.MsgBox(owner, "StatHop", err.Error(), walk.MsgBoxIconError)
+		walk.MsgBox(owner, "Remo-Stu", err.Error(), walk.MsgBoxIconError)
 		return
 	}
 	defer dialog.Dispose()
 	if err != nil {
 		open.SetEnabled(false)
-		setSettingsMessage(result, d.text("Hãy giải nén cả gói StatHop để có thư mục youtube-filter.",
-			"Extract the entire StatHop package to get the youtube-filter folder."), settingsWarningInk)
+		setSettingsMessage(result, d.text("Hãy giải nén cả gói Remo-Stu để có thư mục youtube-filter.",
+			"Extract the entire Remo-Stu package to get the youtube-filter folder."), settingsWarningInk)
 	} else {
 		setSettingsVisible(result, false)
 	}

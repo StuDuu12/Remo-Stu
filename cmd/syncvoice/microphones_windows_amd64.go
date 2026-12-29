@@ -26,7 +26,7 @@ type microphones interface {
 // one than Windows does.
 type microphoneSwitch struct {
 	mu sync.Mutex
-	// silenced are the microphones that StatHop muted. Only they are turned on
+	// silenced are the microphones that Remo-Stu muted. Only they are turned on
 	// again, so one that was muted before stays muted.
 	silenced []string
 }
@@ -64,7 +64,7 @@ func (s *microphoneSwitch) apply(devices microphones, action receiver.MediaActio
 		}
 		back := slices.DeleteFunc(slices.Clone(quiet), func(id string) bool { return !slices.Contains(s.silenced, id) })
 		if len(back) == 0 {
-			back = quiet // Muted elsewhere, or before StatHop started.
+			back = quiet // Muted elsewhere, or before Remo-Stu started.
 		}
 		for _, id := range back {
 			devices.mute(id, false)

@@ -8,8 +8,8 @@
   <link rel="manifest" href="/syncvoice.webmanifest">
   <link rel="icon" type="image/png" sizes="64x64" href="/stathop-icon-64.png">
   <link rel="apple-touch-icon" href="/stathop-icon-192.png">
-  <meta name="apple-mobile-web-app-title" content="StatHop">
-  <title>StatHop</title>
+  <meta name="apple-mobile-web-app-title" content="Remo-Stu">
+  <title>Remo-Stu</title>
   <link rel="stylesheet" href="/phone.css">
   <link rel="stylesheet" href="/dashboard.css">
   <link rel="stylesheet" href="/calendar.css">
@@ -51,7 +51,7 @@
       <div class="title-row">
         <img class="brand-mark" src="/stathop-icon-64.png" width="36" height="36" alt="">
         <div class="header-identity">
-          <div class="header-meta"><h1>StatHop</h1><span id="connection-badge" aria-hidden="true"></span></div>
+          <div class="header-meta"><h1>Remo-Stu</h1><span id="connection-badge" aria-hidden="true"></span></div>
           <strong id="computer-name" class="computer-name" dir="auto" hidden></strong>
         </div>
         <button id="settings-open" class="settings-open" type="button" aria-haspopup="dialog" aria-controls="phone-settings">
@@ -65,7 +65,7 @@
       <h2 id="connection-title"></h2>
       <p id="connection-detail"></p>
       <ol id="pairing-steps" class="pairing-steps" hidden>
-        <li data-text="pairStepOpen">Open StatHop on your computer and create a QR code.</li>
+        <li data-text="pairStepOpen">Open Remo-Stu on your computer and create a QR code.</li>
         <li data-text="pairStepScan">Scan the code with your phone’s camera.</li>
         <li data-text="pairStepLink">Tap the link to connect.</li>
       </ol>
@@ -113,7 +113,7 @@
         <div id="sv-tip" role="status" hidden></div>
         <div id="sv-speech-feedback" hidden>
           <p id="sv-speech-status" role="status"></p>
-          <a id="sv-speech-app" class="sv-key" href="svmic://dictate" hidden>Open StatHop Mic (experimental)</a>
+          <a id="sv-speech-app" class="sv-key" href="svmic://dictate" hidden>Open Remo-Stu Mic (experimental)</a>
           <button id="sv-speech-keyboard" class="sv-key" type="button" hidden>Use keyboard</button>
         </div>
       </section>
@@ -449,7 +449,7 @@
       </section>
       <section id="media-apps-card" class="media-card media-apps-card" aria-labelledby="media-apps-title" hidden>
         <div class="apps-title"><h2 id="media-apps-title" data-text="mediaAppsTitle">Quick launch</h2>
-          <button type="button" id="media-guide" class="work-sub" data-text="mediaGuide">Edit in StatHop</button></div>
+          <button type="button" id="media-guide" class="work-sub" data-text="mediaGuide">Edit in Remo-Stu</button></div>
         <p id="media-apps-empty" class="hint" data-text="mediaAppsEmpty"></p>
         <template id="media-icon-terminal"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 8 4 4-4 4M12 17h7"></path></svg></template>
         <template id="media-icon-browser"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"></path></svg></template>
@@ -463,7 +463,7 @@
         <template id="media-icon-undo"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5 4 9l4 4"></path><path d="M4 9h10a5.5 5.5 0 0 1 0 11h-3"></path></svg></template>
         <ul id="media-apps" class="media-apps">
         <li id="media-add" hidden><button type="button" class="media-app"><span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></span><span data-text="mediaAdd">Add</span></button></li></ul>
-        <div class="work-system"><button id="sys-lock" disabled>Lock PC</button><button id="sys-capture" disabled>Capture</button><button id="media-mute-shortcut" disabled>Mute</button><button id="mic-mute" data-muted="false" hidden disabled>Mute mic</button><button id="sys-desktop" disabled>Desktop</button><button id="sys-sleep" disabled>Sleep</button><button id="sys-shutdown" disabled>Shut down</button></div><a id="sys-capture-save" hidden download="StatHop-screenshot.png">Save screenshot</a>
+        <div class="work-system"><button id="sys-lock" disabled>Lock PC</button><button id="sys-capture" disabled>Capture</button><button id="media-mute-shortcut" disabled>Mute</button><button id="mic-mute" data-muted="false" hidden disabled>Mute mic</button><button id="sys-desktop" disabled>Desktop</button><button id="sys-sleep" disabled>Sleep</button><button id="sys-shutdown" disabled>Shut down</button></div><a id="sys-capture-save" hidden download="Remo-Stu-screenshot.png">Save screenshot</a>
       </section>
       <p id="media-status" class="message" role="status" hidden></p>
       <button id="media-check" class="reconnect" type="button" data-text="mediaCheck" hidden>Check last action</button>
@@ -471,7 +471,7 @@
     <noscript>Enable JavaScript to pair and send text. / Hãy bật JavaScript để ghép đôi và gửi chữ.</noscript>
   </main>
   <main class="dashboard" id="phone-dashboard" aria-label="Tổng quan" data-en-label="Overview" lang="vi" hidden>
-    <button class="dash-layout-mode" id="db-layout-mode" type="button" aria-controls="mode-rail" aria-expanded="false" hidden data-en="StatHop features">Chức năng StatHop</button>
+    <button class="dash-layout-mode" id="db-layout-mode" type="button" aria-controls="mode-rail" aria-expanded="false" hidden data-en="Remo-Stu features">Chức năng Remo-Stu</button>
     <div class="dash-column dash-left">
       <section class="dash-card dash-clock" aria-label="Đồng hồ" data-en-label="Clock">
         <div class="dash-clock-location dash-label">
@@ -598,7 +598,7 @@
       <section class="dash-card dash-computer" aria-labelledby="db-host-title">
         <header class="dash-row dash-heading">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>
-          <h2 id="db-host-title" role="button" tabindex="0" aria-label="Máy tính · Mở chế độ StatHop" data-en-label="Computer · Open StatHop features" aria-controls="mode-rail" aria-expanded="false" data-en="Computer">Máy tính</h2>
+          <h2 id="db-host-title" role="button" tabindex="0" aria-label="Máy tính · Mở chế độ Remo-Stu" data-en-label="Computer · Open Remo-Stu features" aria-controls="mode-rail" aria-expanded="false" data-en="Computer">Máy tính</h2>
           <span class="dash-label dash-machine" id="db-host-name">—</span>
           <span class="dash-trailing dash-health dash-label"><span class="dash-dot" id="db-host-dot"></span><span id="db-host-status" data-en="Connecting">Đang kết nối</span></span>
         </header>
@@ -714,7 +714,7 @@
   <main class="calendar" id="phone-calendar" aria-label="Lịch" data-en-label="Calendar" lang="vi" hidden>
     <section class="cal-card cal-month">
       <header class="cal-head">
-        <button class="cal-menu" id="cal-menu" type="button" aria-controls="mode-rail" aria-expanded="false" aria-label="Chức năng StatHop" data-en-label="StatHop features"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+        <button class="cal-menu" id="cal-menu" type="button" aria-controls="mode-rail" aria-expanded="false" aria-label="Chức năng Remo-Stu" data-en-label="Remo-Stu features"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
         <h2 id="cal-title"><span id="cal-month"></span> <span class="cal-year" id="cal-year"></span></h2>
         <button class="cal-today" id="cal-today" type="button" data-en="Today" hidden>Hôm nay</button>
         <button class="cal-icon cal-fold" id="cal-fold" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M3 9h18"/><path class="cal-fold-week" d="M7 13h10"/><path class="cal-fold-month" d="M7 13h10M7 17h10"/></svg></button>
@@ -750,7 +750,7 @@
   </main>
   <main class="market" id="phone-market" aria-label="Thị trường" data-en-label="Market" lang="vi" hidden>
     <header class="mk-head">
-      <button class="mk-menu" id="mk-menu" type="button" aria-controls="mode-rail" aria-expanded="false" aria-label="Chức năng StatHop" data-en-label="StatHop features"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+      <button class="mk-menu" id="mk-menu" type="button" aria-controls="mode-rail" aria-expanded="false" aria-label="Chức năng Remo-Stu" data-en-label="Remo-Stu features"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
       <div><h2 data-en="Market">Thị trường</h2><span id="mk-updated"></span></div>
       <button class="mk-add" id="mk-add" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span data-en="Add symbol">Thêm mã</span></button>
     </header>
@@ -777,7 +777,7 @@
           <h3 data-en="Remind me before">Nhắc trước</h3>
           <div class="cal-chips" id="cal-leads" role="group" aria-label="Nhắc trước" data-en-label="Remind me before"></div>
           <button class="cal-link" id="cal-lead-all" type="button" data-en="Use for every event">Dùng cho mọi sự kiện</button>
-          <p class="cal-muted" data-en="The computer shows a notification. This phone shows one too while StatHop is open.">Thông báo hiện trên máy tính, và trên điện thoại khi StatHop đang mở.</p>
+          <p class="cal-muted" data-en="The computer shows a notification. This phone shows one too while Remo-Stu is open.">Thông báo hiện trên máy tính, và trên điện thoại khi Remo-Stu đang mở.</p>
         </div>
       </div>
       <form id="cal-form" autocomplete="off" novalidate>
@@ -924,7 +924,7 @@
     <button type="button" id="mode-files"><svg aria-hidden="true" fill="none" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" width="20"><path d="M3 5h6l2 2h10v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><path d="M12 16v-5M9.5 13.5 12 11l2.5 2.5"></path></svg><span>Files</span></button>
     <button id="mode-pc" type="button" aria-controls="phone-settings" aria-haspopup="dialog"><i></i>PC</button>
   </nav>
-  <nav id="phone-tabs" hidden class="phone-tabs" role="tablist" aria-label="StatHop features">
+  <nav id="phone-tabs" hidden class="phone-tabs" role="tablist" aria-label="Remo-Stu features">
     <button id="tab-text" type="button" role="tab" aria-controls="panel-text" aria-selected="true" tabindex="0">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 4h14a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H9l-5 3V6a2 2 0 0 1 1-2Z"/><path d="M8 9h9M8 13h6"/></svg>
       <span data-text="tabText">Text</span>
@@ -973,7 +973,7 @@
       <div id="phone-browser-address" hidden>
         <p class="hint" data-text="phoneBrowserHelp">Copy the address and open it in Safari or Chrome to use the address bar.</p>
         <div class="share-copy">
-          <input id="phone-address" type="text" aria-label="StatHop URL" readonly>
+          <input id="phone-address" type="text" aria-label="Remo-Stu URL" readonly>
           <button id="phone-address-copy" type="button" data-text="shareCopy">Copy</button>
         </div>
         <p id="phone-address-status" class="hint" role="status"></p>
@@ -990,7 +990,7 @@
       <label for="vocabulary-entries" data-text="vocabularyEntries">Recognized text =&gt; Desired spelling</label>
       <textarea id="vocabulary-entries" rows="6" maxlength="8192" autocomplete="off" autocapitalize="off" spellcheck="false"></textarea>
       <button id="vocabulary-save" class="reconnect" type="button" data-text="vocabularySave">Save dictionary</button>
-      <p class="hint" data-text="vocabularyStorage">The dictionary is saved in this browser for the current StatHop address. Speech recognition is still handled by your phone's keyboard.</p>
+      <p class="hint" data-text="vocabularyStorage">The dictionary is saved in this browser for the current Remo-Stu address. Speech recognition is still handled by your phone's keyboard.</p>
       <p id="vocabulary-status" class="message" role="status"></p>
     </details>
     <details class="share-setup" id="share-setup" hidden>
@@ -999,7 +999,7 @@
       <button class="reconnect" id="share-prepare" type="button" data-text="sharePrepare">Show connection details</button>
       <div class="share-settings" id="share-settings" hidden>
         <div id="share-android">
-          <p class="hint" data-text="shareAndroidGuide">Paste this link into the Android StatHop app and select Save connection. Select text in another app, then choose Share → Send to StatHop.</p>
+          <p class="hint" data-text="shareAndroidGuide">Paste this link into the Android Remo-Stu app and select Save connection. Select text in another app, then choose Share → Send to Remo-Stu.</p>
           <label for="share-link" data-text="shareAndroid">Android · Connection link</label>
           <div class="share-copy">
             <input id="share-link" type="text" autocomplete="off" spellcheck="false" readonly>
@@ -1021,14 +1021,14 @@
           <div class="shortcut-guide" aria-labelledby="shortcut-title">
             <h2 id="shortcut-title" data-text="shortcutTitle">Create an iPhone shortcut</h2>
             <ol>
-              <li data-text="shortcutCreate">Open Shortcuts, tap + and name the shortcut “Send to StatHop”. Enable Show in Share Sheet and keep only Text as the input type.</li>
+              <li data-text="shortcutCreate">Open Shortcuts, tap + and name the shortcut “Send to Remo-Stu”. Enable Show in Share Sheet and keep only Text as the input type.</li>
               <li data-text="shortcutValues">Add two Text actions. Paste the Shortcuts URL above into the first and the full Authorization value, including Bearer, into the second. Use their outputs as the URL and Authorization variables in the following steps.</li>
               <li data-text="shortcutRequest">Add Get Contents of URL, select the URL variable and set the method to POST. Under Show More, add an Authorization header using the Authorization variable. Set the request body to JSON and add a text field named text with Shortcut Input as its value.</li>
               <li data-text="shortcutMessage">Add Get Dictionary Value to read messageEn from the POST result in step 3, then pass it to Show Notification.</li>
               <li data-text="shortcutConfirm">Read receipt from the same POST result in step 3. Add If receipt has any value. Inside it, add Get Contents of URL with the same URL, POST and Authorization header. Set the body to JSON and add a text field named confirm with receipt as its value to acknowledge the result.</li>
             </ol>
-            <p class="hint" data-text="shortcutUse">To use it, place the cursor in the destination field on your computer. On iPhone, select text in an app, then choose Share → Send to StatHop.</p>
-            <p class="hint" data-text="shortcutSession">After disconnecting the phone or restarting StatHop on your computer, scan a new QR code and update the two Text actions in the shortcut. If the send is unconfirmed, retry the same selection within the same pairing session.</p>
+            <p class="hint" data-text="shortcutUse">To use it, place the cursor in the destination field on your computer. On iPhone, select text in an app, then choose Share → Send to Remo-Stu.</p>
+            <p class="hint" data-text="shortcutSession">After disconnecting the phone or restarting Remo-Stu on your computer, scan a new QR code and update the two Text actions in the shortcut. If the send is unconfirmed, retry the same selection within the same pairing session.</p>
           </div>
         </div>
       </div>

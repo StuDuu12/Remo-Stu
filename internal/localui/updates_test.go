@@ -15,8 +15,8 @@ func TestUpdateStatusUsesTheAuthorizedDesktopState(t *testing.T) {
 		keyboard: Keyboard{Status: func() KeyboardStatus { return KeyboardStatus{Ready: true} }},
 		update: updates.Status{
 			State: updates.Available, CurrentVersion: "v0.8.1", LatestVersion: "v0.8.2",
-			ReleaseURL:  "https://github.com/qthanhfc/StatHop/releases/tag/v0.8.2",
-			DownloadURL: "https://github.com/qthanhfc/StatHop/releases/download/v0.8.2/StatHop-v0.8.2-linux-x64.zip",
+			ReleaseURL:  "https://github.com/StuDuu12/Remo-Stu/releases/tag/v0.8.2",
+			DownloadURL: "https://github.com/StuDuu12/Remo-Stu/releases/download/v0.8.2/Remo-Stu-v0.8.2-linux-x64.zip",
 		},
 	}
 	handler := c.routes()

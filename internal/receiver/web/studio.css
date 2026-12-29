@@ -82,7 +82,7 @@
   --number-font: "Dashboard Mono", "JetBrains Mono", monospace;
   --density: 1;
 }
-/* Shared StatHop controls. Dashboard keeps its own scale and theme. */
+/* Shared Remo-Stu controls. Dashboard keeps its own scale and theme. */
 :root {
   --sv-bg: var(--c-bg);
   --sv-card: var(--c-card);

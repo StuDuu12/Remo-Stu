@@ -19,7 +19,7 @@ func TestDNSFilterStaysOffOnANewPC(t *testing.T) {
 			t.Fatalf("%s start: %+v", start, state)
 		}
 		f.Close()
-		// StatHop writes its log after it has opened the filter.
+		// Remo-Stu writes its log after it has opened the filter.
 		if err := os.MkdirAll(filepath.Join(root, "SyncVoice", "logs"), 0700); err != nil {
 			t.Fatal(err)
 		}
@@ -44,7 +44,7 @@ func TestDNSFilterKeepsStartingWhereItDidBefore(t *testing.T) {
 func TestDNSPreferenceSurvivesReopeningAndShutdown(t *testing.T) {
 	f := openWithInvalidAllowlist(t)
 	if !f.State().Automatic {
-		t.Fatal("a PC that used StatHop before lost its automatic filtering")
+		t.Fatal("a PC that used Remo-Stu before lost its automatic filtering")
 	}
 	if err := f.enable(context.Background(), 0, false); err == nil {
 		t.Fatal("default startup did not attempt to use the saved allowlist")

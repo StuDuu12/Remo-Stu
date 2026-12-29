@@ -8,16 +8,16 @@ const phonePresentationWords = {
     "Turn the phone sideways and tap Enter fullscreen if the browser requires it. Turn it upright to show the address bar again.",
   ],
   phoneFullscreenSafari: [
-    "Trong Safari, mở menu trang và chọn Ẩn thanh công cụ nếu có. Để mở StatHop luôn ẩn thanh địa chỉ, chọn Chia sẻ → Thêm vào MH chính, bật Mở dưới dạng ứng dụng web nếu xuất hiện, rồi mở StatHop từ biểu tượng vừa thêm.",
-    "In Safari, open the page menu and choose Hide Toolbar if offered. To open StatHop without the address bar every time, choose Share → Add to Home Screen, turn on Open as Web App if shown, then open the new StatHop icon.",
+    "Trong Safari, mở menu trang và chọn Ẩn thanh công cụ nếu có. Để mở Remo-Stu luôn ẩn thanh địa chỉ, chọn Chia sẻ → Thêm vào MH chính, bật Mở dưới dạng ứng dụng web nếu xuất hiện, rồi mở Remo-Stu từ biểu tượng vừa thêm.",
+    "In Safari, open the page menu and choose Hide Toolbar if offered. To open Remo-Stu without the address bar every time, choose Share → Add to Home Screen, turn on Open as Web App if shown, then open the new Remo-Stu icon.",
   ],
   phoneFullscreenUnavailable: [
-    "Trình duyệt này chưa bật toàn màn hình cho StatHop. Mở menu trình duyệt và chọn Cài đặt ứng dụng hoặc Thêm vào màn hình chính nếu có.",
+    "Trình duyệt này chưa bật toàn màn hình cho Remo-Stu. Mở menu trình duyệt và chọn Cài đặt ứng dụng hoặc Thêm vào màn hình chính nếu có.",
     "Fullscreen is unavailable in this browser. Open the browser menu and choose Install app or Add to Home Screen if offered.",
   ],
   phoneFullscreenApp: [
-    "Bạn đang mở StatHop từ màn hình chính. Xoay dọc để lấy địa chỉ mở trong trình duyệt.",
-    "StatHop is open from the Home Screen. Turn the phone upright to get the address for opening in a browser.",
+    "Bạn đang mở Remo-Stu từ màn hình chính. Xoay dọc để lấy địa chỉ mở trong trình duyệt.",
+    "Remo-Stu is open from the Home Screen. Turn the phone upright to get the address for opening in a browser.",
   ],
   phoneBrowserHelp: [
     "Sao chép địa chỉ rồi mở trong Safari hoặc Chrome để dùng thanh địa chỉ.",
@@ -43,8 +43,8 @@ const phonePresentationWords = {
   ],
   appPairConnect: ["Kết nối", "Connect"],
   appPairInvalid: [
-    "Dán đầy đủ liên kết ghép đôi của máy tính đang mở StatHop trên điện thoại này.",
-    "Paste the full pairing link for the StatHop computer open on this phone.",
+    "Dán đầy đủ liên kết ghép đôi của máy tính đang mở Remo-Stu trên điện thoại này.",
+    "Paste the full pairing link for the Remo-Stu computer open on this phone.",
   ],
 };
 

@@ -104,7 +104,7 @@ function renderSettings(data) {
   status.textContent = state.SecretsReady ? studioText("Đang bảo vệ") + " " + state.Secrets : studioText("Không dùng được");
   byID("secrets-note").textContent = studioText(state.SecretsReady
     ? "Khóa API và liên kết lịch được Windows mã hóa. Chỉ tài khoản Windows này mở được."
-    : "Windows không mã hóa được dữ liệu của tài khoản này, nên StatHop chưa lưu được khóa mới.");
+    : "Windows không mã hóa được dữ liệu của tài khoản này, nên Remo-Stu chưa lưu được khóa mới.");
   byID("backup-folder").textContent = state.BackupDir || "—";
   const last = byID("backup-last");
   last.dataset.failed = String(state.BackupFailed);

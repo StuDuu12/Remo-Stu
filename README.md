@@ -1,8 +1,8 @@
 <p align="center">
-  <img src="docs/images/logo.png" alt="StatHop" width="96">
+  <img src="docs/images/logo.png" alt="Remo-Stu" width="96">
 </p>
 
-<h1 align="center">StatHop</h1>
+<h1 align="center">Remo-Stu</h1>
 
 <p align="center">
   Turn your phone into a live dashboard, trackpad, scanner and file drop for your computer.<br>
@@ -10,14 +10,15 @@
 </p>
 
 <p align="center">
-  <a href="https://stathop.cc">Website</a> ·
-  <a href="https://github.com/qthanhfc/StatHop/releases/latest">Download</a> ·
+  <a href="https://github.com/StuDuu12/Remo-Stu/releases/latest">Download</a> ·
   <a href="#get-started-on-windows">Get started</a> ·
   <a href="#every-screen">Screenshots</a> ·
   <a href="docs/advanced.md">Advanced setup</a>
 </p>
 
-![StatHop Overview on a phone in landscape, with a clock, weather, Pomodoro timer, AI usage limits, PC sensors and VPS status](docs/images/screens/phone-overview-landscape.png)
+![Remo-Stu Overview on a phone in landscape, with a clock, weather, Pomodoro timer, AI usage limits, PC sensors and VPS status](docs/images/screens/phone-overview-landscape.png)
+
+> Remo-Stu is a modified version of [StatHop](https://github.com/qthanhfc/StatHop) by its original authors, used under the [MIT License](LICENSE). It serves the local network and Tailscale at the same time. The screenshots show the original name.
 
 ## What you can do
 
@@ -28,7 +29,7 @@
 - **Follow coin prices (experimental).** Up to 5 coins with charts, on a page of their own and on the Board while no VPS has data.
 - **Type from your phone.** Write, paste or dictate on the phone. The text lands at the cursor on your computer.
 - **Send files both ways.** Photos and documents go from phone to PC or from PC to phone.
-- **Scan paper into PDF.** StatHop finds the edges, straightens the page and recognizes the text.
+- **Scan paper into PDF.** Remo-Stu finds the edges, straightens the page and recognizes the text.
 - **Control Windows.** Use the phone as a trackpad, media remote and app launcher. View the PC screen and tap on it (experimental).
 - **Shut down without surprises.** Before sleep or shutdown, the phone lists the scripts and apps that are still open and the ones that may have unsaved files.
 - **Get alerts.** Windows notifications for a full disk, a hot CPU, a low AI quota or a stopped service.
@@ -51,12 +52,12 @@ The phone needs Safari with iOS 15.4 or later (iPhone 6s and newer), or a curren
 ## Get started on Windows
 
 > [!NOTE]
-> StatHop is the new name of SyncVoice. Versions up to v0.8.3 have the old name and an earlier interface. They cannot find the new versions by themselves, so [upgrade once by hand](#upgrade-from-syncvoice).
+> Remo-Stu is based on StatHop, which was called SyncVoice before. SyncVoice versions up to v0.8.3 have the old name and an earlier interface. They cannot find the new versions by themselves, so [upgrade once by hand](#upgrade-from-syncvoice).
 
-1. Open the [latest release](https://github.com/qthanhfc/StatHop/releases/latest) and download the file that ends in `windows-x64.zip`. Right-click it, choose **Extract All** and open the extracted folder.
-2. Double-click **StatHop.exe**. StatHop has no digital signature, so Windows may show **Windows protected your PC**. If you downloaded it from the page above, choose **More info → Run anyway**.
+1. Open the [latest release](https://github.com/StuDuu12/Remo-Stu/releases/latest) and download the file that ends in `windows-x64.zip`. Right-click it, choose **Extract All** and open the extracted folder.
+2. Double-click **Remo-Stu.exe**. Remo-Stu has no digital signature, so Windows may show **Windows protected your PC**. If you downloaded it from the page above, choose **More info → Run anyway**.
 3. Connect the phone and the computer to the same Wi-Fi or router. If Windows asks about network access, allow **Private networks**.
-4. StatHop opens on the **Devices** page with a QR code. Open the phone's camera, point it at the code and tap the link.
+4. Remo-Stu opens on the **Devices** page with a QR code. Open the phone's camera, point it at the code and tap the link.
 
 ![Devices page with paired phones and the QR code for pairing another one](docs/images/screens/pc-devices.png)
 
@@ -73,13 +74,13 @@ For an extra check, turn on **Settings → Confirm a 6-digit code when pairing**
 | **Full access** | Everything: typing, control, Overview and files. |
 | **Overview only** | See the Overview, the calendar and coin prices, and change the calendar and the coin list. |
 | **Trackpad & music** | Move the pointer and control music. Viewing the screen asks on the PC first. |
-| **Files only** | Send and receive files. For someone else's phone: StatHop does not remember it. |
+| **Files only** | Send and receive files. For someone else's phone: Remo-Stu does not remember it. |
 
 You can change the access of a paired phone or disconnect it at any time on the PC.
 
 ### Open it again later
 
-StatHop remembers a paired phone, except one with **Files only**. Bookmark the page in your phone's browser and open the bookmark when both devices are on the same network.
+Remo-Stu remembers a paired phone, except one with **Files only**. Bookmark the page in your phone's browser and open the bookmark when both devices are on the same network.
 
 The QR code opens the computer's IP address, so it works on every phone. iPhones and most phones with Android 12 or later then move to the computer's `.local` name, and their bookmark keeps working when the router gives the computer another IP address. Other phones stay on the IP address. If their bookmark stops opening, scan a new QR code.
 
@@ -88,7 +89,7 @@ The QR code opens the computer's IP address, so it works on every phone. iPhones
 
 A Home Screen app does not share its pairing data with Safari, so it has to be paired once on its own.
 
-1. Add StatHop to the Home Screen from Safari, then open it from the new icon.
+1. Add Remo-Stu to the Home Screen from Safari, then open it from the new icon.
 2. On the PC, create a new QR code.
 3. Point the iPhone camera at the code and **copy the link without opening it**.
 4. Paste it into **Pairing link** in the Home Screen app and tap **Connect**.
@@ -100,21 +101,21 @@ If the app reports a different address, open the current QR code in Safari, add 
 ### Upgrade from SyncVoice
 
 1. Right-click the SyncVoice icon near the clock and choose **Quit**. The new version does not start while the old one is running.
-2. Extract the new ZIP to its own folder and open **StatHop.exe**.
+2. Extract the new ZIP to its own folder and open **Remo-Stu.exe**.
 
 Settings, remembered phones and received files stay in place.
 
-### Update StatHop
+### Update Remo-Stu
 
-StatHop looks for a new version when it opens and once a day after that. On Windows, a card then appears at the bottom of the sidebar. Choose **Update now** there or in **Settings**. StatHop downloads the new version, checks that it comes from the StatHop maintainer, closes and opens again. If the new version does not start, the old one comes back by itself. Nothing is installed until you choose the button.
+Remo-Stu looks for a new version when it opens and once a day after that. On Windows, a card then appears at the bottom of the sidebar. Choose **Update now** there or in **Settings**. Remo-Stu downloads the new version, checks that it comes from the Remo-Stu maintainer, closes and opens again. If the new version does not start, the old one comes back by itself. Nothing is installed until you choose the button.
 
-- If StatHop cannot write to its own folder, choose **Download update** and replace **StatHop.exe** yourself.
+- If Remo-Stu cannot write to its own folder, choose **Download update** and replace **Remo-Stu.exe** yourself.
 - On macOS and Linux, download the new version yourself.
 - Choose **Settings → Release channel → Beta** to get test versions too.
 
 ## Dashboard
 
-Once paired, the phone opens the Overview, which it calls **Board**. Turn it sideways for the full three-column layout. StatHop asks the browser to keep the screen on while the page is visible.
+Once paired, the phone opens the Overview, which it calls **Board**. Turn it sideways for the full three-column layout. Remo-Stu asks the browser to keep the screen on while the page is visible.
 
 Swipe left for **Control**, right for the **Calendar**, and right once more for the **Market**. The four pages form a ring, so you can keep swiping the same way. On Control, swipe outside the trackpad. The four dots at the bottom show where you are. If you switch prices off, the Market page and its dot go away.
 
@@ -125,7 +126,7 @@ The month is always there. Connect a calendar under **Data sources** to add your
 ![Calendar page in landscape with the month, the next meeting, today's events and countdowns](docs/images/screens/phone-calendar-landscape.png)
 
 - Tap a day to see its events and reminders, with the weather for the next seven days.
-- Tap **+** to add a reminder or a countdown. StatHop saves them on the PC and does not write to your Google, Outlook or iCloud calendar.
+- Tap **+** to add a reminder or a countdown. Remo-Stu saves them on the PC and does not write to your Google, Outlook or iCloud calendar.
 - When an event has a Google Meet, Zoom, Microsoft Teams, Webex, Whereby or Jitsi link, **Open on PC** starts the meeting on the computer.
 - Notifications appear 10 minutes before an event. Tap the event to choose another time or none.
 - Vietnamese lunar dates and holidays follow your language and time zone. Change this under **Settings → Vietnamese lunar dates and holidays**.
@@ -138,7 +139,7 @@ The month is always there. Connect a calendar under **Data sources** to add your
 - Tap the card, or swipe right from the calendar, for all symbols. Tap one for its chart over a day, a week, a month or a year.
 - **Add symbol** finds any coin that Binance trades against USDT. The list holds up to 5 coins. The Board shows the first four symbols of the list.
 - The same list is on the PC under **Data sources → Market**, with the order, the colors for up and down, and a switch that turns prices off.
-- Prices come from Binance's public data and need no account or key. They can be late or wrong. StatHop only shows them; it cannot trade and gives no investment advice.
+- Prices come from Binance's public data and need no account or key. They can be late or wrong. Remo-Stu only shows them; it cannot trade and gives no investment advice.
 
 <table>
   <tr>
@@ -163,7 +164,7 @@ Choose the background, accent color, number font, corner radius and density unde
 
 ### Connect your data
 
-**Data sources** shows what StatHop is reading and lets you check each source.
+**Data sources** shows what Remo-Stu is reading and lets you check each source.
 
 ![Data sources page with AI services, computer sensors, two VPS servers, the market, weather, calendar, music and GitHub CI](docs/images/screens/pc-data-sources.png)
 
@@ -173,15 +174,15 @@ Choose the background, accent color, number font, corner radius and density unde
 | More AI services | An OpenRouter API key, a JSON API or a local JSON file |
 | GPU, temperature and fan | A supported AMD driver or [LibreHardwareMonitor](https://github.com/LibreHardwareMonitor/LibreHardwareMonitor) |
 | VPS | SSH access with an existing key, and Prometheus with Node Exporter on the server. [Step-by-step guide](docs/vps.md) · [Tiếng Việt](docs/vps.vi.md) |
-| Calendar | A private iCalendar link or an `.ics` file from Google Calendar, Outlook or iCloud. StatHop only reads it. |
+| Calendar | A private iCalendar link or an `.ics` file from Google Calendar, Outlook or iCloud. Remo-Stu only reads it. |
 | GitHub CI | The repository name, such as `owner/repo`. Runs appear on the PC. |
 | Weather and clock | Your location. The default is Hanoi, so choose yours under **Weather → Choose location**. |
 
-The board shows the tokens of the current 5-hour session, of today and of the week since Monday, and the requests of the week. StatHop adds them up from the session files of Claude Code, Claude Desktop and Codex on this PC, and only takes the counts. Claude Desktop often runs its sessions in the cloud. Use in the cloud, on the web, on other devices or inside WSL leaves no counts here. The board then says **Not run on this PC**, while the limits still include that use. Codex may also report totals of the account. Antigravity only reports its limits.
+The board shows the tokens of the current 5-hour session, of today and of the week since Monday, and the requests of the week. Remo-Stu adds them up from the session files of Claude Code, Claude Desktop and Codex on this PC, and only takes the counts. Claude Desktop often runs its sessions in the cloud. Use in the cloud, on the web, on other devices or inside WSL leaves no counts here. The board then says **Not run on this PC**, while the limits still include that use. Codex may also report totals of the account. Antigravity only reports its limits.
 
 ### Set up alerts
 
-Create rules under **Alerts & automation** and choose how long a condition must last before Windows notifies you. Quiet hours keep the history without showing notifications. Alerts work while StatHop is running, including in the tray.
+Create rules under **Alerts & automation** and choose how long a condition must last before Windows notifies you. Quiet hours keep the history without showing notifications. Alerts work while Remo-Stu is running, including in the tray.
 
 ![Alerts page with five rules, their history and quiet hours](docs/images/screens/pc-alerts.png)
 
@@ -212,7 +213,7 @@ On Windows you can also send the text to the clipboard or save it in the inbox. 
 
 ### Files
 
-**Phone to PC.** Open **Files**, choose photos or documents and tap **Send to computer**. Files go to **Pictures → StatHop**, or to the existing **SyncVoice** folder if you used an earlier version. On Windows, tap the destination to attach a file to a Codex draft or fill in an open file picker instead.
+**Phone to PC.** Open **Files**, choose photos or documents and tap **Send to computer**. Files go to **Pictures → Remo-Stu**, or to the existing **SyncVoice** folder if you used an earlier version. On Windows, tap the destination to attach a file to a Codex draft or fill in an open file picker instead.
 
 **PC to phone.** Drop files on **Inbox & sharing**, or choose **Choose files**. They appear under **Files from PC** on the phone, ready to download.
 
@@ -238,12 +239,12 @@ Drag to move the pointer, tap to click, and use two fingers to scroll or right-c
     <td valign="top">
       <b>Before sleep and shutdown</b>, the phone lists the scripts and apps that are open on the PC, how long each script has been running, and apps whose window shows an unsaved file.<br><br>
       A shutdown closes everything without asking to save. Choose <b>Only lock</b> to keep it all running. After a lock, the phone says what goes on running.<br><br>
-      StatHop shows only names, never window titles or whole command lines. Windows background services are not listed, and not every app reports unsaved files.
+      Remo-Stu shows only names, never window titles or whole command lines. Windows background services are not listed, and not every app reports unsaved files.
     </td>
   </tr>
 </table>
 
-**Mute mic** silences every microphone of the PC at once, whichever one your meeting uses. The button is red while they are muted. **Unmute mic** turns on again only those that StatHop muted. The meeting app itself may still show its own microphone button as on.
+**Mute mic** silences every microphone of the PC at once, whichever one your meeting uses. The button is red while they are muted. **Unmute mic** turns on again only those that Remo-Stu muted. The meeting app itself may still show its own microphone button as on.
 
 Choose what the phone may do under **Remote control** on the PC.
 
@@ -274,44 +275,46 @@ A blue border and a bar with **Stop** stay on the PC screen while a phone is vie
 
 ![Remote control page with phone permissions, screen viewing, app shortcuts, system actions, trackpad and safety settings](docs/images/screens/pc-remote-control.png)
 
-**Phone microphone (experimental).** The companion app can stream the phone's microphone to Windows. It needs [VB-CABLE](https://vb-audio.com/Cable/) on the PC and a companion app that you build from [`mobile`](https://github.com/qthanhfc/StatHop/tree/main/mobile).
+**Phone microphone (experimental).** The companion app can stream the phone's microphone to Windows. It needs [VB-CABLE](https://vb-audio.com/Cable/) on the PC and a companion app that you build from [`mobile`](https://github.com/StuDuu12/Remo-Stu/tree/main/mobile).
 
-## Use StatHop with Tailscale
+## Use Remo-Stu with Tailscale
 
-[Tailscale](https://tailscale.com) puts your own devices in one private network, wherever they are. With it, StatHop works from another network and on a VPS or rented server. This needs StatHop on Windows or Linux.
+[Tailscale](https://tailscale.com) puts your own devices in one private network, wherever they are. With it, Remo-Stu works from another network and on a VPS or rented server. This needs Remo-Stu on Windows or Linux.
 
 1. Install Tailscale on the computer and on the phone, and sign in with the same account.
-2. If the computer has no local network, StatHop uses Tailscale by itself. Otherwise open **Devices → Advanced** and choose **Tailscale** under the local network. On Linux, choose the network on the StatHop page.
-3. Scan the QR code while Tailscale is on in the phone.
+2. Turn on Tailscale in the phone, connect it to the same Wi-Fi as the computer and scan the QR code. On Windows, the page then moves to the Tailscale address by itself.
+3. Bookmark that page.
 
-The bookmark then works at home and away, as long as Tailscale is on in both devices. StatHop listens on one network at a time, so phones without Tailscale cannot connect while it is chosen. Every device in your Tailscale network can open the StatHop page, but only paired phones can use it.
+To pair away from home, or a phone that is already paired over Wi-Fi, open **Devices → Advanced**, choose **Tailscale** under the local network and scan the new QR code. On Linux, choose the network on the Remo-Stu page. If the computer has no local network, Remo-Stu uses Tailscale by itself.
 
-StatHop does not open itself to the internet. Do not forward its port on your router.
+The bookmark then works at home and away, as long as Tailscale is on in both devices. On Windows, Remo-Stu listens on the local network and on Tailscale at the same time, so phones without Tailscale still connect over Wi-Fi. With your own HTTPS certificate, and on Linux, it listens on one network at a time. Every device in your Tailscale network can open the Remo-Stu page, but only paired phones can use it.
+
+Remo-Stu does not open itself to the internet. Do not forward its port on your router.
 
 ## Block ads on Windows
 
-StatHop includes a DNS filter for known advertising domains. **It is off until you turn it on**, because it changes the DNS settings of the PC. If you used StatHop before v1.0.3, your setting stays as it was.
+Remo-Stu includes a DNS filter for known advertising domains. **It is off until you turn it on**, because it changes the DNS settings of the PC. If you used Remo-Stu before v1.0.3, your setting stays as it was.
 
-Go to **Settings → Ad filtering → DNS ad blocking** to turn it on. Windows asks for permission to change DNS, and from then on the filter starts together with StatHop. In the same place you can pause it for 15 minutes, allow specific domains or turn it off, which restores your previous DNS settings.
+Go to **Settings → Ad filtering → DNS ad blocking** to turn it on. Windows asks for permission to change DNS, and from then on the filter starts together with Remo-Stu. In the same place you can pause it for 15 minutes, allow specific domains or turn it off, which restores your previous DNS settings.
 
 From the same section you can also:
 
-- **Share the filter over Wi-Fi** so a phone on the same private network can use it. Set the phone's DNS back to automatic before you stop sharing, quit StatHop or put the PC to sleep, or the phone may lose internet access.
+- **Share the filter over Wi-Fi** so a phone on the same private network can use it. Set the phone's DNS back to automatic before you stop sharing, quit Remo-Stu or put the PC to sleep, or the phone may lose internet access.
 - **Install the YouTube extension for Chrome**, which hides sponsored items and skips ads when YouTube allows it.
 
 DNS filtering cannot remove ads served from the same domain as the content, including many YouTube ads.
 
 ## Privacy and security
 
-- Phones connect directly to your computer over the local network. Text and files do not pass through a StatHop server.
+- Phones connect directly to your computer over the local network. Text and files do not pass through a Remo-Stu server.
 - **The default QR code uses HTTP.** Use it only on a private network you trust. If you have a certificate and hostname that your phone trusts, you can set up HTTPS under **Settings → Session duration and HTTPS**.
-- **The PC screen is encrypted on its way to the phone**, also over HTTP, together with your taps and typing. A remembered phone signs its request, so someone who only listens on the network cannot open the view. HTTP does not protect the StatHop page itself from someone who can change traffic on your network. Use HTTPS if that is a concern.
+- **The PC screen is encrypted on its way to the phone**, also over HTTP, together with your taps and typing. A remembered phone signs its request, so someone who only listens on the network cannot open the view. HTTP does not protect the Remo-Stu page itself from someone who can change traffic on your network. Use HTTPS if that is a concern.
 - Never share a pairing link. It gives access to your computer until it is used or expires.
 - You can change a phone's permissions, disconnect it, or use **Revoke all devices** to remove every phone at once.
 - **Hide personal details on the phone** keeps the PC name, AI plans, email addresses and the titles of events and reminders off the phone.
-- **Lock the window when you are away** asks for Windows Hello, a PIN or your Windows password before StatHop opens again. It hides the window from people at your desk. It does not protect files in your Windows account.
-- Reminders and countdowns that you add on the phone are saved on the PC. Notifications appear on the PC, and on the phone while StatHop is open there.
-- StatHop backs up its settings and reminders every day and keeps 14 copies on the PC. They contain no keys, passwords or paired phones.
+- **Lock the window when you are away** asks for Windows Hello, a PIN or your Windows password before Remo-Stu opens again. It hides the window from people at your desk. It does not protect files in your Windows account.
+- Reminders and countdowns that you add on the phone are saved on the PC. Notifications appear on the PC, and on the phone while Remo-Stu is open there.
+- Remo-Stu backs up its settings and reminders every day and keeps 14 copies on the PC. They contain no keys, passwords or paired phones.
 - The activity log stays on the PC. It does not contain text, file names, links or pairing codes.
 - Some features contact outside services: weather (Open-Meteo), coin prices (Binance, only while someone looks at them; it receives the symbols you follow), update checks and downloads (GitHub), the websites you add as shortcuts (to get their icon), and any AI, calendar or CI source you connect. Your phone's keyboard may use the internet for dictation.
 
@@ -319,7 +322,7 @@ DNS filtering cannot remove ads served from the same domain as the content, incl
 
 ## macOS and Linux
 
-Download the archive for your computer from the [latest release](https://github.com/qthanhfc/StatHop/releases/latest). The control panel opens in your desktop browser and shows the pairing QR code.
+Download the archive for your computer from the [latest release](https://github.com/StuDuu12/Remo-Stu/releases/latest). The control panel opens in your desktop browser and shows the pairing QR code.
 
 - **macOS:** choose Apple Silicon or Intel and open the app. If macOS blocks it because it is not notarized, choose **System Settings → Privacy & Security → Open Anyway**. Grant Accessibility access when you choose **Allow typing**. [How to allow Accessibility access](https://support.apple.com/guide/mac-help/allow-accessibility-apps-to-access-your-mac-mh43185/mac)
 - **Linux:** install `xdotool` on X11 or `wtype` on Wayland. [Linux desktop setup](docs/advanced.md#linux-desktop-setup)
@@ -328,15 +331,15 @@ Download the archive for your computer from the [latest release](https://github.
 
 | Problem | What to try |
 | --- | --- |
-| The page opens but no button works | The browser is too old. iPhone 6, 6 Plus and older stop at iOS 12 and cannot run StatHop. Update iOS on a newer iPhone, or update Chrome on Android. |
-| StatHop shows no QR code | The PC needs an address in a local network. A VPS or rented server usually has only an internet address, so it needs [Tailscale](#use-stathop-with-tailscale). If StatHop says that port 47745 is in use, quit StatHop in the other Windows session. |
-| The phone cannot open the page | Check that StatHop is running and both devices are on the same network. Guest Wi-Fi often blocks devices from reaching each other. |
+| The page opens but no button works | The browser is too old. iPhone 6, 6 Plus and older stop at iOS 12 and cannot run Remo-Stu. Update iOS on a newer iPhone, or update Chrome on Android. |
+| Remo-Stu shows no QR code | The PC needs an address in a local network. A VPS or rented server usually has only an internet address, so it needs [Tailscale](#use-remo-stu-with-tailscale). If Remo-Stu says that port 47745 is in use, quit Remo-Stu in the other Windows session. |
+| The phone cannot open the page | Check that Remo-Stu is running and both devices are on the same network. Guest Wi-Fi often blocks devices from reaching each other. |
 | The bookmark no longer connects | Open **Settings → Remembered phones** and switch the QR address to IP. Scan a new code and replace the bookmark. |
-| The window only says that StatHop couldn't open | Install the [Microsoft Edge WebView2 Runtime](https://developer.microsoft.com/microsoft-edge/webview2/), then quit StatHop from the tray and open it again. |
-| StatHop closes by itself | [Report it](https://github.com/qthanhfc/StatHop/issues) with your Windows version and the end of `%APPDATA%\SyncVoice\logs\stathop-crash.log`. |
+| The window only says that Remo-Stu couldn't open | Install the [Microsoft Edge WebView2 Runtime](https://developer.microsoft.com/microsoft-edge/webview2/), then quit Remo-Stu from the tray and open it again. |
+| Remo-Stu closes by itself | [Report it](https://github.com/StuDuu12/Remo-Stu/issues) with your Windows version and the end of `%APPDATA%\SyncVoice\logs\stathop-crash.log`. |
 | Text does not appear | Click the destination field again, release any held keys and tap **Retry**. |
 | A file is missing from a chat draft | Right-click the tray icon and choose **Show most recent file in Explorer**, then attach it yourself. |
-| **Recognize text** fails on the phone | Try again closer to the Wi-Fi router: the first use loads about 3 MB from the PC. In Lockdown Mode, turn it off for this page. If it still fails, [report](https://github.com/qthanhfc/StatHop/issues) the words in brackets. |
+| **Recognize text** fails on the phone | Try again closer to the Wi-Fi router: the first use loads about 3 MB from the PC. In Lockdown Mode, turn it off for this page. If it still fails, [report](https://github.com/StuDuu12/Remo-Stu/issues) the words in brackets. |
 | An HEIC photo cannot be sent | Export it as JPG, or import it in **OCR** to make a PDF. |
 | A website stopped working | Pause the ad filter for 15 minutes. If that helps, add the site to the allowlist. |
 
@@ -345,12 +348,12 @@ Download the archive for your computer from the [latest release](https://github.
 You need Git, Go 1.26 or later and, on Windows, PowerShell 7.4 or later.
 
 ```powershell
-git clone https://github.com/qthanhfc/StatHop.git
-cd StatHop
+git clone https://github.com/StuDuu12/Remo-Stu.git
+cd Remo-Stu
 pwsh -File scripts/build.ps1 -Version v1.0.0-dev
 ```
 
-The script writes `dist/v1.0.0-dev/StatHop.exe` and a ZIP with its checksum.
+The script writes `dist/v1.0.0-dev/Remo-Stu.exe` and a ZIP with its checksum.
 
 On macOS or Linux:
 
@@ -406,4 +409,4 @@ The other pages appear above: [Screen layout](docs/images/screens/pc-layout.png)
 
 ## License
 
-StatHop is available under the [MIT License](LICENSE).
+Remo-Stu is available under the [MIT License](LICENSE).

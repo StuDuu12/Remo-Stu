@@ -38,8 +38,8 @@ const imageWords = {
   imageChat: ["Gắn vào ô chat", "Attach to chat"],
   pickerSend: ["Gắn qua bộ chọn tệp", "Attach via file picker"],
   pickerHint: [
-    "Mở bộ chọn đính kèm trên PC và giữ hộp thoại ở trước. Xác nhận trên PC sau khi StatHop điền ô Tên tệp.",
-    "Open the attachment picker on your PC and keep it in front. Confirm on your PC after StatHop fills in the File name field.",
+    "Mở bộ chọn đính kèm trên PC và giữ hộp thoại ở trước. Xác nhận trên PC sau khi Remo-Stu điền ô Tên tệp.",
+    "Open the attachment picker on your PC and keep it in front. Confirm on your PC after Remo-Stu fills in the File name field.",
   ],
   pickerNext: [
     "Gắn xong tệp này trên PC, hãy mở lại bộ chọn trước khi tiếp tục.",
@@ -75,12 +75,12 @@ const imageWords = {
   saved: ["Đã lưu {filename} trong {folder}.", "Saved {filename} in {folder}."],
   paste_requested: ["Đã yêu cầu dán. Hãy kiểm tra tệp trong bản nháp chat.", "Paste requested. Check for the file in your chat draft."],
   documentPasteRequested: [
-    "Đã yêu cầu dán {filename}. Kiểm tra bản nháp. Nếu cần, vào menu khay StatHop → Mở vị trí tệp vừa nhận để gắn thủ công.",
-    "Paste requested for {filename}. Check the draft. To attach it manually, use StatHop’s tray menu → Show most recent file in Explorer.",
+    "Đã yêu cầu dán {filename}. Kiểm tra bản nháp. Nếu cần, vào menu khay Remo-Stu → Mở vị trí tệp vừa nhận để gắn thủ công.",
+    "Paste requested for {filename}. Check the draft. To attach it manually, use Remo-Stu’s tray menu → Show most recent file in Explorer.",
   ],
   document_ready: [
-    "Đã nhận {filename} trong {folder}. Trên PC, vào menu khay StatHop → Mở vị trí tệp vừa nhận để gắn vào chat.",
-    "Received {filename} in {folder}. On the PC, use StatHop’s tray menu → Show most recent file in Explorer to attach it.",
+    "Đã nhận {filename} trong {folder}. Trên PC, vào menu khay Remo-Stu → Mở vị trí tệp vừa nhận để gắn vào chat.",
+    "Received {filename} in {folder}. On the PC, use Remo-Stu’s tray menu → Show most recent file in Explorer to attach it.",
   ],
   documentPasteUncertain: [
     "Kiểm tra {filename} trong bản nháp trước khi gắn lại. Tệp đã lưu trong {folder}.",
@@ -91,8 +91,8 @@ const imageWords = {
     "Filled in {filename} in the picker. Check the name and select Open on your PC.",
   ],
   picker_ready: [
-    "Đã lưu {filename} trong {folder}. Dùng menu khay StatHop → Mở vị trí tệp vừa nhận để gắn tệp.",
-    "Saved {filename} in {folder}. Use StatHop’s tray menu → Show most recent file in Explorer to attach it.",
+    "Đã lưu {filename} trong {folder}. Dùng menu khay Remo-Stu → Mở vị trí tệp vừa nhận để gắn tệp.",
+    "Saved {filename} in {folder}. Use Remo-Stu’s tray menu → Show most recent file in Explorer to attach it.",
   ],
   picker_unavailable: [
     "Bộ chọn tệp trên PC chưa sẵn sàng. Bạn có thể lưu tệp vào thư mục.",

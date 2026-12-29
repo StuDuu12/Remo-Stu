@@ -59,7 +59,7 @@ func (d *desktop) writePreferences() error {
 
 func (d *desktop) savePreferences() {
 	if d.writePreferences() != nil {
-		d.setStatus("Chưa lưu được lựa chọn. StatHop sẽ dùng lựa chọn này đến khi thoát.",
-			"Could not save this choice. StatHop will use it until you quit.")
+		d.setStatus("Chưa lưu được lựa chọn. Remo-Stu sẽ dùng lựa chọn này đến khi thoát.",
+			"Could not save this choice. Remo-Stu will use it until you quit.")
 	}
 }

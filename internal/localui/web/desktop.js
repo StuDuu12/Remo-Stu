@@ -92,14 +92,14 @@ const language = pageLanguage({
   updateTitle: ["Có phiên bản mới", "Update available"],
   updateChanges: ["Xem thay đổi", "View changes"],
   updateDownload: ["Tải cập nhật", "Download update"],
-  updateManual: ["Tải bản mới, thoát StatHop rồi thay bản cũ và mở lại.", "Download the update, quit StatHop, replace the old version and reopen it."],
-  updateAvailable: ["Đã có StatHop {version}.", "StatHop {version} is available."],
-  updateRunning: ["Đang dùng StatHop {version}.", "Running StatHop {version}."],
-  updateChecking: ["StatHop {version} · Đang kiểm tra phiên bản…", "StatHop {version} · Checking for updates…"],
-  updateCurrent: ["StatHop {version} · Chưa có bản cập nhật mới.", "StatHop {version} · No newer update available."],
-  updateUnavailable: ["StatHop {version} · Chưa kiểm tra được bản mới. Sẽ thử lại khi mở ứng dụng.", "StatHop {version} · Could not check for updates. Will retry next launch."],
-  updateDevelopment: ["StatHop · Bản phát triển", "StatHop · Development build"],
-  connecting: ["Đang kết nối với StatHop…", "Connecting to StatHop…"],
+  updateManual: ["Tải bản mới, thoát Remo-Stu rồi thay bản cũ và mở lại.", "Download the update, quit Remo-Stu, replace the old version and reopen it."],
+  updateAvailable: ["Đã có Remo-Stu {version}.", "Remo-Stu {version} is available."],
+  updateRunning: ["Đang dùng Remo-Stu {version}.", "Running Remo-Stu {version}."],
+  updateChecking: ["Remo-Stu {version} · Đang kiểm tra phiên bản…", "Remo-Stu {version} · Checking for updates…"],
+  updateCurrent: ["Remo-Stu {version} · Chưa có bản cập nhật mới.", "Remo-Stu {version} · No newer update available."],
+  updateUnavailable: ["Remo-Stu {version} · Chưa kiểm tra được bản mới. Sẽ thử lại khi mở ứng dụng.", "Remo-Stu {version} · Could not check for updates. Will retry next launch."],
+  updateDevelopment: ["Remo-Stu · Bản phát triển", "Remo-Stu · Development build"],
+  connecting: ["Đang kết nối với Remo-Stu…", "Connecting to Remo-Stu…"],
   pairing: ["Ghép đôi điện thoại", "Pair a phone"],
   network: ["Mạng máy tính", "Computer network"],
   createQR: ["Tạo mã QR", "Create QR code"],
@@ -111,7 +111,7 @@ const language = pageLanguage({
   qrValid: ["Mã còn hiệu lực", "Code expires in"],
   openCamera: ["Mở Camera trên điện thoại.", "Open the camera on your phone."],
   aimCamera: ["Hướng camera vào mã QR.", "Point the camera at the QR code."],
-  openLink: ["Chạm liên kết để mở StatHop trong trình duyệt.", "Tap the link to open StatHop in your browser."],
+  openLink: ["Chạm liên kết để mở Remo-Stu trong trình duyệt.", "Tap the link to open Remo-Stu in your browser."],
   qrAlt: ["Mã QR ghép đôi", "Pairing QR code"],
   scanQR: [
     "Dùng camera điện thoại quét mã. Mỗi mã dùng một lần trong hai phút.",
@@ -154,8 +154,8 @@ const language = pageLanguage({
   invalidImageFolder: ["Chọn đường dẫn tuyệt đối tới một thư mục đang có.", "Enter an absolute path to an existing folder."],
   imageFolderSaved: ["Đã lưu thư mục nhận tệp.", "Receiving folder saved."],
   openPanel: [
-    "Mở lại StatHop để vào bảng điều khiển. Nếu chạy từ Terminal, dùng địa chỉ StatHop in ra.",
-    "Open StatHop again to access the control panel. If you launched it from Terminal, use the address it printed.",
+    "Mở lại Remo-Stu để vào bảng điều khiển. Nếu chạy từ Terminal, dùng địa chỉ Remo-Stu in ra.",
+    "Open Remo-Stu again to access the control panel. If you launched it from Terminal, use the address it printed.",
   ],
   requestFailed: ["Yêu cầu chưa hoàn tất. Hãy thử lại.", "The request could not be completed. Try again."],
   networkInUse: [
@@ -175,7 +175,7 @@ const language = pageLanguage({
   qrFailed: ["Không tạo được mã QR. Hãy thử lại.", "Could not create the QR code. Try again."],
   invalidName: ["Nhập tên trên một dòng, tối đa 40 ký tự.", "Enter a name on one line, up to 40 characters."],
   deviceMissing: ["Điện thoại này đã ngắt kết nối.", "This phone has disconnected."],
-  stopped: ["StatHop đã thoát.", "StatHop has quit."],
+  stopped: ["Remo-Stu đã thoát.", "Remo-Stu has quit."],
 });
 
 function showPage(settings) {

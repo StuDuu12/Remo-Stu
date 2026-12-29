@@ -22,7 +22,7 @@ type TokenLog struct {
 	days    map[string]tokenTotals
 	recent  []tokenEvent // the last hours, in order
 	Files   int
-	Skipped int // files or folders that Windows did not let StatHop read
+	Skipped int // files or folders that Windows did not let Remo-Stu read
 }
 
 type tokenTotals struct{ tokens, requests int64 }

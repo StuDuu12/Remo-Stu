@@ -23,7 +23,7 @@ func main() {
 func run(value string) error {
 	ip, err := netip.ParseAddr(value)
 	if err != nil || !ip.Is4() || !ip.IsPrivate() {
-		return fmt.Errorf("specify this PC's private IPv4 with -ip, as shown in StatHop")
+		return fmt.Errorf("specify this PC's private IPv4 with -ip, as shown in Remo-Stu")
 	}
 	output, err := phonemic.OpenCable()
 	if err != nil {

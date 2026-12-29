@@ -36,7 +36,7 @@ func (m *rememberedPhoneRows) Value(row, column int) any {
 func (d *desktop) manageRememberedPhones(owner walk.Form) {
 	if d.remembered == nil {
 		message := d.text("Không đọc được danh sách điện thoại đã ghi nhớ.", "Could not read the remembered phones.")
-		walk.MsgBox(owner, "StatHop", message+"\n"+fmt.Sprint(d.rememberedError), walk.MsgBoxIconWarning)
+		walk.MsgBox(owner, "Remo-Stu", message+"\n"+fmt.Sprint(d.rememberedError), walk.MsgBoxIconWarning)
 		return
 	}
 	model := &rememberedPhoneRows{english: d.english, phones: d.remembered.Phones()}
@@ -159,7 +159,7 @@ func (d *desktop) manageRememberedPhones(owner walk.Form) {
 		},
 	}
 	if err := settings.create(owner); err != nil {
-		walk.MsgBox(owner, "StatHop", err.Error(), walk.MsgBoxIconError)
+		walk.MsgBox(owner, "Remo-Stu", err.Error(), walk.MsgBoxIconError)
 		return
 	}
 	defer dialog.Dispose()
@@ -203,7 +203,7 @@ func (d *desktop) confirmRemoval(owner walk.Form, title, subject, notice, accept
 		},
 	}
 	if err := settings.create(owner); err != nil {
-		walk.MsgBox(owner, "StatHop", err.Error(), walk.MsgBoxIconError)
+		walk.MsgBox(owner, "Remo-Stu", err.Error(), walk.MsgBoxIconError)
 		return false
 	}
 	defer dialog.Dispose()

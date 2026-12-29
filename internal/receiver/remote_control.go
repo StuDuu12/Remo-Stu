@@ -41,7 +41,7 @@ func (phone *phoneSession) mediaControlActive(now time.Time) bool {
 }
 
 // RemoteControlActive is used by the local Windows indicator, including when
-// the StatHop window is hidden in the tray.
+// the Remo-Stu window is hidden in the tray.
 func (s *Server) RemoteControlActive() bool {
 	s.mu.Lock()
 	defer s.mu.Unlock()
@@ -103,5 +103,9 @@ func (s *Server) remoteRequestInLAN(r *http.Request) bool {
 		return true
 	}
 	peer, err := netip.ParseAddrPort(r.RemoteAddr)
-	return err == nil && prefix.Contains(peer.Addr().Unmap())
+	if err != nil {
+		return false
+	}
+	second := s.second.Load()
+	return prefix.Contains(peer.Addr().Unmap()) || second != nil && second.Subnet.Contains(peer.Addr().Unmap())
 }

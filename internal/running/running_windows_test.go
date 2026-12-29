@@ -40,7 +40,7 @@ func TestNow(t *testing.T) {
 	if role, name := describe(p); role != script || name != "wait here.bat" || p.parent != uint32(os.Getpid()) || time.Since(p.started) > time.Minute {
 		t.Fatalf("%d %q %+v", role, name, p)
 	}
-	// It belongs to this program, like the helpers of StatHop.
+	// It belongs to this program, like the helpers of Remo-Stu.
 	report := analyze(processes, nil, uint32(os.Getpid()), time.Now())
 	if slices.ContainsFunc(report.Scripts, func(s Script) bool { return s.Name == name(p) }) {
 		t.Fatalf("%+v", report)

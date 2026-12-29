@@ -5,17 +5,17 @@
 	<key>CFBundleDevelopmentRegion</key>
 	<string>en</string>
 	<key>CFBundleDisplayName</key>
-	<string>StatHop</string>
+	<string>Remo-Stu</string>
 	<key>CFBundleExecutable</key>
 	<string>syncvoice</string>
 	<key>CFBundleIdentifier</key>
 	<string>io.github.qthanhfc.syncvoice</string>
 	<key>CFBundleIconFile</key>
-	<string>StatHop.icns</string>
+	<string>Remo-Stu.icns</string>
 	<key>CFBundleInfoDictionaryVersion</key>
 	<string>6.0</string>
 	<key>CFBundleName</key>
-	<string>StatHop</string>
+	<string>Remo-Stu</string>
 	<key>CFBundlePackageType</key>
 	<string>APPL</string>
 	<key>CFBundleShortVersionString</key>
@@ -25,6 +25,6 @@
 	<key>LSMinimumSystemVersion</key>
 	<string>13.0</string>
 	<key>NSLocalNetworkUsageDescription</key>
-	<string>StatHop pairs your phone with this Mac and receives text over your local network.</string>
+	<string>Remo-Stu pairs your phone with this Mac and receives text over your local network.</string>
 </dict>
 </plist>

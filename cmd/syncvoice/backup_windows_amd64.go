@@ -17,7 +17,7 @@ const (
 	autoBackupRetry   = time.Hour
 )
 
-// desktopBackup writes one settings file a day while StatHop runs.
+// desktopBackup writes one settings file a day while Remo-Stu runs.
 type desktopBackup struct {
 	last, next time.Time
 	failed     bool

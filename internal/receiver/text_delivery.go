@@ -52,7 +52,7 @@ func (s *Server) deliverText(phone *phoneSession, destination textDestination, t
 	if phone.receivedBytes+size > policy.SessionMiB<<20 {
 		return textStorageLimit
 	}
-	filename := "StatHop - " + time.Now().Format("2006-01-02 15-04-05") + ".txt"
+	filename := "Remo-Stu - " + time.Now().Format("2006-01-02 15-04-05") + ".txt"
 	staged, err := folder.StageWithReserve(strings.NewReader(text), filename, ".txt", size, policy.ReserveMiB)
 	if err != nil {
 		if storageResult(err) == "disk_reserve" {

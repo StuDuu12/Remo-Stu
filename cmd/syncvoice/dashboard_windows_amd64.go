@@ -82,7 +82,7 @@ func (d *desktop) dashboardWidgets() []declarative.Widget {
 			Children: []declarative.Widget{
 				declarative.VSpacer{},
 				declarative.TextLabel{
-					AssignTo: &studio.notice, Text: d.text("Đang mở StatHop…", "Opening StatHop…"),
+					AssignTo: &studio.notice, Text: d.text("Đang mở Remo-Stu…", "Opening Remo-Stu…"),
 					TextAlignment: declarative.AlignHCenterVCenter, TextColor: desktopWhite,
 				},
 				declarative.VSpacer{},
@@ -237,7 +237,7 @@ func (d *desktop) renderDashboardLanguage() {
 	v.pairHelp.SetText(d.text("Điện thoại và PC cần cùng mạng nội bộ.", "Connect your phone and PC to the same local network."))
 	v.scanSteps[0].SetText(d.text("1    Mở Camera trên điện thoại.", "1    Open the camera on your phone."))
 	v.scanSteps[1].SetText(d.text("2    Hướng camera vào mã QR.", "2    Point the camera at the QR code."))
-	v.scanSteps[2].SetText(d.text("3    Chạm liên kết để mở StatHop trong trình duyệt.", "3    Tap the link to open StatHop in a browser."))
+	v.scanSteps[2].SetText(d.text("3    Chạm liên kết để mở Remo-Stu trong trình duyệt.", "3    Tap the link to open Remo-Stu in a browser."))
 	d.networkLabel.SetText(d.text("Mạng", "Network"))
 	v.sessionLabel.SetText(d.text("Thời hạn phiên cho mã mới", "Session duration for new codes"))
 	for i, duration := range desktopSessionLengths {
@@ -314,7 +314,7 @@ func (d *desktop) switchPairingAddress() {
 	}
 	_, usesIP := d.remembered.Endpoint()
 	if err := d.remembered.SetUseIP(!usesIP); err != nil {
-		walk.MsgBox(d.window, "StatHop", err.Error(), walk.MsgBoxIconWarning)
+		walk.MsgBox(d.window, "Remo-Stu", err.Error(), walk.MsgBoxIconWarning)
 		return
 	}
 	d.restartPairing(nil)

@@ -1,7 +1,7 @@
 "use strict";
 
 const alertCopy = {
-  intro:["Cảnh báo trên Windows khi StatHop đang chạy, kể cả thu xuống khay. Không theo dõi khi máy ngủ hoặc app đã thoát.","Windows alerts while StatHop is running, including in the tray. No monitoring while the PC sleeps or the app is closed."],
+  intro:["Cảnh báo trên Windows khi Remo-Stu đang chạy, kể cả thu xuống khay. Không theo dõi khi máy ngủ hoặc app đã thoát.","Windows alerts while Remo-Stu is running, including in the tray. No monitoring while the PC sleeps or the app is closed."],
   new:["Tạo quy tắc","New rule"], rules:["Danh sách quy tắc","Rules"], enabled:["Bật","Enabled"], rule:["Quy tắc","Rule"],
   last:["Lần báo gần nhất","Last alert"], edit:["Sửa","Edit"], emptyRules:["Không có quy tắc trong nhóm này.","No rules in this group."],
   history:["Lịch sử cảnh báo","Alert history"], emptyHistory:["Chưa có sự kiện.","No events yet."],

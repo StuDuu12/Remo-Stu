@@ -14,12 +14,12 @@ import (
 
 func (d *desktop) exportConfigFile() {
 	picker := walk.FileDialog{
-		Title: d.text("Xuất cấu hình StatHop", "Export StatHop settings"), Filter: configFileFilter,
-		FilePath: "StatHop-cau-hinh-" + time.Now().Format("2006-01-02") + ".json",
+		Title: d.text("Xuất cấu hình Remo-Stu", "Export Remo-Stu settings"), Filter: configFileFilter,
+		FilePath: "Remo-Stu-cau-hinh-" + time.Now().Format("2006-01-02") + ".json",
 		Flags:    win.OFN_OVERWRITEPROMPT | win.OFN_PATHMUSTEXIST,
 	}
 	if d.english {
-		picker.FilePath = "StatHop-settings-" + time.Now().Format("2006-01-02") + ".json"
+		picker.FilePath = "Remo-Stu-settings-" + time.Now().Format("2006-01-02") + ".json"
 	}
 	ok, err := picker.ShowSave(d.window)
 	if err == nil && !ok {
@@ -29,7 +29,7 @@ func (d *desktop) exportConfigFile() {
 		path := picker.FilePath
 		if !strings.EqualFold(filepath.Ext(path), ".json") {
 			path += ".json"
-			if _, statErr := os.Stat(path); statErr == nil && walk.MsgBox(d.window, "StatHop",
+			if _, statErr := os.Stat(path); statErr == nil && walk.MsgBox(d.window, "Remo-Stu",
 				d.text("Thay tệp đã có?", "Replace the existing file?")+"\n"+filepath.Base(path), walk.MsgBoxYesNo|walk.MsgBoxIconQuestion) != walk.DlgCmdYes {
 				return
 			}
@@ -47,7 +47,7 @@ func (d *desktop) exportConfigFile() {
 }
 
 func (d *desktop) importConfigFile() {
-	picker := walk.FileDialog{Title: d.text("Nhập cấu hình StatHop", "Import StatHop settings"), Filter: configFileFilter}
+	picker := walk.FileDialog{Title: d.text("Nhập cấu hình Remo-Stu", "Import Remo-Stu settings"), Filter: configFileFilter}
 	ok, err := picker.ShowOpen(d.window)
 	if err != nil {
 		d.setStatus("Không mở được trình chọn tệp.", "Could not open the file picker.")
@@ -60,15 +60,15 @@ func (d *desktop) importConfigFile() {
 	if err != nil {
 		d.logger().Warn("settings not imported", "error", err)
 		if errors.Is(err, errConfigFormat) {
-			d.setStatus("Tệp này không phải cấu hình StatHop hợp lệ. Chưa thay đổi gì.", "This is not a valid StatHop settings file. Nothing was changed.")
+			d.setStatus("Tệp này không phải cấu hình Remo-Stu hợp lệ. Chưa thay đổi gì.", "This is not a valid Remo-Stu settings file. Nothing was changed.")
 		} else {
 			d.setStatus("Không đọc được tệp cấu hình.", "Could not read the settings file.")
 		}
 		return
 	}
 	if !d.confirmRemoval(d.window, d.text("Nhập cấu hình?", "Import settings?"), filepath.Base(picker.FilePath),
-		d.configSummary(config)+".\n\n"+d.text("Các phần này sẽ thay thế thiết lập hiện tại. StatHop lưu bản hiện tại vào thư mục backups trước khi nhập.",
-			"These sections replace the current settings. StatHop first saves the current ones in the backups folder."),
+		d.configSummary(config)+".\n\n"+d.text("Các phần này sẽ thay thế thiết lập hiện tại. Remo-Stu lưu bản hiện tại vào thư mục backups trước khi nhập.",
+			"These sections replace the current settings. Remo-Stu first saves the current ones in the backups folder."),
 		d.text("Nhập", "Import")) {
 		return
 	}

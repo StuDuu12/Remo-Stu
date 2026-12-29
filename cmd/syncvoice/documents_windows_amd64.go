@@ -116,7 +116,7 @@ func (d *desktop) openRecentFileLocation() {
 	if err == nil && info.Mode().IsRegular() && selectFileInExplorer(path) {
 		return
 	}
-	walk.MsgBox(d.window, "StatHop",
+	walk.MsgBox(d.window, "Remo-Stu",
 		d.text("Không tìm được vị trí của tệp vừa nhận.", "Could not locate the most recent file."),
 		walk.MsgBoxOK|walk.MsgBoxIconError)
 }

@@ -12,7 +12,7 @@ import (
 )
 
 const (
-	keyTitle    = "StatHop release signing key 1"
+	keyTitle    = "Remo-Stu release signing key 1"
 	minPassword = 10
 	saltSize    = 16
 	nonceSize   = 24

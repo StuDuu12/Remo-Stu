@@ -12,7 +12,7 @@ import (
 )
 
 var (
-	remoteBorderClass = windows.StringToUTF16Ptr("StatHop.RemoteControlBorder")
+	remoteBorderClass = windows.StringToUTF16Ptr("Remo-Stu.RemoteControlBorder")
 	remoteBorderProc  = windows.NewCallback(win.DefWindowProc)
 	remoteBorderBrush = windows.NewLazySystemDLL("gdi32.dll").NewProc("CreateSolidBrush")
 	remoteLayerAlpha  = user32.NewProc("SetLayeredWindowAttributes")

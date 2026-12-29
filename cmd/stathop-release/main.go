@@ -1,5 +1,5 @@
 // Command stathop-release signs the Windows package of a published release, so
-// that StatHop can install it with one click. Only the maintainer uses it. The
+// that Remo-Stu can install it with one click. Only the maintainer uses it. The
 // private key stays on the maintainer's PC, protected by a password.
 package main
 
@@ -23,7 +23,7 @@ import (
 	"syncvoice/internal/updates"
 )
 
-const usage = `StatHop – ký bản phát hành
+const usage = `Remo-Stu – ký bản phát hành
 
   stathop-release key            Tạo khóa ký. Chỉ làm một lần.
   stathop-release sign v1.0.0    Tải bản Windows đã phát hành từ GitHub rồi ký.
@@ -98,14 +98,14 @@ func defaultKeyPath() string {
 	if err != nil {
 		return "signing.key"
 	}
-	return filepath.Join(dir, "StatHop-release", "signing.key")
+	return filepath.Join(dir, "Remo-Stu-release", "signing.key")
 }
 
 type passwordReader func(prompt string) (string, error)
 
 func createKey(path string, password passwordReader, out io.Writer) error {
 	if _, err := os.Lstat(path); err == nil {
-		return fmt.Errorf("đã có khóa tại %s. Không tạo khóa mới, vì các bản StatHop đã phát hành chỉ tin khóa cũ", path)
+		return fmt.Errorf("đã có khóa tại %s. Không tạo khóa mới, vì các bản Remo-Stu đã phát hành chỉ tin khóa cũ", path)
 	}
 	fmt.Fprintf(out, "Mật khẩu bảo vệ khóa, ít nhất %d ký tự. Chữ gõ vào sẽ không hiện ra.\n", minPassword)
 	first, err := password("Mật khẩu: ")
@@ -154,7 +154,7 @@ func createKey(path string, password passwordReader, out io.Writer) error {
 	return nil
 }
 
-// publicKeyFile finds the StatHop source folder from where the tool runs.
+// publicKeyFile finds the Remo-Stu source folder from where the tool runs.
 func publicKeyFile() string {
 	starts := []string{}
 	if dir, err := os.Getwd(); err == nil {
@@ -233,7 +233,7 @@ func signRelease(ctx context.Context, keyPath, tag, archive, folder string, pass
 		return err
 	}
 	if !trusted(public) {
-		fmt.Fprintln(out, "\nChú ý: khóa này chưa có trong internal/updates/release-keys.txt, nên StatHop sẽ không nhận chữ ký.")
+		fmt.Fprintln(out, "\nChú ý: khóa này chưa có trong internal/updates/release-keys.txt, nên Remo-Stu sẽ không nhận chữ ký.")
 	}
 	file := filepath.Join(folder, name+updates.SignatureSuffix)
 	if err := os.WriteFile(file, []byte(signature), 0o644); err != nil {

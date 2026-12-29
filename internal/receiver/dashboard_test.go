@@ -110,12 +110,12 @@ func TestPhoneHomeScreenManifest(t *testing.T) {
 		!strings.Contains(page.Body.String(), `rel="manifest" href="/syncvoice.webmanifest"`) {
 		t.Fatal("phone page does not allow its local manifest")
 	}
-	if !strings.Contains(page.Body.String(), "<title>StatHop</title>") ||
-		!strings.Contains(page.Body.String(), `name="apple-mobile-web-app-title" content="StatHop"`) {
-		t.Fatal("phone page does not advertise the StatHop name")
+	if !strings.Contains(page.Body.String(), "<title>Remo-Stu</title>") ||
+		!strings.Contains(page.Body.String(), `name="apple-mobile-web-app-title" content="Remo-Stu"`) {
+		t.Fatal("phone page does not advertise the Remo-Stu name")
 	}
 	if !strings.Contains(page.Body.String(), `rel="apple-touch-icon" href="/stathop-icon-192.png"`) {
-		t.Fatal("iOS home screen does not use the StatHop icon")
+		t.Fatal("iOS home screen does not use the Remo-Stu icon")
 	}
 	result := request(server, http.MethodGet, "/syncvoice.webmanifest", "", "")
 	assertStatus(t, result, http.StatusOK)
@@ -130,8 +130,8 @@ func TestPhoneHomeScreenManifest(t *testing.T) {
 		Start     string `json:"start_url"`
 		Icons     []struct{ Src string }
 	}](t, result)
-	if value.Name != "StatHop" || value.ShortName != "StatHop" {
-		t.Fatal("expected the StatHop name in the manifest")
+	if value.Name != "Remo-Stu" || value.ShortName != "Remo-Stu" {
+		t.Fatal("expected the Remo-Stu name in the manifest")
 	}
 	if value.ID != "/" || value.Display != "standalone" || value.Start != "/" || len(value.Icons) != 2 {
 		t.Fatal("expected the existing standalone app identity, start page and icons")

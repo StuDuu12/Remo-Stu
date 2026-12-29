@@ -10,11 +10,11 @@
 "Dictate" = "Nói";
 "Copy draft" = "Sao chép bản nháp";
 "Send reviewed text to the PC" = "Gửi chữ đã duyệt sang PC";
-"StatHop text sharing link" = "Liên kết chia sẻ văn bản của StatHop";
+"Remo-Stu text sharing link" = "Liên kết chia sẻ văn bản của Remo-Stu";
 "Send text" = "Gửi chữ";
 "Text" = "Văn bản";
 "Close" = "Đóng";
-"Draft copied. Paste it in StatHop to edit or send." = "Đã sao chép. Dán vào StatHop để sửa hoặc gửi.";
+"Draft copied. Paste it in Remo-Stu to edit or send." = "Đã sao chép. Dán vào Remo-Stu để sửa hoặc gửi.";
 "Could not open the camera. Check camera access or paste the microphone link." = "Không mở được camera. Kiểm tra quyền camera hoặc dán liên kết Mic.";
 "Paste a new microphone link from Windows." = "Dán liên kết mic mới từ Windows.";
 "Allow microphone access." = "Hãy cấp quyền micro.";

@@ -91,7 +91,7 @@ func TestConfigMovesToAnotherPCWithoutSecrets(t *testing.T) {
 	now := time.Now()
 	source.options.Hour12, source.options.TimeZone, source.options.Appearance.Accent = true, "Asia/Tokyo", "teal"
 	source.options.HidePersonal, source.options.BackupDir = true, `E:\private`
-	path := filepath.Join(t.TempDir(), "StatHop.json")
+	path := filepath.Join(t.TempDir(), "Remo-Stu.json")
 	if err := writeConfig(path, source.exportConfig(now)); err != nil {
 		t.Fatal(err)
 	}

@@ -15,7 +15,7 @@ import (
 	"syncvoice/internal/receiver"
 )
 
-// inputHeld is set while StatHop asks on the PC whether a phone may see the
+// inputHeld is set while Remo-Stu asks on the PC whether a phone may see the
 // screen. Phones then cannot move the mouse or type, so that none of them can
 // press Allow by itself.
 var inputHeld atomic.Bool
@@ -44,7 +44,7 @@ type windowsScreenInput struct {
 	keys func([]input) int
 	area func(screen int) (screenArea, desktop win.RECT, ok bool)
 	// above tells whether the window at a point, or the active window, ignores
-	// input from StatHop. Windows does not report that by itself.
+	// input from Remo-Stu. Windows does not report that by itself.
 	above func(point *win.POINT) bool
 }
 
@@ -52,7 +52,7 @@ type windowsScreenInput struct {
 const screenElevated = receiver.Delivery("elevated")
 
 // windowIgnoresInput compares the rights of the program that owns a window with
-// those of StatHop. The input is sent anyway, because this is only a hint.
+// those of Remo-Stu. The input is sent anyway, because this is only a hint.
 func windowIgnoresInput(point *win.POINT) bool {
 	window := win.GetForegroundWindow()
 	if point != nil {

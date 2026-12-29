@@ -12,7 +12,7 @@ func (d *desktop) canChangePairingTransport(owner walk.Form) bool {
 	if d.server == nil || !d.server.HasDevices() {
 		return true
 	}
-	walk.MsgBox(owner, "StatHop", d.text("Ngắt điện thoại đã ghép trước khi đổi chế độ kết nối.", "Disconnect paired phones before changing the connection mode."), walk.MsgBoxIconInformation)
+	walk.MsgBox(owner, "Remo-Stu", d.text("Ngắt điện thoại đã ghép trước khi đổi chế độ kết nối.", "Disconnect paired phones before changing the connection mode."), walk.MsgBoxIconInformation)
 	return false
 }
 
@@ -92,7 +92,7 @@ func (d *desktop) configureSiteTLS(owner *walk.Dialog) {
 		},
 	}
 	if err := settings.create(owner); err != nil {
-		walk.MsgBox(owner, "StatHop HTTPS", err.Error(), walk.MsgBoxIconError)
+		walk.MsgBox(owner, "Remo-Stu HTTPS", err.Error(), walk.MsgBoxIconError)
 		return
 	}
 	defer dialog.Dispose()

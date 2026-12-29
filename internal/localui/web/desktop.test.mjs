@@ -6,8 +6,8 @@ import { runInNewContext } from "node:vm";
 const markup = readFileSync(new URL("./index.html", import.meta.url), "utf8");
 const scripts = ["../../locale/language.js", "./desktop.js"]
   .map((path) => readFileSync(new URL(path, import.meta.url), "utf8")).join("\n");
-const releaseUrl = "https://github.com/qthanhfc/StatHop/releases/tag/v0.8.2";
-const downloadUrl = "https://github.com/qthanhfc/StatHop/releases/download/v0.8.2/StatHop-v0.8.2-linux-arm64.zip";
+const releaseUrl = "https://github.com/StuDuu12/Remo-Stu/releases/tag/v0.8.2";
+const downloadUrl = "https://github.com/StuDuu12/Remo-Stu/releases/download/v0.8.2/Remo-Stu-v0.8.2-linux-arm64.zip";
 const available = {
   state: "available", currentVersion: "v0.8.1", latestVersion: "v0.8.2", releaseUrl, downloadUrl,
 };
@@ -93,8 +93,8 @@ test("a new release shows the current version and both actions without leaving t
   await page.ready;
   const nodes = page.elements;
   assert.equal(nodes["update-panel"].hidden, false);
-  assert.equal(nodes["update-message"].textContent, "Đã có StatHop v0.8.2.");
-  assert.equal(nodes["version-status"].textContent, "Đang dùng StatHop v0.8.1.");
+  assert.equal(nodes["update-message"].textContent, "Đã có Remo-Stu v0.8.2.");
+  assert.equal(nodes["version-status"].textContent, "Đang dùng Remo-Stu v0.8.1.");
   assert.equal(page.label("updateChanges"), "Xem thay đổi");
   assert.equal(page.label("updateDownload"), "Tải cập nhật");
   for (const [id, href] of [["update-changes", releaseUrl], ["update-download", downloadUrl]]) {
@@ -110,7 +110,7 @@ test("the control panel opens in English until Vietnamese is selected", async ()
   const page = loadDesktop(available, true, null);
   await page.ready;
   assert.equal(page.label("updateDownload"), "Download update");
-  assert.equal(page.elements["update-message"].textContent, "StatHop v0.8.2 is available.");
+  assert.equal(page.elements["update-message"].textContent, "Remo-Stu v0.8.2 is available.");
   assert.equal(page.elements.language.textContent, "Tiếng Việt");
   await page.elements.language.dispatch("click");
   assert.equal(page.label("updateDownload"), "Tải cập nhật");
@@ -121,10 +121,10 @@ test("release information and action labels follow the selected UI language", as
   const page = loadDesktop(available);
   await page.ready;
   await page.elements.language.dispatch("click");
-  assert.equal(page.elements["update-message"].textContent, "StatHop v0.8.2 is available.");
+  assert.equal(page.elements["update-message"].textContent, "Remo-Stu v0.8.2 is available.");
   assert.equal(page.label("updateChanges"), "View changes");
   assert.equal(page.label("updateDownload"), "Download update");
-  assert.match(page.label("updateManual"), /quit StatHop/);
+  assert.match(page.label("updateManual"), /quit Remo-Stu/);
   assert.equal(page.elements["update-download"].getAttribute("href"), downloadUrl);
 });
 

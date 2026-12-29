@@ -150,8 +150,8 @@ func (d *desktop) showWiFiDNSSettings(owner walk.Form, filter desktopDNSFilter) 
 				settingsText(d.text("Tạm dừng và danh sách cho phép dùng chung với bộ lọc trên PC.",
 					"Pause and allowlist settings are shared with the PC filter."), 9, desktopMuted, false),
 			),
-			settingsNotice(d.text("Trước khi dừng chia sẻ, thoát StatHop hoặc cho PC ngủ, đặt DNS của iPhone về Tự động hoặc cấu hình cũ.",
-				"Set the iPhone’s DNS back to Automatic or its previous setting before stopping sharing, quitting StatHop, or putting the PC to sleep.")),
+			settingsNotice(d.text("Trước khi dừng chia sẻ, thoát Remo-Stu hoặc cho PC ngủ, đặt DNS của iPhone về Tự động hoặc cấu hình cũ.",
+				"Set the iPhone’s DNS back to Automatic or its previous setting before stopping sharing, quitting Remo-Stu, or putting the PC to sleep.")),
 			desktopText(&result, 9, desktopMuted, false),
 		},
 		footer: []declarative.Widget{
@@ -161,7 +161,7 @@ func (d *desktop) showWiFiDNSSettings(owner walk.Form, filter desktopDNSFilter) 
 		},
 	}
 	if err := settings.create(owner); err != nil {
-		walk.MsgBox(owner, "StatHop", err.Error(), walk.MsgBoxIconError)
+		walk.MsgBox(owner, "Remo-Stu", err.Error(), walk.MsgBoxIconError)
 		return
 	}
 	defer dialog.Dispose()

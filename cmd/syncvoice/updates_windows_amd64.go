@@ -25,7 +25,7 @@ type windowsUpdateView struct {
 	installing bool
 	percent    int
 	problem    string
-	blocked    bool   // StatHop may not write to its folder.
+	blocked    bool   // Remo-Stu may not write to its folder.
 	told       string // version that a balloon already announced
 }
 
@@ -122,9 +122,9 @@ func (d *desktop) foundUpdate(found updates.Status, beta bool) {
 	}
 	view.told = found.LatestVersion
 	// The sidebar still shows the version if Windows suppresses the balloon.
-	_ = d.tray.ShowInfo("StatHop", fmt.Sprintf(d.text(
-		"Đã có StatHop %s. Mở StatHop để cập nhật.",
-		"StatHop %s is available. Open StatHop to update."), found.LatestVersion))
+	_ = d.tray.ShowInfo("Remo-Stu", fmt.Sprintf(d.text(
+		"Đã có Remo-Stu %s. Mở Remo-Stu để cập nhật.",
+		"Remo-Stu %s is available. Open Remo-Stu to update."), found.LatestVersion))
 }
 
 func (d *desktop) checkUpdatesNow() {
@@ -153,7 +153,7 @@ func (d *desktop) checkUpdatesNow() {
 
 func (d *desktop) renderUpdate() {
 	view := &d.updateView
-	version := "StatHop " + view.state.CurrentVersion
+	version := "Remo-Stu " + view.state.CurrentVersion
 	var status string
 	switch view.state.State {
 	case updates.Checking:
@@ -164,7 +164,7 @@ func (d *desktop) renderUpdate() {
 		status = version + d.text(" · Chưa kiểm tra được bản mới. Sẽ thử lại sau.",
 			" · Could not check for updates. Will try again later.")
 	case updates.Development:
-		status = d.text("StatHop · Bản phát triển", "StatHop · Development build")
+		status = d.text("Remo-Stu · Bản phát triển", "Remo-Stu · Development build")
 	case updates.Available:
 		status = d.text("Đang dùng ", "Running ") + version + "."
 	}
@@ -185,18 +185,18 @@ func (d *desktop) updateMessage() string {
 	view := &d.updateView
 	switch {
 	case view.installing && view.percent == 100:
-		return fmt.Sprintf(d.text("Đang cập nhật lên %s. StatHop sẽ tự mở lại sau vài giây.",
-			"Updating to %s. StatHop opens again in a few seconds."), view.state.LatestVersion)
+		return fmt.Sprintf(d.text("Đang cập nhật lên %s. Remo-Stu sẽ tự mở lại sau vài giây.",
+			"Updating to %s. Remo-Stu opens again in a few seconds."), view.state.LatestVersion)
 	case view.installing:
 		return fmt.Sprintf(d.text("Đang tải %s… %d%%", "Downloading %s… %d%%"), view.state.LatestVersion, view.percent)
 	case view.problem != "":
 		return view.problem
 	case view.state.Package != nil:
-		return fmt.Sprintf(d.text("Có phiên bản %s. StatHop sẽ tự mở lại sau khi cập nhật.",
-			"Version %s is available. StatHop opens again after the update."), view.state.LatestVersion)
+		return fmt.Sprintf(d.text("Có phiên bản %s. Remo-Stu sẽ tự mở lại sau khi cập nhật.",
+			"Version %s is available. Remo-Stu opens again after the update."), view.state.LatestVersion)
 	}
-	return fmt.Sprintf(d.text("Có phiên bản %s. Tải bản mới rồi thoát StatHop để thay bản cũ.",
-		"Version %s is available. Download it, then quit StatHop to replace the old version."), view.state.LatestVersion)
+	return fmt.Sprintf(d.text("Có phiên bản %s. Tải bản mới rồi thoát Remo-Stu để thay bản cũ.",
+		"Version %s is available. Download it, then quit Remo-Stu to replace the old version."), view.state.LatestVersion)
 }
 
 func (d *desktop) openUpdateURL(address string) {
@@ -206,7 +206,7 @@ func (d *desktop) openUpdateURL(address string) {
 	err := windows.ShellExecute(windows.Handle(d.window.Handle()), windows.StringToUTF16Ptr("open"),
 		windows.StringToUTF16Ptr(address), nil, nil, win.SW_SHOWNORMAL)
 	if err != nil {
-		walk.MsgBox(d.window, "StatHop", d.text("Không mở được trình duyệt. Hãy tải bản mới tại github.com/qthanhfc/StatHop/releases.",
-			"Could not open your browser. Download the update at github.com/qthanhfc/StatHop/releases."), walk.MsgBoxOK|walk.MsgBoxIconError)
+		walk.MsgBox(d.window, "Remo-Stu", d.text("Không mở được trình duyệt. Hãy tải bản mới tại github.com/StuDuu12/Remo-Stu/releases.",
+			"Could not open your browser. Download the update at github.com/StuDuu12/Remo-Stu/releases."), walk.MsgBoxOK|walk.MsgBoxIconError)
 	}
 }

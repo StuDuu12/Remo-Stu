@@ -1,4 +1,4 @@
-// Package updates checks for published StatHop releases. On Windows it can also
+// Package updates checks for published Remo-Stu releases. On Windows it can also
 // install one that the maintainer signed, after the user asks for it.
 package updates
 
@@ -20,10 +20,10 @@ var Version = "dev"
 
 // These are variables so that a test build can use a server on the same PC.
 var (
-	repository = "https://github.com/qthanhfc/StatHop"
-	endpoint   = "https://api.github.com/repos/qthanhfc/StatHop/releases/latest"
+	repository = "https://github.com/StuDuu12/Remo-Stu"
+	endpoint   = "https://api.github.com/repos/StuDuu12/Remo-Stu/releases/latest"
 	// The newest releases of any kind, which is the only list with prereleases.
-	betaEndpoint = "https://api.github.com/repos/qthanhfc/StatHop/releases?per_page=20"
+	betaEndpoint = "https://api.github.com/repos/StuDuu12/Remo-Stu/releases?per_page=20"
 )
 
 const maxBody = 1 << 20
@@ -44,7 +44,7 @@ type Status struct {
 	LatestVersion  string `json:"latestVersion,omitempty"`
 	ReleaseURL     string `json:"releaseUrl,omitempty"`
 	DownloadURL    string `json:"downloadUrl,omitempty"`
-	// Package is set when StatHop can install the version by itself.
+	// Package is set when Remo-Stu can install the version by itself.
 	Package *Package `json:"-"`
 }
 
@@ -105,7 +105,7 @@ func check(ctx context.Context, current, goos, goarch string, beta bool, keys []
 	}
 	req.Header.Set("Accept", "application/vnd.github+json")
 	req.Header.Set("X-GitHub-Api-Version", "2026-03-10")
-	req.Header.Set("User-Agent", "StatHop/"+current)
+	req.Header.Set("User-Agent", "Remo-Stu/"+current)
 	res, err := client.Do(req)
 	if err != nil {
 		return result
@@ -197,7 +197,7 @@ func assetName(tag, goos, goarch string) string {
 	default:
 		return ""
 	}
-	return "StatHop-" + tag + "-" + target + ".zip"
+	return "Remo-Stu-" + tag + "-" + target + ".zip"
 }
 
 type version struct {

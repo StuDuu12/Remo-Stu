@@ -170,7 +170,7 @@ func (d *desktop) securitySettings() {
 		},
 	}
 	if err := settings.create(d.window); err != nil {
-		walk.MsgBox(d.window, "StatHop", err.Error(), walk.MsgBoxIconError)
+		walk.MsgBox(d.window, "Remo-Stu", err.Error(), walk.MsgBoxIconError)
 		return
 	}
 	defer dialog.Dispose()
@@ -195,7 +195,7 @@ func (d *desktop) exportTrust(owner walk.Form, server *receiver.Server) {
 	}
 	picker := walk.FileDialog{
 		Title:    d.text("Lưu chứng chỉ công khai cho điện thoại", "Export public trust certificate"),
-		FilePath: "StatHop-" + d.listenIP.String() + ".cer", Filter: "Certificate (*.cer)|*.cer", Flags: 2,
+		FilePath: "Remo-Stu-" + d.listenIP.String() + ".cer", Filter: "Certificate (*.cer)|*.cer", Flags: 2,
 	}
 	ok, err := picker.ShowSave(owner)
 	if err == nil && !ok {
@@ -205,7 +205,7 @@ func (d *desktop) exportTrust(owner walk.Form, server *receiver.Server) {
 		err = os.WriteFile(picker.FilePath, cert, 0644)
 	}
 	if err != nil {
-		walk.MsgBox(owner, "StatHop", err.Error(), walk.MsgBoxIconError)
+		walk.MsgBox(owner, "Remo-Stu", err.Error(), walk.MsgBoxIconError)
 		return
 	}
 
@@ -244,7 +244,7 @@ func (d *desktop) exportTrust(owner walk.Form, server *receiver.Server) {
 		},
 	}
 	if err := settings.create(owner); err != nil {
-		walk.MsgBox(owner, "StatHop HTTPS", "SHA-256\n"+hash[:32]+"\n"+hash[32:], walk.MsgBoxIconInformation)
+		walk.MsgBox(owner, "Remo-Stu HTTPS", "SHA-256\n"+hash[:32]+"\n"+hash[32:], walk.MsgBoxIconInformation)
 		return
 	}
 	defer dialog.Dispose()

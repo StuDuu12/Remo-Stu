@@ -14,7 +14,7 @@ import (
 
 // The two small windows about viewing the screen: the question before a phone
 // may watch, and the bar that stays while it does. Each runs on a thread of its
-// own, so they work while the StatHop window is hidden in the tray or busy.
+// own, so they work while the Remo-Stu window is hidden in the tray or busy.
 
 const (
 	popupClose   = win.WM_APP + 7
@@ -33,7 +33,7 @@ const (
 )
 
 var (
-	popupClass    = windows.StringToUTF16Ptr("StatHop.ScreenPopup")
+	popupClass    = windows.StringToUTF16Ptr("Remo-Stu.ScreenPopup")
 	popupRegister sync.Once
 	popups        sync.Map // win.HWND to *popup
 	popupRgn      = windows.NewLazySystemDLL("gdi32.dll").NewProc("CreateRoundRectRgn")

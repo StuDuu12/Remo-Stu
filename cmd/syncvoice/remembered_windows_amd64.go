@@ -90,18 +90,32 @@ func (d *desktop) startReceiver(network localnet.Candidate) bool {
 		}
 		d.logger().Error("receiver not started", "error", err)
 		if port != 0 && (errors.Is(err, windows.WSAEADDRINUSE) || errors.Is(err, windows.WSAEACCES)) {
-			d.setStatus(fmt.Sprintf("Không tạo được mã QR vì cổng %d đang bận. Có thể StatHop đang chạy trong phiên đăng nhập Windows khác. Hãy thoát nó rồi tạo mã mới.", port),
-				fmt.Sprintf("No QR code, because port %d is in use. StatHop may be running in another Windows session. Quit it there, then create a new code.", port))
+			d.setStatus(fmt.Sprintf("Không tạo được mã QR vì cổng %d đang bận. Có thể Remo-Stu đang chạy trong phiên đăng nhập Windows khác. Hãy thoát nó rồi tạo mã mới.", port),
+				fmt.Sprintf("No QR code, because port %d is in use. Remo-Stu may be running in another Windows session. Quit it there, then create a new code.", port))
 			return false
 		}
-		d.setStatus("Không mở được bộ nhận StatHop: "+err.Error(), "Could not start the StatHop receiver: "+err.Error())
+		d.setStatus("Không mở được bộ nhận Remo-Stu: "+err.Error(), "Could not start the Remo-Stu receiver: "+err.Error())
 		return false
 	}
 	server.SetTrackpadIdleTimeout(time.Duration(d.remote.IdleMinutes) * time.Minute)
 	server.SetTrackpadPreferences(d.remote.Trackpad)
 	d.server, d.listenIP, d.stopAnnounce = server, network.IP, stop
+	if err := d.listenBeside(d.networks); err != nil {
+		d.logger().Warn("second network not available", "error", err)
+	}
 	d.logger().Info("receiver started", "https", managed != nil || d.useLocalCertificate, "localName", host != "")
 	return true
+}
+
+// listenBeside adds Tailscale to the local network, or the other way around, so
+// phones connect over Wi-Fi and over mobile data.
+func (d *desktop) listenBeside(networks []localnet.Candidate) error {
+	var other localnet.Candidate
+	onTailnet := localnet.Tailnet.Contains(d.listenIP)
+	if index := slices.IndexFunc(networks, func(network localnet.Candidate) bool { return network.Tailnet != onTailnet }); index >= 0 {
+		other = networks[index]
+	}
+	return d.server.AlsoListen(other)
 }
 
 func (d *desktop) restoreRememberedListener() {
@@ -135,6 +149,8 @@ func (d *desktop) refreshRememberedListener(networks []localnet.Candidate) {
 	}
 	preferred := d.rememberedIP(networks)
 	if d.server != nil && slices.ContainsFunc(networks, func(network localnet.Candidate) bool { return network.IP == d.listenIP }) {
+		// Tailscale may start or stop later. The next tick tries again.
+		_ = d.listenBeside(networks)
 		if !preferred.IsValid() || preferred == d.listenIP || d.qr != nil || d.server.HasDevices() {
 			return
 		}

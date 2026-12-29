@@ -198,10 +198,10 @@ var secretsProbe struct {
 // secretsReady checks that Windows can protect and return a value for this account.
 func secretsReady() bool {
 	if now := time.Now(); now.After(secretsProbe.until) {
-		sealed, err := winuser.Protect([]byte("StatHop"))
+		sealed, err := winuser.Protect([]byte("Remo-Stu"))
 		plain, openErr := winuser.Unprotect(sealed)
 		secretsProbe.until = now.Add(time.Minute)
-		secretsProbe.ready = err == nil && openErr == nil && string(plain) == "StatHop"
+		secretsProbe.ready = err == nil && openErr == nil && string(plain) == "Remo-Stu"
 	}
 	return secretsProbe.ready
 }

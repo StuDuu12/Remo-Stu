@@ -1,17 +1,17 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="mic_copy_draft">Copy draft</string>
-    <string name="mic_draft_copied">Draft copied. Paste it in StatHop to edit or send.</string>
-    <string name="app_name">StatHop</string>
-    <string name="share_action">Send to StatHop</string>
+    <string name="mic_draft_copied">Draft copied. Paste it in Remo-Stu to edit or send.</string>
+    <string name="app_name">Remo-Stu</string>
+    <string name="share_action">Send to Remo-Stu</string>
     <string name="setup_hint">Scan the QR code on your computer. On your phone, open PC → Set up sending from other apps → Show connection details. Paste the Android link below.</string>
     <string name="setup_link">Android connection link</string>
     <string name="save_connection">Save connection</string>
     <string name="connecting">Checking connection…</string>
     <string name="connected">Connected to %1$s</string>
     <string name="saved_connection">Saved connection · %1$s</string>
-    <string name="invalid_link">Paste the Android connection link from StatHop.</string>
-    <string name="setup_required">Connect this app to StatHop on your computer.</string>
+    <string name="invalid_link">Paste the Android connection link from Remo-Stu.</string>
+    <string name="setup_required">Connect this app to Remo-Stu on your computer.</string>
     <string name="setup">Set up connection</string>
     <string name="restore_pending">Open pending text</string>
     <string name="target">Destination: %1$s</string>
@@ -21,11 +21,11 @@
     <string name="retry">Retry</string>
     <string name="close">Close</string>
     <string name="unknown_send">Could not confirm the send. Check the destination, then tap Retry.</string>
-    <string name="offline">Could not reach your computer. Check the Wi-Fi and that StatHop is open.</string>
+    <string name="offline">Could not reach your computer. Check the Wi-Fi and that Remo-Stu is open.</string>
     <string name="local_save_failed">Could not save this selection on your phone. Try again.</string>
     <string name="message_key">messageEn</string>
     <string name="speech_language">en-US</string>
-    <string name="mic_title">StatHop microphone (experimental)</string>
+    <string name="mic_title">Remo-Stu microphone (experimental)</string>
     <string name="mic_pc">Windows microphone</string>
     <string name="mic_link">Paste the Windows microphone link</string>
     <string name="mic_start">Start PC microphone</string>

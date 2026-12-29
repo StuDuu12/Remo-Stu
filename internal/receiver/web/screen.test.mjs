@@ -53,7 +53,7 @@ function load({ screen = "on", input = true, english = false, answer = () => und
       if (path.endsWith("/start")) {
         const { pair, nacl } = pc;
         pc.key = nacl.box.before(new Uint8Array(Buffer.from(body.key, "base64url")), pair.secretKey);
-        const proof = body.resume && Buffer.from(nacl.hash(new Uint8Array(Buffer.concat([pc.earlier, Buffer.from(`StatHop screen resume v1\n${body.id}\n${body.key}`)])))).toString("base64url");
+        const proof = body.resume && Buffer.from(nacl.hash(new Uint8Array(Buffer.concat([pc.earlier, Buffer.from(`Remo-Stu screen resume v1\n${body.id}\n${body.key}`)])))).toString("base64url");
         if (body.resume) assert.equal(body.proof, proof);
         pc.next = 1;
         if (pc.resumed === "active") pc.ended = "";
@@ -144,7 +144,7 @@ test("the phone waits for the PC, shows only authentic pictures and asks for cha
   assert.equal(run.history.state, null);
   const [, start] = run.requests[0];
   assert.equal(start.signature, "signature");
-  assert.equal(run.signed[0], `StatHop screen view v1\n${start.id}\n${start.key}`);
+  assert.equal(run.signed[0], `Remo-Stu screen view v1\n${start.id}\n${start.key}`);
   run.pc.allow({ result: "active", control: true });
   await run.settle();
   assert.equal(page(), "open");

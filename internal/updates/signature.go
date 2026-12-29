@@ -13,7 +13,7 @@ import (
 // releaseKeys holds the public keys that may sign a release, one on each line.
 // cmd/stathop-release writes it. The private key stays with the maintainer and
 // never reaches GitHub, so someone who takes over the GitHub account still
-// cannot make StatHop install anything.
+// cannot make Remo-Stu install anything.
 //
 //go:embed release-keys.txt
 var releaseKeys string
@@ -22,7 +22,7 @@ var releaseKeys string
 const SignatureSuffix = ".sig"
 
 const (
-	statementTitle = "StatHop update 1"
+	statementTitle = "Remo-Stu update 1"
 	maxSignature   = 2 << 10
 )
 

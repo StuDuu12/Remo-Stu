@@ -33,7 +33,7 @@ func (s settingsDialog) create(owner walk.Form) error {
 		header = append(header, settingsText(s.subtitle, 10, desktopMuted, false))
 	}
 	if err := (declarative.Dialog{
-		AssignTo: s.window, Title: "StatHop — " + s.title, Visible: false,
+		AssignTo: s.window, Title: "Remo-Stu — " + s.title, Visible: false,
 		MinSize:       declarative.Size{Width: 420, Height: 300},
 		Font:          declarative.Font{Family: "Segoe UI", PointSize: 10},
 		DefaultButton: s.save, CancelButton: s.cancel,

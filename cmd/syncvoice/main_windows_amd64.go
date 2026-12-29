@@ -36,7 +36,7 @@ func main() {
 		if launch.updated != "" {
 			os.Exit(1) // The old version waits for this and comes back.
 		}
-		walk.MsgBox(nil, "StatHop", err.Error(), walk.MsgBoxOK|walk.MsgBoxIconError)
+		walk.MsgBox(nil, "Remo-Stu", err.Error(), walk.MsgBoxOK|walk.MsgBoxIconError)
 		return
 	}
 	if next != nil {
@@ -116,10 +116,10 @@ type desktop struct {
 
 	ui      sync.Mutex
 	closing bool
-	next    *updates.Replacement // replaces StatHop after it closes
+	next    *updates.Replacement // replaces Remo-Stu after it closes
 }
 
-// run returns a new version when StatHop closed to make room for it.
+// run returns a new version when Remo-Stu closed to make room for it.
 func run(launch launchOptions) (*updates.Replacement, error) {
 	background := launch.background
 	mutex, err := windows.CreateMutex(nil, false, windows.StringToUTF16Ptr(`Local\SyncVoice`))
@@ -128,7 +128,7 @@ func run(launch launchOptions) (*updates.Replacement, error) {
 	}
 	if errors.Is(err, windows.ERROR_ALREADY_EXISTS) {
 		if !background && !reopenRunningInstance() {
-			walk.MsgBox(nil, "StatHop", "StatHop is already running. Open it from the system tray.\nStatHop đang chạy. Hãy mở từ khay hệ thống.", walk.MsgBoxOK|walk.MsgBoxIconInformation)
+			walk.MsgBox(nil, "Remo-Stu", "Remo-Stu is already running. Open it from the system tray.\nRemo-Stu đang chạy. Hãy mở từ khay hệ thống.", walk.MsgBoxOK|walk.MsgBoxIconInformation)
 		}
 		return nil, nil
 	}
@@ -249,7 +249,7 @@ func (d *desktop) createWindow(icon *walk.Icon) error {
 	size := walk.Size{Width: 1220, Height: 686}
 	err := (declarative.MainWindow{
 		AssignTo:   &d.window,
-		Title:      "StatHop",
+		Title:      "Remo-Stu",
 		Icon:       icon,
 		Visible:    false,
 		Size:       declarative.Size{Width: size.Width, Height: size.Height},
@@ -327,7 +327,7 @@ func (d *desktop) setupTray(icon *walk.Icon) error {
 	return nil
 }
 
-// quit undoes the network changes of the ad filter, then ends StatHop.
+// quit undoes the network changes of the ad filter, then ends Remo-Stu.
 func (d *desktop) quit() { d.quitThen(nil) }
 
 func (d *desktop) quitThen(next *updates.Replacement) {
@@ -348,7 +348,7 @@ func (d *desktop) quitThen(next *updates.Replacement) {
 					next.Discard()
 					d.updateProblem(err)
 				}
-				walk.MsgBox(d.window, "StatHop", d.text("Chưa dọn xong cấu hình mạng của StatHop.\n", "StatHop could not finish cleaning up its network settings.\n")+err.Error(), walk.MsgBoxIconWarning)
+				walk.MsgBox(d.window, "Remo-Stu", d.text("Chưa dọn xong cấu hình mạng của Remo-Stu.\n", "Remo-Stu could not finish cleaning up its network settings.\n")+err.Error(), walk.MsgBoxIconWarning)
 				return
 			}
 			d.next = next
@@ -390,9 +390,9 @@ func (d *desktop) updateTray() {
 	d.renderPairingArea(devices)
 	d.renderSettingsDetails()
 	if len(devices) > 0 {
-		d.tray.SetToolTip(fmt.Sprintf(d.text("StatHop · Thiết bị đã ghép đôi (%d)", "StatHop · Paired devices (%d)"), len(devices)))
+		d.tray.SetToolTip(fmt.Sprintf(d.text("Remo-Stu · Thiết bị đã ghép đôi (%d)", "Remo-Stu · Paired devices (%d)"), len(devices)))
 	} else {
-		d.tray.SetToolTip(d.text("StatHop · Ghép đôi điện thoại", "StatHop · Pair a phone"))
+		d.tray.SetToolTip(d.text("Remo-Stu · Ghép đôi điện thoại", "Remo-Stu · Pair a phone"))
 	}
 }
 
@@ -425,8 +425,8 @@ func (d *desktop) revokeAllPhones() {
 	d.clearQR()
 	d.logger().Warn("all devices revoked", "saved", err == nil)
 	if err != nil {
-		d.setStatus("Đã ngắt các điện thoại nhưng chưa xóa được danh sách ghi nhớ. Hãy thử lại trước khi thoát StatHop.",
-			"Phones were disconnected, but the remembered list could not be cleared. Try again before you quit StatHop.")
+		d.setStatus("Đã ngắt các điện thoại nhưng chưa xóa được danh sách ghi nhớ. Hãy thử lại trước khi thoát Remo-Stu.",
+			"Phones were disconnected, but the remembered list could not be cleared. Try again before you quit Remo-Stu.")
 	} else {
 		d.setStatus("Đã thu hồi mọi thiết bị. Tạo mã QR mới để ghép lại.", "All devices were revoked. Create a new QR code to pair again.")
 	}
@@ -749,7 +749,7 @@ func (d *desktop) closeServer() {
 }
 
 // disposeWindow lets a running layout finish first. Walk sends its result to a
-// channel that Dispose closes, which would end StatHop with a panic.
+// channel that Dispose closes, which would end Remo-Stu with a panic.
 func disposeWindow(window *walk.MainWindow) {
 	window.SetSuspended(true)
 	time.Sleep(200 * time.Millisecond)

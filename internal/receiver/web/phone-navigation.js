@@ -4,7 +4,7 @@ const phoneNavigationWords = {
   padSingle: ["1 ngón kéo để di chuyển · chạm để click", "Drag to move · tap to click"],
   padDouble: ["2 ngón cuộn · chạm 2 ngón để click phải", "Scroll or right-click with two fingers"],
   padHold: ["Giữ rồi kéo để di chuyển mục", "Hold and drag to move an item"],
-  phoneTabs: ["Chức năng StatHop", "StatHop features"],
+  phoneTabs: ["Chức năng Remo-Stu", "Remo-Stu features"],
   tabText: ["Nhập liệu", "Text"],
   tabImages: ["Tệp", "Files"],
   tabMouse: ["Chuột", "Mouse"],
@@ -14,12 +14,12 @@ const phoneNavigationWords = {
   settingsClose: ["Đóng", "Close"],
   settingsLanguage: ["Ngôn ngữ giao diện", "Interface language"],
   imagesPairFirst: ["Ghép đôi với máy tính để gửi tệp.", "Pair with your computer to send files."],
-  imagesUnavailable: ["Bản StatHop trên máy tính chưa hỗ trợ gửi tệp. Hãy cập nhật ứng dụng trên máy tính.", "This computer's StatHop version does not support file transfers. Update the computer app."],
+  imagesUnavailable: ["Bản Remo-Stu trên máy tính chưa hỗ trợ gửi tệp. Hãy cập nhật ứng dụng trên máy tính.", "This computer's Remo-Stu version does not support file transfers. Update the computer app."],
   fileDirections: ["Chiều gửi tệp", "File transfer direction"],
   filesToPC: ["Gửi lên PC", "Send to PC"],
   filesFromPC: ["Nhận từ PC", "From PC"],
   mousePairFirst: ["Ghép đôi với máy Windows để dùng trackpad.", "Pair with a Windows computer to use the trackpad."],
-  mouseUnavailable: ["Trackpad cần máy Windows có phiên bản StatHop hỗ trợ điều khiển chuột.", "The trackpad requires a Windows computer with mouse control support in StatHop."],
+  mouseUnavailable: ["Trackpad cần máy Windows có phiên bản Remo-Stu hỗ trợ điều khiển chuột.", "The trackpad requires a Windows computer with mouse control support in Remo-Stu."],
   mouseOffline: ["Kết nối lại với PC để tiếp tục dùng chuột.", "Reconnect to the PC to use the trackpad again."],
 };
 

@@ -140,7 +140,7 @@ func (s *studioView) remoteAction(r studioAction) {
 		d.copyPhoneMicLink()
 	case "remote-pause", "remote-resume":
 		if d.server == nil || d.server.SetRemoteControlPaused(r.ID, r.Action == "remote-pause") != nil {
-			s.remoteFeedback = d.text("Phiên của điện thoại đã hết. Mở lại StatHop trên điện thoại.", "The phone session ended. Reopen StatHop on the phone.")
+			s.remoteFeedback = d.text("Phiên của điện thoại đã hết. Mở lại Remo-Stu trên điện thoại.", "The phone session ended. Reopen Remo-Stu on the phone.")
 		}
 	case "remote-border", "remote-idle":
 		next := d.remote

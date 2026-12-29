@@ -662,7 +662,7 @@ function suppressScanShowThrough(image) {
 
 async function createScanPDF(pdfDocument, pages, recognize) {
   const pdf = await pdfDocument.create();
-  pdf.setCreator("StatHop");
+  pdf.setCreator("Remo-Stu");
   const recognizedPages = [];
   for (const [index, page] of pages.entries()) {
     const jpeg = new Uint8Array(await page.arrayBuffer());

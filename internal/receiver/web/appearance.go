@@ -8,7 +8,7 @@ import (
 	"strings"
 )
 
-// Appearance is how StatHop looks on every phone. The PC window keeps its own look.
+// Appearance is how Remo-Stu looks on every phone. The PC window keeps its own look.
 type Appearance struct {
 	Background string `json:"background"`
 	Accent     string `json:"accent"`

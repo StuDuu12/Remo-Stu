@@ -26,7 +26,7 @@ func TestPreferencesSurviveRestart(t *testing.T) {
 	if second.english || second.nextLifetime != first.nextLifetime {
 		t.Fatalf("restored language %v and duration %v", second.english, second.nextLifetime)
 	}
-	// LibreTranslate usually answers after StatHop has started.
+	// LibreTranslate usually answers after Remo-Stu has started.
 	status := second.output.Status()
 	if status.Selected != "ja" || len(status.Options) != 1 || !status.Options[0].Unavailable || status.Options[0].NameVI != "Tiếng Nhật" {
 		t.Fatalf("restored output = %+v", status)

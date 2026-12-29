@@ -22,6 +22,7 @@ import (
 	"strconv"
 	"strings"
 	"sync"
+	"sync/atomic"
 	"time"
 	"unicode"
 	"unicode/utf16"
@@ -162,6 +163,7 @@ type Server struct {
 	trustRoot []byte
 	address   string
 	numeric   string
+	second    atomic.Pointer[secondNetwork]
 	origin    string
 	name      string
 	http      *http.Server
@@ -265,8 +267,12 @@ var screenAwakeScript []byte
 //go:embed web/screen-awake.mp4
 var screenAwakeVideo []byte
 
+func listenable(ip netip.Addr, tailnet bool) bool {
+	return ip.Is4() && (ip.IsPrivate() || ip.IsLoopback() || tailnet && localnet.Tailnet.Contains(ip))
+}
+
 func Listen(ip netip.Addr, name string, deliver func(string) Delivery, paired func(*Server, time.Time), options SendOptions) (*Server, error) {
-	if !ip.Is4() || (!ip.IsPrivate() && !ip.IsLoopback() && !(options.Tailnet && localnet.Tailnet.Contains(ip))) {
+	if !listenable(ip, options.Tailnet) {
 		return nil, errors.New("listener requires a private IPv4 address")
 	}
 	if site := options.SiteTLS; site != nil {
@@ -447,11 +453,11 @@ func (s *Server) direct() string {
 	return s.origin
 }
 
-// addresses tells the page at one address of this PC about the other one. The
+// addresses tells the page at one address of this PC about the other ones. The
 // page at the IP address also reads it through the name, to learn whether the
 // phone can use the name and reaches the same PC there.
 func (s *Server) addresses(w http.ResponseWriter, _ *http.Request) {
-	writeJSON(w, http.StatusOK, map[string]string{"name": s.origin, "direct": s.direct()})
+	writeJSON(w, http.StatusOK, map[string]string{"name": s.origin, "direct": s.direct(), "away": s.away()})
 }
 
 func (s *Server) CancelPairing() {
@@ -570,16 +576,22 @@ func (s *Server) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 	if s.numeric != "" && r.Host == s.numeric {
 		connect += " " + s.origin
 	}
+	away := s.away()
+	if away != "" && "http://"+r.Host == s.direct() {
+		connect += " " + away
+	}
 	w.Header().Set("Content-Security-Policy", "default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' blob:; media-src 'self'; connect-src "+connect+"; manifest-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'")
 	origin := s.origin
 	if s.numeric != "" && r.Host == s.numeric {
 		origin = "http://" + s.numeric
+	} else if second := s.second.Load(); second != nil && r.Host == second.address {
+		origin = "http://" + second.address
 	} else if r.Host != s.address {
 		http.Error(w, "Unexpected host", http.StatusMisdirectedRequest)
 		return
 	}
 	from := r.Header.Get("Origin")
-	if s.numeric != "" && from == s.direct() && r.Method == http.MethodGet && r.URL.Path == "/api/address" {
+	if (s.numeric != "" || away != "") && from == s.direct() && r.Method == http.MethodGet && r.URL.Path == "/api/address" {
 		w.Header().Set("Access-Control-Allow-Origin", from)
 	} else if from != "" && from != origin {
 		http.Error(w, "Unexpected origin", http.StatusForbidden)

@@ -144,7 +144,7 @@ func codexPlan(id string) string {
 	case "edu", "education":
 		return "Edu"
 	}
-	// Show a plan that is newer than StatHop by its own name.
+	// Show a plan that is newer than Remo-Stu by its own name.
 	words := strings.FieldsFunc(id, func(r rune) bool { return (r < 'a' || r > 'z') && (r < '0' || r > '9') })
 	for i, word := range words {
 		words[i] = strings.ToUpper(word[:1]) + word[1:]

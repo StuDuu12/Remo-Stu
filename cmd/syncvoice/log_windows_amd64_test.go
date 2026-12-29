@@ -27,7 +27,7 @@ func TestDesktopLogOnlyRecordsSourceChanges(t *testing.T) {
 	}
 	text := string(data)
 	if strings.Count(text, "source unavailable") != 1 || strings.Count(text, "source available") != 1 ||
-		!strings.Contains(text, "StatHop started") || !strings.Contains(text, "StatHop closed") || strings.Contains(text, "secret.ics") {
+		!strings.Contains(text, "Remo-Stu started") || !strings.Contains(text, "Remo-Stu closed") || strings.Contains(text, "secret.ics") {
 		t.Fatal(text)
 	}
 	if _, err := os.Stat(filepath.Join(dir, applog.CrashName)); err != nil {

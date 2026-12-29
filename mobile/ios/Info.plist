@@ -4,7 +4,7 @@
 <dict>
  <key>CFBundleDevelopmentRegion</key><string>en</string>
  <key>CFBundleLocalizations</key><array><string>en</string><string>vi</string></array>
- <key>CFBundleDisplayName</key><string>StatHop Mic</string>
+ <key>CFBundleDisplayName</key><string>Remo-Stu Mic</string>
  <key>NSCameraUsageDescription</key><string>Scans the microphone code you create on your computer to connect.</string>
  <key>CFBundleName</key><string>$(PRODUCT_NAME)</string>
  <key>CFBundleExecutable</key><string>$(EXECUTABLE_NAME)</string>
@@ -15,7 +15,7 @@
  <key>CFBundleVersion</key><string>$(CURRENT_PROJECT_VERSION)</string>
  <key>NSMicrophoneUsageDescription</key><string>Records only when you start the PC microphone or dictation.</string>
  <key>NSSpeechRecognitionUsageDescription</key><string>Recognizes your speech on this device to create a draft.</string>
- <key>NSLocalNetworkUsageDescription</key><string>Connects directly to your StatHop Windows PC on the same network.</string>
+ <key>NSLocalNetworkUsageDescription</key><string>Connects directly to your Remo-Stu Windows PC on the same network.</string>
  <key>CFBundleURLTypes</key><array><dict><key>CFBundleURLSchemes</key><array><string>svmic</string></array></dict></array>
  <key>NSAppTransportSecurity</key><dict><key>NSAllowsLocalNetworking</key><true/>
   <key>NSExceptionDomains</key><dict>

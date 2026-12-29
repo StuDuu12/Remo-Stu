@@ -14,7 +14,7 @@ struct MicQRScanner: UIViewControllerRepresentable {
 
 final class MicQRViewController: UIViewController, AVCaptureMetadataOutputObjectsDelegate {
     private let session = AVCaptureSession()
-    private let cameraQueue = DispatchQueue(label: "StatHop.MicQR")
+    private let cameraQueue = DispatchQueue(label: "Remo-Stu.MicQR")
     private let onResult: (String?) -> Void
     private var preview: AVCaptureVideoPreviewLayer?
     private var finished = false

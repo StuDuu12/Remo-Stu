@@ -26,10 +26,10 @@ const (
 	// A connection that stays silent for this long is given up.
 	downloadSilence = 45 * time.Second
 	stagePattern    = ".stathop-update-*"
-	archiveProgram  = "StatHop.exe"
+	archiveProgram  = "Remo-Stu.exe"
 )
 
-// Package is a newer version that StatHop can install by itself.
+// Package is a newer version that Remo-Stu can install by itself.
 type Package struct {
 	Tag          string
 	asset        string
@@ -39,8 +39,8 @@ type Package struct {
 	keys         []ed25519.PublicKey
 }
 
-// ErrFolder means that StatHop may not write to its own folder.
-var ErrFolder = errors.New("the StatHop folder cannot be changed")
+// ErrFolder means that Remo-Stu may not write to its own folder.
+var ErrFolder = errors.New("the Remo-Stu folder cannot be changed")
 
 // Prepare downloads the package, checks it and unpacks it beside the program.
 // Nothing in use changes before Apply.
@@ -112,7 +112,7 @@ func download(ctx context.Context, client *http.Client, address string, limit in
 	if err != nil {
 		return err
 	}
-	request.Header.Set("User-Agent", "StatHop/"+Version)
+	request.Header.Set("User-Agent", "Remo-Stu/"+Version)
 	response, err := client.Do(request)
 	if err != nil {
 		return cause(ctx, err)
@@ -174,7 +174,7 @@ func (r *Replacement) target(name string) string {
 }
 
 // companions are the other parts that an update replaces, with files that show
-// that the existing one belongs to StatHop. Someone may keep StatHop.exe on the
+// that the existing one belongs to Remo-Stu. Someone may keep Remo-Stu.exe on the
 // desktop beside a docs folder of their own, so the guides stay as they are.
 var companions = map[string][]string{
 	"youtube-filter":          {"manifest.json", "ad-rules.json", "player.js"},
@@ -277,7 +277,7 @@ func unpackFile(file *zip.File, destination string, limit int64) (written int64,
 }
 
 // Apply puts the new version in place. Windows lets a running program move, so
-// this works while StatHop still runs. On an error, everything is as before.
+// this works while Remo-Stu still runs. On an error, everything is as before.
 func (r *Replacement) Apply() error {
 	if err := os.MkdirAll(filepath.Join(r.stage, "old"), 0o755); err != nil {
 		return err

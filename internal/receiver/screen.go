@@ -43,8 +43,8 @@ const (
 	screenMinGap    = 33 * time.Millisecond
 	screenBreath    = 5 * time.Millisecond
 	screenQuietGap  = 100 * time.Millisecond
-	screenContext   = "StatHop screen view v1\n"
-	screenContinues = "StatHop screen resume v1\n"
+	screenContext   = "Remo-Stu screen view v1\n"
+	screenContinues = "Remo-Stu screen resume v1\n"
 	screenMaxEvents = 24
 	screenMaxText   = 200
 	screenFromPhone = 1

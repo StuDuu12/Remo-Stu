@@ -8,7 +8,7 @@ on:
 permissions:
   contents: read
 
-# Releases also hold the parts of StatHop Pro, so they are built and published
+# Releases also hold the parts of Remo-Stu Pro, so they are built and published
 # from another repository.
 jobs:
   test:
@@ -52,5 +52,5 @@ jobs:
       - run: node internal/receiver/web/quickedit.test.mjs
       - run: pwsh -File scripts/build.ps1 -Version v0.0.0-ci
         if: runner.os == 'Windows'
-      - run: govulncheck -mode=binary ./dist/v0.0.0-ci/StatHop.exe
+      - run: govulncheck -mode=binary ./dist/v0.0.0-ci/Remo-Stu.exe
         if: runner.os == 'Windows'

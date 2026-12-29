@@ -62,7 +62,7 @@ func ReceivingFolder(pictures string) string {
 	if info, err := os.Stat(previous); err == nil && info.IsDir() {
 		return previous
 	}
-	return filepath.Join(pictures, "StatHop")
+	return filepath.Join(pictures, "Remo-Stu")
 }
 
 func OpenSettings(defaultFolder string) *Settings {

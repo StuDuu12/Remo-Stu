@@ -57,7 +57,7 @@ function renderPhoneMic(mic) {
   const active = ["starting", "waiting", "live", "reconnecting"].includes(status);
   const labels = {
     starting: "Đang chuẩn bị bộ nhận Mic…",
-    waiting: "Quét mã hoặc dán liên kết vào StatHop Mic. Mã dùng cho một điện thoại và hết hạn sau 5 phút.",
+    waiting: "Quét mã hoặc dán liên kết vào Remo-Stu Mic. Mã dùng cho một điện thoại và hết hạn sau 5 phút.",
     live: "Đang nhận âm thanh từ điện thoại.",
     reconnecting: "Mất kết nối với điện thoại. Mic sẽ tự nối lại nếu điện thoại quay lại trong 2 phút.",
     network: "Chưa mở được bộ nhận Mic. Kiểm tra kết nối LAN của PC.",

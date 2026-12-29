@@ -21,7 +21,7 @@ const (
 	// The new version signals the event in this argument once it works.
 	updatedArgument      = "--updated="
 	updateFailedArgument = "--update-failed"
-	updateEventPrefix    = `Local\StatHop-updated-`
+	updateEventPrefix    = `Local\Remo-Stu-updated-`
 	// A crash within this time brings the old version back.
 	updateTrial   = 5 * time.Second
 	updateTimeout = 2 * time.Minute
@@ -44,7 +44,7 @@ func readLaunchOptions(arguments []string) launchOptions {
 	return launchOptions{background: arguments[0] == backgroundArgument, updateFailed: arguments[0] == updateFailedArgument}
 }
 
-// installUpdate downloads and checks the new version while StatHop stays in use.
+// installUpdate downloads and checks the new version while Remo-Stu stays in use.
 func (d *desktop) installUpdate() {
 	view, o := &d.updateView, &d.dashboard.overview
 	offer := view.state.Package
@@ -98,8 +98,8 @@ func (d *desktop) updateProblem(err error) {
 		"Could not update. Try again or choose Download update.")
 	d.updateView.blocked = errors.Is(err, updates.ErrFolder)
 	if d.updateView.blocked {
-		d.updateView.problem = d.text("Không ghi được vào thư mục chứa StatHop. Hãy bấm Tải cập nhật rồi thay tệp.",
-			"StatHop cannot write to its folder. Choose Download update, then replace the file.")
+		d.updateView.problem = d.text("Không ghi được vào thư mục chứa Remo-Stu. Hãy bấm Tải cập nhật rồi thay tệp.",
+			"Remo-Stu cannot write to its folder. Choose Download update, then replace the file.")
 	}
 	d.studio.feedback = d.updateView.problem // The page in use may not be Settings.
 	d.renderUpdate()
@@ -121,9 +121,9 @@ func (d *desktop) confirmUpdateRestart() bool {
 	if !interrupts {
 		return true
 	}
-	return walk.MsgBox(d.window, "StatHop", d.text(
-		"Đã tải xong bản mới. StatHop sẽ đóng rồi tự mở lại, nên việc đang làm trên điện thoại sẽ dừng. Điện thoại chưa được ghi nhớ cần quét lại mã QR.\n\nCập nhật ngay?",
-		"The new version is ready. StatHop will close and open again, which stops what your phone is doing. A phone that is not remembered must scan the QR code again.\n\nUpdate now?"),
+	return walk.MsgBox(d.window, "Remo-Stu", d.text(
+		"Đã tải xong bản mới. Remo-Stu sẽ đóng rồi tự mở lại, nên việc đang làm trên điện thoại sẽ dừng. Điện thoại chưa được ghi nhớ cần quét lại mã QR.\n\nCập nhật ngay?",
+		"The new version is ready. Remo-Stu will close and open again, which stops what your phone is doing. A phone that is not remembered must scan the QR code again.\n\nUpdate now?"),
 		walk.MsgBoxYesNo|walk.MsgBoxIconQuestion) == walk.DlgCmdYes
 }
 
@@ -140,9 +140,9 @@ func (d *desktop) afterLaunch(ctx context.Context, launch launchOptions) {
 	case launch.updateFailed:
 		d.logger().Error("the new version did not start; the old one is back")
 		d.onUI(func() {
-			walk.MsgBox(d.window, "StatHop", fmt.Sprintf(d.text(
-				"Bản mới chưa chạy được trên máy này. StatHop đã quay về %s, mọi thiết lập vẫn như cũ.",
-				"The new version does not work on this PC yet. StatHop returned to %s and your settings are unchanged."), updates.Version),
+			walk.MsgBox(d.window, "Remo-Stu", fmt.Sprintf(d.text(
+				"Bản mới chưa chạy được trên máy này. Remo-Stu đã quay về %s, mọi thiết lập vẫn như cũ.",
+				"The new version does not work on this PC yet. Remo-Stu returned to %s and your settings are unchanged."), updates.Version),
 				walk.MsgBoxOK|walk.MsgBoxIconWarning)
 		})
 	case launch.updated != "":
@@ -158,7 +158,7 @@ func (d *desktop) afterLaunch(ctx context.Context, launch launchOptions) {
 					d.logger().Warn("update event", "error", err)
 				}
 				d.logger().Info("update finished", "version", updates.Version)
-				_ = d.tray.ShowInfo("StatHop", fmt.Sprintf(d.text("Đã cập nhật lên %s.", "Updated to %s."), updates.Version))
+				_ = d.tray.ShowInfo("Remo-Stu", fmt.Sprintf(d.text("Đã cập nhật lên %s.", "Updated to %s."), updates.Version))
 				go func() {
 					// The old version still closes, and it cannot be deleted while it runs.
 					for range 60 {
@@ -190,7 +190,7 @@ func signalUpdated(name string) error {
 	return windows.SetEvent(event)
 }
 
-// finishUpdate runs after StatHop has closed everything. It puts the new
+// finishUpdate runs after Remo-Stu has closed everything. It puts the new
 // version in place, waits until it works, and otherwise returns to this one.
 func finishUpdate(next *updates.Replacement, trial time.Duration) {
 	err := next.Apply()
@@ -199,8 +199,8 @@ func finishUpdate(next *updates.Replacement, trial time.Duration) {
 			return
 		}
 		if undo := next.Rollback(); undo != nil {
-			walk.MsgBox(nil, "StatHop", "StatHop chưa cập nhật được. Hãy tải lại tại github.com/qthanhfc/StatHop/releases. Mọi thiết lập vẫn còn.\n"+
-				"The update failed. Download StatHop again at github.com/qthanhfc/StatHop/releases. Your settings are safe.\n\n"+
+			walk.MsgBox(nil, "Remo-Stu", "Remo-Stu chưa cập nhật được. Hãy tải lại tại github.com/StuDuu12/Remo-Stu/releases. Mọi thiết lập vẫn còn.\n"+
+				"The update failed. Download Remo-Stu again at github.com/StuDuu12/Remo-Stu/releases. Your settings are safe.\n\n"+
 				errors.Join(err, undo).Error(), walk.MsgBoxOK|walk.MsgBoxIconError)
 			return
 		}

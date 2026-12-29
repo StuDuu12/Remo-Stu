@@ -3,7 +3,7 @@ import AVFoundation
 import Speech
 import UIKit
 
-@main struct StatHopMicApp: App {
+@main struct RemoStuMicApp: App {
     var body: some Scene { WindowGroup { MicView() } }
 }
 
@@ -47,12 +47,12 @@ private struct MicView: View {
                         TextEditor(text:$model.draft).frame(minHeight:108).focused($focus)
                         Button("Copy draft") {
                             UIPasteboard.general.string = model.draft
-                            model.status = localized("Draft copied. Paste it in StatHop to edit or send.")
+                            model.status = localized("Draft copied. Paste it in Remo-Stu to edit or send.")
                         }.disabled(model.listening || model.finishingWords || model.draft.trimmingCharacters(in:.whitespacesAndNewlines).isEmpty)
                         if !model.status.isEmpty {Text(model.status)}
                     }
                     Section("Send reviewed text to the PC") {
-                        TextField("StatHop text sharing link",text:$model.textLink)
+                        TextField("Remo-Stu text sharing link",text:$model.textLink)
                             .textInputAutocapitalization(.never).autocorrectionDisabled().focused($focus)
                         Button("Send text") {focus=false; model.sendWords()}
                             .disabled(model.listening || model.finishingWords || model.sending ||

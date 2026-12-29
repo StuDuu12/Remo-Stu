@@ -88,7 +88,7 @@ function renderSourcePhone(data) {
   const latency = phone?.Online && Number.isFinite(state?.LatencyMS) && state.LatencyMS >= 0 ? state.LatencyMS : null;
   setField("latency", latency === null ? "—" : latency === 0 ? "<1 ms" : latency.toLocaleString(studioLocale()) + " ms");
   setField("phoneLatencyState", studioText(!phone ? "Chưa chọn điện thoại" : !phone.Online ? "Ngoại tuyến" :
-    latency === null ? "Đang chờ phản hồi từ điện thoại…" : "Khứ hồi qua phiên StatHop"));
+    latency === null ? "Đang chờ phản hồi từ điện thoại…" : "Khứ hồi qua phiên Remo-Stu"));
   const title = phone?.Online && phone.Media && state?.MediaRead ? state.Title || "" : "";
   const artist = title ? state.Artist || "" : "";
   setField("mediaTitle", title);
@@ -642,7 +642,7 @@ function renderReceipt(file) {
   if (file.Key === lastReceipt) return;
   lastReceipt = file.Key;
   clearTimeout(receiptTimer);
-  byID("notice-source").textContent = ["StatHop", file.From].filter(Boolean).join(" · ");
+  byID("notice-source").textContent = ["Remo-Stu", file.From].filter(Boolean).join(" · ");
   byID("notice-size").textContent = file.Size;
   const dismiss = () => { card.hidden = true; };
   byID("dismiss-receipt").onclick = dismiss;
@@ -730,7 +730,7 @@ function renderUpdateCard(data) {
   byID("update-version").hidden = !!data.UpdateProblem && !updating;
   byID("update-bar").hidden = byID("update-text").hidden = !updating;
   byID("update-bar").firstElementChild.style.width = percent + "%";
-  byID("update-text").textContent = percent < 100 ? percent + "%" : studioText("StatHop sẽ tự mở lại.");
+  byID("update-text").textContent = percent < 100 ? percent + "%" : studioText("Remo-Stu sẽ tự mở lại.");
   byID("update-go").hidden = updating;
   byID("update-go").dataset.act = install ? "install-update" : "download";
   byID("update-go").textContent = !install ? studioText("Tải cập nhật") : data.UpdateProblem ? studioText("Thử lại") : studioText("Cập nhật ngay");

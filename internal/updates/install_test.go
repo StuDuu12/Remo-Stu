@@ -21,7 +21,7 @@ import (
 
 const (
 	testTag   = "v1.1.0"
-	testAsset = "StatHop-v1.1.0-windows-x64.zip"
+	testAsset = "Remo-Stu-v1.1.0-windows-x64.zip"
 )
 
 func testKey(seed byte) ed25519.PrivateKey {
@@ -105,24 +105,24 @@ func readFiles(t *testing.T, folder string) map[string]string {
 
 func newRelease() map[string]string {
 	return map[string]string{
-		"StatHop.exe": "new program", "README.md": "new guide", "docs/advanced.md": "new guide", "LICENSE": "new",
+		"Remo-Stu.exe": "new program", "README.md": "new guide", "docs/advanced.md": "new guide", "LICENSE": "new",
 		"THIRD-PARTY-NOTICES.txt":      "new notices",
 		"youtube-filter/manifest.json": "new", "youtube-filter/ad-rules.json": "new", "youtube-filter/player.js": "new", "youtube-filter/added.js": "new",
 	}
 }
 
-func TestUpdateReplacesOnlyWhatBelongsToStatHop(t *testing.T) {
+func TestUpdateReplacesOnlyWhatBelongsToRemoStu(t *testing.T) {
 	archive := testArchive(t, newRelease())
 	p, client := offer(t, archive, Sign(testKey(1), statement(archive)))
 	folder := t.TempDir()
 	before := map[string]string{
 		// The user renamed the program and keeps other things beside it.
-		"My StatHop.exe": "old program", "docs/thesis.txt": "mine", "README.md": "mine", "photo.jpg": "mine",
+		"My Remo-Stu.exe": "old program", "docs/thesis.txt": "mine", "README.md": "mine", "photo.jpg": "mine",
 		"THIRD-PARTY-NOTICES.txt":      "old notices",
 		"youtube-filter/manifest.json": "old", "youtube-filter/ad-rules.json": "old", "youtube-filter/player.js": "old", "youtube-filter/removed.js": "old",
 	}
 	writeFiles(t, folder, before)
-	program := filepath.Join(folder, "My StatHop.exe")
+	program := filepath.Join(folder, "My Remo-Stu.exe")
 	var progress []int
 	r, err := p.prepare(context.Background(), program, func(percent int) { progress = append(progress, percent) }, client)
 	if err != nil {
@@ -138,7 +138,7 @@ func TestUpdateReplacesOnlyWhatBelongsToStatHop(t *testing.T) {
 		t.Fatal(err)
 	}
 	after := map[string]string{
-		"My StatHop.exe": "new program", "docs/thesis.txt": "mine", "README.md": "mine", "photo.jpg": "mine",
+		"My Remo-Stu.exe": "new program", "docs/thesis.txt": "mine", "README.md": "mine", "photo.jpg": "mine",
 		"THIRD-PARTY-NOTICES.txt":      "new notices",
 		"youtube-filter/manifest.json": "new", "youtube-filter/ad-rules.json": "new", "youtube-filter/player.js": "new", "youtube-filter/added.js": "new",
 	}
@@ -168,10 +168,10 @@ func TestUpdateOfAProgramAlone(t *testing.T) {
 	archive := testArchive(t, newRelease())
 	p, client := offer(t, archive, Sign(testKey(1), statement(archive)))
 	folder := t.TempDir()
-	// These share a name with parts of the release but are not StatHop's.
-	other := map[string]string{"StatHop.exe": "old program", "youtube-filter/notes.txt": "mine", "THIRD-PARTY-NOTICES.txt/a": "mine"}
+	// These share a name with parts of the release but are not Remo-Stu's.
+	other := map[string]string{"Remo-Stu.exe": "old program", "youtube-filter/notes.txt": "mine", "THIRD-PARTY-NOTICES.txt/a": "mine"}
 	writeFiles(t, folder, other)
-	program := filepath.Join(folder, "StatHop.exe")
+	program := filepath.Join(folder, "Remo-Stu.exe")
 	r, err := p.prepare(context.Background(), program, nil, client)
 	if err != nil {
 		t.Fatal(err)
@@ -180,7 +180,7 @@ func TestUpdateOfAProgramAlone(t *testing.T) {
 		t.Fatal(err)
 	}
 	r.Discard()
-	other["StatHop.exe"] = "new program"
+	other["Remo-Stu.exe"] = "new program"
 	if got := readFiles(t, folder); !maps.Equal(got, other) {
 		t.Errorf("files = %v", got)
 	}
@@ -191,9 +191,9 @@ func TestUpdateKeepsAnUnchangedExtension(t *testing.T) {
 	p, client := offer(t, archive, Sign(testKey(1), statement(archive)))
 	folder := t.TempDir()
 	files := newRelease()
-	files["StatHop.exe"], files["youtube-filter/_metadata/chrome"] = "old program", "data"
+	files["Remo-Stu.exe"], files["youtube-filter/_metadata/chrome"] = "old program", "data"
 	writeFiles(t, folder, files)
-	r, err := p.prepare(context.Background(), filepath.Join(folder, "StatHop.exe"), nil, client)
+	r, err := p.prepare(context.Background(), filepath.Join(folder, "Remo-Stu.exe"), nil, client)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -201,7 +201,7 @@ func TestUpdateKeepsAnUnchangedExtension(t *testing.T) {
 		t.Fatal(err)
 	}
 	r.Discard()
-	files["StatHop.exe"] = "new program"
+	files["Remo-Stu.exe"] = "new program"
 	if got := readFiles(t, folder); !maps.Equal(got, files) {
 		t.Errorf("files = %v", got)
 	}
@@ -211,8 +211,8 @@ func TestUpdateKeepsAnUnchangedExtension(t *testing.T) {
 func TestReturnAfterTheNewProgramDisappears(t *testing.T) {
 	archive := testArchive(t, newRelease())
 	p, client := offer(t, archive, Sign(testKey(1), statement(archive)))
-	program := filepath.Join(t.TempDir(), "StatHop.exe")
-	writeFiles(t, filepath.Dir(program), map[string]string{"StatHop.exe": "old program"})
+	program := filepath.Join(t.TempDir(), "Remo-Stu.exe")
+	writeFiles(t, filepath.Dir(program), map[string]string{"Remo-Stu.exe": "old program"})
 	r, err := p.prepare(context.Background(), program, nil, client)
 	if err == nil {
 		err = errors.Join(r.Apply(), os.Remove(program), r.Rollback())
@@ -237,24 +237,24 @@ func TestUpdateRefusesAnythingUnsigned(t *testing.T) {
 		"no signature":   {good, ""},
 		"error page":     {good, "<html>Not found</html>"},
 		"another key":    {good, Sign(testKey(2), valid)},
-		"another ZIP":    {testArchive(t, map[string]string{"StatHop.exe": "bad program"}), Sign(testKey(1), valid)},
+		"another ZIP":    {testArchive(t, map[string]string{"Remo-Stu.exe": "bad program"}), Sign(testKey(1), valid)},
 		"older version":  {good, other(func(s *Statement) { s.Tag = "v0.9.0" })},
-		"other asset":    {good, other(func(s *Statement) { s.Asset = "StatHop-v1.1.0-linux-x64.zip" })},
+		"other asset":    {good, other(func(s *Statement) { s.Asset = "Remo-Stu-v1.1.0-linux-x64.zip" })},
 		"other hash":     {good, other(func(s *Statement) { s.SHA256 = strings.Repeat("0", 64) })},
 		"changed tag":    {good, strings.Replace(other(func(s *Statement) { s.Tag = "v0.9.0" }), "v0.9.0", testTag, 1)},
 		"extra lines":    {good, Sign(testKey(1), valid) + "more\n"},
-		"path outside":   signedArchive(t, map[string]string{"StatHop.exe": "x", "../evil.exe": "x"}),
-		"windows path":   signedArchive(t, map[string]string{"StatHop.exe": "x", `youtube-filter\..\..\evil.exe`: "x"}),
-		"drive path":     signedArchive(t, map[string]string{"StatHop.exe": "x", "C:/evil.exe": "x"}),
+		"path outside":   signedArchive(t, map[string]string{"Remo-Stu.exe": "x", "../evil.exe": "x"}),
+		"windows path":   signedArchive(t, map[string]string{"Remo-Stu.exe": "x", `youtube-filter\..\..\evil.exe`: "x"}),
+		"drive path":     signedArchive(t, map[string]string{"Remo-Stu.exe": "x", "C:/evil.exe": "x"}),
 		"no program":     signedArchive(t, map[string]string{"README.md": "x"}),
-		"program folder": signedArchive(t, map[string]string{"StatHop.exe/a": "x"}),
+		"program folder": signedArchive(t, map[string]string{"Remo-Stu.exe/a": "x"}),
 	} {
 		t.Run(name, func(t *testing.T) {
 			p, client := offer(t, tc.archive, tc.signature)
 			folder := t.TempDir()
-			before := map[string]string{"StatHop.exe": "old program"}
+			before := map[string]string{"Remo-Stu.exe": "old program"}
 			writeFiles(t, folder, before)
-			if r, err := p.prepare(context.Background(), filepath.Join(folder, "StatHop.exe"), nil, client); err == nil || r != nil {
+			if r, err := p.prepare(context.Background(), filepath.Join(folder, "Remo-Stu.exe"), nil, client); err == nil || r != nil {
 				t.Error("the update was accepted")
 			}
 			entries, _ := os.ReadDir(folder)
@@ -279,8 +279,8 @@ func signedArchive(t *testing.T, files map[string]string) struct {
 func TestUpdateStopsOnRequestAndOnServerErrors(t *testing.T) {
 	archive := testArchive(t, newRelease())
 	p, client := offer(t, archive, Sign(testKey(1), statement(archive)))
-	program := filepath.Join(t.TempDir(), "StatHop.exe")
-	writeFiles(t, filepath.Dir(program), map[string]string{"StatHop.exe": "old"})
+	program := filepath.Join(t.TempDir(), "Remo-Stu.exe")
+	writeFiles(t, filepath.Dir(program), map[string]string{"Remo-Stu.exe": "old"})
 	ctx, cancel := context.WithCancel(context.Background())
 	cancel()
 	if _, err := p.prepare(ctx, program, nil, client); !errors.Is(err, context.Canceled) {
@@ -291,7 +291,7 @@ func TestUpdateStopsOnRequestAndOnServerErrors(t *testing.T) {
 		t.Error("an unreachable server was accepted")
 	}
 	p.signatureURL = ""
-	if _, err := p.prepare(context.Background(), filepath.Join(t.TempDir(), "missing", "StatHop.exe"), nil, client); !errors.Is(err, ErrFolder) {
+	if _, err := p.prepare(context.Background(), filepath.Join(t.TempDir(), "missing", "Remo-Stu.exe"), nil, client); !errors.Is(err, ErrFolder) {
 		t.Errorf("folder: %v", err)
 	}
 }

@@ -1506,7 +1506,7 @@ test("unsupported features keep their tabs with localized explanations", async (
   assert.equal(phone.labels.tabText.textContent, "Text");
   assert.equal(phone.labels.tabImages.textContent, "Files");
   assert.equal(phone.labels.tabMouse.textContent, "Mouse");
-  assert.equal(phone["phone-tabs"]["aria-label"], "StatHop features");
+  assert.equal(phone["phone-tabs"]["aria-label"], "Remo-Stu features");
   assert.match(phone["mouse-unavailable"].textContent, /requires a Windows computer/);
   phone["settings-close"].dispatch("click");
   phone["tab-images"].dispatch("click");
@@ -3414,11 +3414,24 @@ test("a phone that can look up the PC's name moves there with its unused pairing
   assert.equal(calls.length, 2);
 });
 
+test("a phone moves to the Tailscale address when it can reach it, otherwise to the name", async () => {
+  const known = { ...addresses, away: "http://100.104.45.3:32145" };
+  for (const [reachable, target] of [[true, known.away], [false, known.name]]) {
+    const code = "T".repeat(22), moved = [];
+    const phone = loadPhone(path => {
+      if (path.startsWith(known.away) && !reachable) throw new Error("Tailscale is off");
+      return response(known);
+    }, new Map(), new Map(), { userAgent: "Android", hash: "#" + code, moved });
+    await phone.ready;
+    assert.deepEqual(moved, [target + "/#" + code]);
+  }
+});
+
 test("a phone that cannot use the PC's name pairs at the IP address", async () => {
   for (const [atName, about] of [
     [() => { throw new Error("name not resolved"); }, "Android 11 and older"],
     [() => response({ name: addresses.name, direct: "http://192.168.1.77:32145" }), "another PC answers"],
-    [() => response(null), "a page that is not StatHop"],
+    [() => response(null), "a page that is not Remo-Stu"],
   ]) {
     const code = "N".repeat(22), pairs = [], moved = [];
     const phone = loadPhone((path, request) => {
@@ -3494,7 +3507,7 @@ test("Home Screen can retry a copied QR after a lost response without replacing 
   assert.equal(attempts[0].token, attempts[1].token);
   assert.equal(phone["app-pair"].hidden, true);
   assert.equal(phone["app-pair-link"].value, "");
-  assert.match(phone["remembered-hint"].textContent, /biểu tượng StatHop/);
+  assert.match(phone["remembered-hint"].textContent, /biểu tượng Remo-Stu/);
 });
 
 test("Home Screen distinguishes a changed address and a used QR without hiding the form", async () => {

@@ -64,7 +64,7 @@ func OpenWindowsFilter() *WindowsFilter {
 	case errors.Is(err, os.ErrNotExist):
 		// The filter changes the DNS settings of the PC, so it waits until
 		// somebody turns it on. Up to v1.0.2 it started by itself. A PC that has
-		// used StatHop before keeps that, and the answer is saved for next time.
+		// used Remo-Stu before keeps that, and the answer is saved for next time.
 		filter.automatic = usedBefore(dir)
 		_ = filter.saveAutomatic(filter.automatic)
 	case err == nil:

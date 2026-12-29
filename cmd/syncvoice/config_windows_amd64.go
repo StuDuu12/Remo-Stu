@@ -23,7 +23,7 @@ const (
 	configVersion    = 1
 	configLimit      = 1 << 20
 	configBackups    = 5
-	configFileFilter = "StatHop (*.json)|*.json"
+	configFileFilter = "Remo-Stu (*.json)|*.json"
 )
 
 // configFile is the settings file a person can move to another PC. It has no
@@ -99,7 +99,7 @@ type configAI struct {
 	NeedsKey bool   `json:"needsKey,omitempty"`
 }
 
-var errConfigFormat = errors.New("not a StatHop settings file")
+var errConfigFormat = errors.New("not a Remo-Stu settings file")
 
 func (d *desktop) exportConfig(now time.Time) configFile {
 	o := &d.dashboard.overview

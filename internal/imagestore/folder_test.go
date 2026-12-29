@@ -32,14 +32,14 @@ func TestFolderChoicePersistsAndMissingCustomFolderStaysSelected(t *testing.T) {
 
 func TestReceivingFolderKeepsTheOneCreatedBeforeTheRename(t *testing.T) {
 	pictures := t.TempDir()
-	if got := ReceivingFolder(pictures); got != filepath.Join(pictures, "StatHop") {
+	if got := ReceivingFolder(pictures); got != filepath.Join(pictures, "Remo-Stu") {
 		t.Fatal(got)
 	}
 	previous := filepath.Join(pictures, "SyncVoice")
 	if err := os.WriteFile(previous, nil, 0600); err != nil {
 		t.Fatal(err)
 	}
-	if got := ReceivingFolder(pictures); got != filepath.Join(pictures, "StatHop") {
+	if got := ReceivingFolder(pictures); got != filepath.Join(pictures, "Remo-Stu") {
 		t.Fatal("a file is not a receiving folder")
 	}
 	if err := os.Remove(previous); err != nil {

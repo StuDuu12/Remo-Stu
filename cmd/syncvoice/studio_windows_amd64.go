@@ -329,8 +329,8 @@ func (s *studioView) unavailable() {
 	}
 	d := s.owner
 	s.notice.SetText(d.text(
-		"Không mở được StatHop. Kiểm tra Microsoft Edge WebView2 Runtime rồi thoát và mở lại ứng dụng.",
-		"StatHop couldn’t open. Check Microsoft Edge WebView2 Runtime, then quit and reopen the app.",
+		"Không mở được Remo-Stu. Kiểm tra Microsoft Edge WebView2 Runtime rồi thoát và mở lại ứng dụng.",
+		"Remo-Stu couldn’t open. Check Microsoft Edge WebView2 Runtime, then quit and reopen the app.",
 	))
 	s.host.SetVisible(false)
 	s.placeholder.SetVisible(true)
@@ -416,7 +416,7 @@ func (s *studioView) action(r studioAction) {
 			case "rename":
 				d.renameDevice(d.server, device)
 			case "disconnect":
-				if walk.MsgBox(d.window, "StatHop", d.text("Ngắt kết nối với "+device.Name(false)+"?", "Disconnect "+device.Name(true)+"?"), walk.MsgBoxYesNo|walk.MsgBoxIconQuestion) == walk.DlgCmdYes {
+				if walk.MsgBox(d.window, "Remo-Stu", d.text("Ngắt kết nối với "+device.Name(false)+"?", "Disconnect "+device.Name(true)+"?"), walk.MsgBoxYesNo|walk.MsgBoxIconQuestion) == walk.DlgCmdYes {
 					d.disconnect(server, device.ID)
 				}
 			}

@@ -195,7 +195,7 @@ func (d *desktop) deviceSettings(server *receiver.Server, device receiver.Device
 		},
 	}
 	if err := settings.create(d.window); err != nil {
-		walk.MsgBox(d.window, "StatHop", err.Error(), walk.MsgBoxIconWarning)
+		walk.MsgBox(d.window, "Remo-Stu", err.Error(), walk.MsgBoxIconWarning)
 		return
 	}
 	defer dialog.Dispose()

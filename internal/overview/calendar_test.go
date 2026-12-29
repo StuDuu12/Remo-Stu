@@ -18,7 +18,7 @@ func TestCalendarPreviewRespectsExceptionsAndAllDayDates(t *testing.T) {
 	now := time.Date(2026, 12, 21, 8, 0, 0, 0, loc)
 	data := `BEGIN:VCALENDAR
 VERSION:2.0
-PRODID:-//StatHop test//EN
+PRODID:-//Remo-Stu test//EN
 BEGIN:VEVENT
 UID:series@test
 DTSTART;TZID=Asia/Ho_Chi_Minh:20261220T100000
@@ -69,7 +69,7 @@ func TestCalendarPageGetsWholeMonthsAndMeetings(t *testing.T) {
 	now := time.Date(2026, 12, 23, 9, 42, 0, 0, loc)
 	data := `BEGIN:VCALENDAR
 VERSION:2.0
-PRODID:-//StatHop test//EN
+PRODID:-//Remo-Stu test//EN
 BEGIN:VEVENT
 UID:daily
 DTSTART:20200101T033000Z

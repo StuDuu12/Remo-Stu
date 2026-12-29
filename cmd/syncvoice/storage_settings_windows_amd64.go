@@ -91,7 +91,7 @@ func (d *desktop) storageSettings(owner walk.Form) {
 		},
 	}
 	if err := settings.create(owner); err != nil {
-		walk.MsgBox(owner, "StatHop", err.Error(), walk.MsgBoxIconError)
+		walk.MsgBox(owner, "Remo-Stu", err.Error(), walk.MsgBoxIconError)
 		return
 	}
 	defer dialog.Dispose()

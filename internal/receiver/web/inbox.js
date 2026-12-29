@@ -2,7 +2,7 @@
 
 const inboxWords = {
   inboxTitle: ["Từ máy tính gửi xuống", "Files from PC"],
-  inboxEmpty: ["Chọn hoặc kéo tệp vào cửa sổ StatHop trên PC để gửi về đây.", "Choose or drop a file in StatHop on your PC to send it here."],
+  inboxEmpty: ["Chọn hoặc kéo tệp vào cửa sổ Remo-Stu trên PC để gửi về đây.", "Choose or drop a file in Remo-Stu on your PC to send it here."],
   inboxRetry: ["Mất kết nối với PC. Đang thử lại…", "Lost connection to the PC. Retrying…"],
   inboxDownload: ["Tải xuống", "Download"],
   inboxRelease: ["Bỏ bản tải tạm", "Clear temporary copy"],

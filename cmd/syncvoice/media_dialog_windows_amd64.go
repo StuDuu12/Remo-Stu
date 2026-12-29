@@ -121,7 +121,7 @@ func (m *mediaAppChooser) selectedCount() int {
 func (d *desktop) chooseMediaApps() {
 	catalog, err := windowsMediaCatalog()
 	if err != nil {
-		walk.MsgBox(d.window, "StatHop", d.text("Chưa đọc được danh sách ứng dụng Windows.", "Could not read the Windows app list."), walk.MsgBoxOK|walk.MsgBoxIconError)
+		walk.MsgBox(d.window, "Remo-Stu", d.text("Chưa đọc được danh sách ứng dụng Windows.", "Could not read the Windows app list."), walk.MsgBoxOK|walk.MsgBoxIconError)
 		return
 	}
 	d.showMediaAppsDialog(d.window, catalog)
@@ -218,7 +218,7 @@ func (d *desktop) showMediaAppsDialog(owner walk.Form, catalog []windowsMediaApp
 		},
 	}
 	if err := settings.create(owner); err != nil {
-		walk.MsgBox(owner, "StatHop", err.Error(), walk.MsgBoxOK|walk.MsgBoxIconError)
+		walk.MsgBox(owner, "Remo-Stu", err.Error(), walk.MsgBoxOK|walk.MsgBoxIconError)
 		return
 	}
 	defer dialog.Dispose()

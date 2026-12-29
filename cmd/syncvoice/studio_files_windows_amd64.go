@@ -134,7 +134,7 @@ func (s *studioView) fileAction(r studioAction) {
 				s.feedback = d.text("Điện thoại đã ngắt kết nối.", "Phone disconnected.")
 				return
 			}
-			if walk.MsgBox(d.window, "StatHop", d.text("Gửi "+f.Name+" tới "+strings.Join(names, ", ")+"?", "Send "+f.Name+" to "+strings.Join(names, ", ")+"?"), walk.MsgBoxYesNo|walk.MsgBoxIconQuestion) == walk.DlgCmdYes {
+			if walk.MsgBox(d.window, "Remo-Stu", d.text("Gửi "+f.Name+" tới "+strings.Join(names, ", ")+"?", "Send "+f.Name+" to "+strings.Join(names, ", ")+"?"), walk.MsgBoxYesNo|walk.MsgBoxIconQuestion) == walk.DlgCmdYes {
 				if d.server != server || !studioRecipients(server.OnlineRecipients(), r.Recipients) {
 					s.feedback = d.text("Điện thoại đã ngắt kết nối.", "Phone disconnected.")
 					return

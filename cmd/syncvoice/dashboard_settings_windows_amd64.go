@@ -172,9 +172,9 @@ func bundledYouTubeExtension() bool {
 func (d *desktop) startupSettings() {
 	d.refreshStartupAction()
 	title := d.text("Khởi động cùng Windows", "Start with Windows")
-	question := d.text("Bật khởi động cùng Windows?", "Start StatHop with Windows?")
+	question := d.text("Bật khởi động cùng Windows?", "Start Remo-Stu with Windows?")
 	if d.startupAction.Checked() {
-		question = d.text("Tắt khởi động cùng Windows?", "Turn off starting StatHop with Windows?")
+		question = d.text("Tắt khởi động cùng Windows?", "Turn off starting Remo-Stu with Windows?")
 	}
 	if walk.MsgBox(d.window, title, question, walk.MsgBoxYesNo|walk.MsgBoxIconQuestion) == walk.DlgCmdYes {
 		d.toggleStartup()

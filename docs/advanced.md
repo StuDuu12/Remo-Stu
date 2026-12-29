@@ -1,4 +1,4 @@
-# StatHop advanced setup
+# Remo-Stu advanced setup
 
 [User guide](../README.md)
 
@@ -6,20 +6,20 @@
 
 Choose the Linux **x64** or **ARM64** archive for your processor and extract it. Open Terminal in that folder from the desktop session where you want to type.
 
-On **X11**, install `xdotool` from your distribution's package manager. On **Wayland**, install `wtype` and use a compositor with the virtual keyboard protocol. If your Wayland session lacks that protocol, use an X11 session if your distribution provides one. Install `xdg-utils` if you want StatHop to open your browser automatically. [xdotool](https://github.com/jordansissel/xdotool) · [wtype](https://github.com/atx/wtype)
+On **X11**, install `xdotool` from your distribution's package manager. On **Wayland**, install `wtype` and use a compositor with the virtual keyboard protocol. If your Wayland session lacks that protocol, use an X11 session if your distribution provides one. Install `xdg-utils` if you want Remo-Stu to open your browser automatically. [xdotool](https://github.com/jordansissel/xdotool) · [wtype](https://github.com/atx/wtype)
 
 ```sh
 chmod +x ./syncvoice
 ./syncvoice
 ```
 
-StatHop opens a control panel in your desktop browser. If the browser did not open, paste the full `127.0.0.1` address from Terminal into your browser, including the part after `#`. The control panel shows whether the keyboard helper is ready. Choose **Create QR code** to pair a phone or **Quit** to end the current sessions.
+Remo-Stu opens a control panel in your desktop browser. If the browser did not open, paste the full `127.0.0.1` address from Terminal into your browser, including the part after `#`. The control panel shows whether the keyboard helper is ready. Choose **Create QR code** to pair a phone or **Quit** to end the current sessions.
 
 ## Optional workflows
 
 ### Correct dictionary terms
 
-On your phone, open **Settings → Vietnamese–English vocabulary**. Enter one correction per line, such as `type script => TypeScript`, and save. StatHop shows suggestions before you send. Tap **Apply suggestions** if the text looks right. Clear the list and save to turn off suggestions. The dictionary is saved for the current StatHop address in that browser.
+On your phone, open **Settings → Vietnamese–English vocabulary**. Enter one correction per line, such as `type script => TypeScript`, and save. Remo-Stu shows suggestions before you send. Tap **Apply suggestions** if the text looks right. Clear the list and save to turn off suggestions. The dictionary is saved for the current Remo-Stu address in that browser.
 
 ### Translate before typing
 
@@ -35,16 +35,16 @@ When the models are ready, choose a language under **Output language** in the Wi
 
 On a paired phone, open **Settings → Set up sending from other apps → Show connection details**. Use these values for the current session and keep the link and authorization value private.
 
-**Android.** Install the [Android companion APK](#build-the-android-companion), copy the connection link from the paired page, and save it in the companion. Select text in an Android app and choose **Send to StatHop** from the selection or Share menu. Before sending, click the destination field on the computer.
+**Android.** Install the [Android companion APK](#build-the-android-companion), copy the connection link from the paired page, and save it in the companion. Select text in an Android app and choose **Send to Remo-Stu** from the selection or Share menu. Before sending, click the destination field on the computer.
 
-**iPhone.** The paired page shows the URL, authorization value, and steps for building a shortcut. Create a shortcut called **Send to StatHop** and enable **Show in Share Sheet** for **Text** input. Add these actions in order.
+**iPhone.** The paired page shows the URL, authorization value, and steps for building a shortcut. Create a shortcut called **Send to Remo-Stu** and enable **Show in Share Sheet** for **Text** input. Add these actions in order.
 
-1. Add two **Text** actions. Put the StatHop URL in one and the full authorization value, including `Bearer`, in the other.
+1. Add two **Text** actions. Put the Remo-Stu URL in one and the full authorization value, including `Bearer`, in the other.
 2. Add **Get Contents of URL** with the first value as the URL. Choose `POST` and set the `Authorization` header to the second value. In the JSON body, set the text field `text` to **Shortcut Input**.
 3. Read `message` or `messageEn` from the result using **Get Dictionary Value** and display it with **Show Notification**.
 4. Read `receipt` from the same result. If it has a value, send a second `POST` to the same URL with the same header and the JSON text field `confirm` set to that receipt.
 
-To use the shortcut, click the destination field on your computer, then select text on the phone and choose **Share → Send to StatHop**. After the PC reconnects and issues a new session, update the two Text values using fresh connection details. [Share a shortcut from another app](https://support.apple.com/guide/shortcuts/run-a-shortcut-from-another-app-apd163eb9f95/ios) · [Make an API request in Shortcuts](https://support.apple.com/guide/shortcuts/apd58d46713f/ios)
+To use the shortcut, click the destination field on your computer, then select text on the phone and choose **Share → Send to Remo-Stu**. After the PC reconnects and issues a new session, update the two Text values using fresh connection details. [Share a shortcut from another app](https://support.apple.com/guide/shortcuts/run-a-shortcut-from-another-app-apd163eb9f95/ios) · [Make an API request in Shortcuts](https://support.apple.com/guide/shortcuts/apd58d46713f/ios)
 
 ### Manage Windows connections and files
 
@@ -53,7 +53,7 @@ To use the shortcut, click the destination field on your computer, then select t
 - Rename a connected device with **Rename phone** in the tray. Windows can send to several selected phones at once.
 - Use **Received file storage** in **Connection settings** to choose how the Windows app handles incoming files. **Show most recent file in Explorer** opens the last saved file's location.
 - Photos sent from the phone support JPEG and PNG up to 20 MiB each. Supported documents are PDF, DOCX, XLSX, PPTX, CSV, TXT, and Markdown up to 50 MiB each. PC-to-phone sending allows 20 files per batch and up to 50 MiB per file.
-- To open StatHop from Windows Search, right-click its tray icon and choose **Add to Start menu**. If you move the executable, run it from the new location and refresh that shortcut.
+- To open Remo-Stu from Windows Search, right-click its tray icon and choose **Add to Start menu**. If you move the executable, run it from the new location and refresh that shortcut.
 
 On macOS and Linux, the browser control panel can pair phones and receive photos and documents into a folder. Windows also provides the transfer history, PC-to-phone sending, attachment controls, and phone-based mouse and media controls described in the user guide.
 
@@ -62,8 +62,8 @@ On macOS and Linux, the browser control panel can pair phones and receive photos
 Install Git and Go 1.26 or later. On Windows, use an x64 Go toolchain and PowerShell 7.4 or later. The first build downloads the Go dependencies. [Git](https://git-scm.com/install/) · [Go](https://go.dev/doc/install) · [PowerShell](https://learn.microsoft.com/en-us/powershell/scripting/install/installing-powershell-on-windows)
 
 ```sh
-git clone https://github.com/qthanhfc/StatHop.git
-cd StatHop
+git clone https://github.com/StuDuu12/Remo-Stu.git
+cd Remo-Stu
 ```
 
 ### Build the Windows release
@@ -74,7 +74,7 @@ From the repository directory, run the script with the version label you want in
 pwsh -File scripts/build.ps1 -Version v1.0.0-dev
 ```
 
-The script prints the path to `dist/v1.0.0-dev/StatHop.exe` and builds `StatHop-v1.0.0-dev-windows-x64.zip` with a SHA-256 checksum. The version label identifies the build. The source comes from your current checkout.
+The script prints the path to `dist/v1.0.0-dev/Remo-Stu.exe` and builds `Remo-Stu-v1.0.0-dev-windows-x64.zip` with a SHA-256 checksum. The version label identifies the build. The source comes from your current checkout.
 
 ### Build on macOS or Linux
 
@@ -93,7 +93,7 @@ Install JDK 17, Android SDK Platform 36, and Android SDK Build-Tools 36.1.0. Use
 pwsh -File scripts/build-android.ps1
 ```
 
-If needed, supply `-AndroidSdk` and `-Jdk` paths. The result is `dist/StatHop-Android-debug.apk`. Keep the signing key under `.build/android/` if you want to update a previous local build of the companion.
+If needed, supply `-AndroidSdk` and `-Jdk` paths. The result is `dist/Remo-Stu-Android-debug.apk`. Keep the signing key under `.build/android/` if you want to update a previous local build of the companion.
 
 ### Run tests and package a release
 
@@ -108,10 +108,10 @@ The Windows build script also accepts `-Target macos-x64`, `-Target macos-arm64`
 
 ### Sign a release for Update now
 
-StatHop installs a new version by itself only when the Windows ZIP has a signature from a key in `internal/updates/release-keys.txt`. The private key stays on the maintainer's PC and never goes to GitHub, so access to the GitHub account alone is not enough to send an update to people. This is separate from a Windows digital signature.
+Remo-Stu installs a new version by itself only when the Windows ZIP has a signature from a key in `internal/updates/release-keys.txt`. The private key stays on the maintainer's PC and never goes to GitHub, so access to the GitHub account alone is not enough to send an update to people. This is separate from a Windows digital signature.
 
 1. Once, run `go run ./cmd/stathop-release key` and choose a password. It adds the public key to `release-keys.txt`, which belongs in the repository. Copy the private key it creates to a safe place outside this PC. **Without that file and its password you cannot sign, and everyone has to download the next version by hand.**
-2. After GitHub Actions has published a tag, run `go run ./cmd/stathop-release sign v1.1.0`. It downloads the published ZIP, compares its SHA-256 and writes `StatHop-v1.1.0-windows-x64.zip.sig`.
-3. Add that file to the release on GitHub. Until then, StatHop offers a normal download.
+2. After GitHub Actions has published a tag, run `go run ./cmd/stathop-release sign v1.1.0`. It downloads the published ZIP, compares its SHA-256 and writes `Remo-Stu-v1.1.0-windows-x64.zip.sig`.
+3. Add that file to the release on GitHub. Until then, Remo-Stu offers a normal download.
 
 To change the key, add the new public key on another line and publish a version signed with the old key. Sign later versions with the new key. GitHub Actions refuses to publish a tag when `release-keys.txt` has no key.

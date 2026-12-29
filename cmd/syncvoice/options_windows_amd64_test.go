@@ -78,7 +78,7 @@ func TestDamagedOptionsFallBackOneByOne(t *testing.T) {
 	}
 	d.restorePreferences(path)
 	if !d.locked {
-		t.Fatal("restarting StatHop opened the locked window")
+		t.Fatal("restarting Remo-Stu opened the locked window")
 	}
 }
 

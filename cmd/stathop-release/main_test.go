@@ -74,7 +74,7 @@ func TestCreateKeyThenSign(t *testing.T) {
 	}
 
 	out := t.TempDir()
-	archive := writeArchive(t, "StatHop.exe")
+	archive := writeArchive(t, "Remo-Stu.exe")
 	if err := signRelease(context.Background(), private, "v1.2.3", archive, out, answers("wrong password"), io.Discard); err == nil {
 		t.Error("a wrong password was accepted")
 	}
@@ -85,12 +85,12 @@ func TestCreateKeyThenSign(t *testing.T) {
 	if strings.Contains(text.String(), "Chú ý") {
 		t.Error("the new key is reported as unknown")
 	}
-	signature, _ := os.ReadFile(filepath.Join(out, "StatHop-v1.2.3-windows-x64.zip.sig"))
+	signature, _ := os.ReadFile(filepath.Join(out, "Remo-Stu-v1.2.3-windows-x64.zip.sig"))
 	s, err := updates.Verify(public, signature)
-	if err != nil || s.Tag != "v1.2.3" || s.Asset != "StatHop-v1.2.3-windows-x64.zip" {
+	if err != nil || s.Tag != "v1.2.3" || s.Asset != "Remo-Stu-v1.2.3-windows-x64.zip" {
 		t.Errorf("signature = %+v, %v", s, err)
 	}
-	for _, bad := range []struct{ tag, zip string }{{"1.2.3", archive}, {"../v1.2.3", archive}, {"v1.2.3", writeArchive(t, "dist/StatHop.exe")}} {
+	for _, bad := range []struct{ tag, zip string }{{"1.2.3", archive}, {"../v1.2.3", archive}, {"v1.2.3", writeArchive(t, "dist/Remo-Stu.exe")}} {
 		if err := signRelease(context.Background(), private, bad.tag, bad.zip, out, answers(password), io.Discard); err == nil {
 			t.Errorf("signed %+v", bad)
 		}
@@ -110,11 +110,11 @@ type transport func(*http.Request) (*http.Response, error)
 func (f transport) RoundTrip(r *http.Request) (*http.Response, error) { return f(r) }
 
 func TestSignOnlyThePublishedPackage(t *testing.T) {
-	content, err := os.ReadFile(writeArchive(t, "StatHop.exe"))
+	content, err := os.ReadFile(writeArchive(t, "Remo-Stu.exe"))
 	if err != nil {
 		t.Fatal(err)
 	}
-	path := writeArchive(t, "StatHop.exe")
+	path := writeArchive(t, "Remo-Stu.exe")
 	want, err := describe(path, "v1.2.3", "a.zip")
 	if err != nil {
 		t.Fatal(err)
@@ -125,7 +125,7 @@ func TestSignOnlyThePublishedPackage(t *testing.T) {
 		if strings.HasSuffix(r.URL.Path, ".sha256") {
 			body = strings.ToUpper(sum) + "  a.zip\r\n"
 		}
-		if !strings.HasPrefix(r.URL.String(), "https://github.com/qthanhfc/StatHop/releases/download/v1.2.3/a.zip") {
+		if !strings.HasPrefix(r.URL.String(), "https://github.com/StuDuu12/Remo-Stu/releases/download/v1.2.3/a.zip") {
 			code = http.StatusNotFound
 		}
 		return &http.Response{StatusCode: code, Body: io.NopCloser(strings.NewReader(body)), Request: r}, nil

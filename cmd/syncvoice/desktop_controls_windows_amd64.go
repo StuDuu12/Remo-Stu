@@ -70,7 +70,7 @@ func (d *desktop) applyLanguage() {
 	d.refreshOutputChoices()
 	d.studio.inboxAction.SetText(d.text("Hộp nhận & chia sẻ", "Inbox and sharing"))
 	d.studio.settingsAction.SetText(d.text("Cài đặt", "Settings"))
-	d.pairAction.SetText(d.text("Mở StatHop", "Open StatHop"))
+	d.pairAction.SetText(d.text("Mở Remo-Stu", "Open Remo-Stu"))
 	d.renameAction.SetText(d.text("Đổi tên điện thoại", "Rename phone"))
 	d.stopAction.SetText(d.text("Ngắt kết nối", "Disconnect"))
 	d.startMenuAction.SetText(d.text("Thêm vào menu Start", "Add to Start menu"))

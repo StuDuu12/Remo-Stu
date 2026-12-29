@@ -85,13 +85,13 @@ const language = pageLanguage({
   reconnect: ["Thử kết nối lại", "Reconnect"],
   pairTitle: ["Ghép với máy tính", "Pair with your computer"],
   pairIntro: ["Kết nối điện thoại và máy tính vào cùng mạng nội bộ.", "Connect your phone and computer to the same local network."],
-  pairStepOpen: ["Mở StatHop trên máy tính và tạo mã QR.", "Open StatHop on your computer and create a QR code."],
+  pairStepOpen: ["Mở Remo-Stu trên máy tính và tạo mã QR.", "Open Remo-Stu on your computer and create a QR code."],
   pairStepScan: ["Dùng Camera trên điện thoại để quét mã.", "Scan the code with your phone’s camera."],
   pairStepLink: ["Chạm liên kết để kết nối.", "Tap the link to connect."],
   pairComputer: ["Máy tính", "Computer"],
   pairPhone: ["Điện thoại này", "This phone"],
   beginInput: ["Bắt đầu nhập liệu", "Start typing"],
-  beginFeatures: ["Mở StatHop", "Open StatHop"],
+  beginFeatures: ["Mở Remo-Stu", "Open Remo-Stu"],
   connectionLost: ["Mất kết nối", "Connection lost"],
   rescanTitle: ["Cần quét lại mã QR", "Scan a new QR code"],
   draftKept: ["Bản nháp của bạn vẫn ở đây.", "Your draft is still here."],
@@ -136,15 +136,15 @@ const language = pageLanguage({
   speechFailed: ["Nhận dạng lời nói bị gián đoạn. Hãy thử lại hoặc dùng bàn phím.", "Dictation was interrupted. Try again or use the keyboard."],
   speechTooLong: ["Bản nháp sẽ vượt 2.000 ký tự. Hãy rút ngắn nội dung rồi thử lại.", "The draft would exceed 2,000 characters. Shorten it and try again."],
   speechKeyboard: ["Dùng bàn phím", "Use keyboard"],
-  speechOpenApp: ["Mở StatHop Mic (thử nghiệm)", "Open StatHop Mic (experimental)"],
+  speechOpenApp: ["Mở Remo-Stu Mic (thử nghiệm)", "Open Remo-Stu Mic (experimental)"],
   cleanupHint: [
     "Gợi ý bỏ tiếng đệm, chỉnh dấu câu cơ bản và rút gọn câu tự sửa rõ ràng cùng đơn vị. Giữ nguyên câu mơ hồ để bạn kiểm tra.",
     "Suggest removing fillers, tidying basic punctuation and resolving clear self-corrections with matching units. Leave ambiguous phrasing for you to review.",
   ],
   vocabularySave: ["Lưu từ điển", "Save dictionary"],
   vocabularyStorage: [
-    "Từ điển được lưu trong trình duyệt cho địa chỉ StatHop hiện tại. Việc nhận dạng giọng nói vẫn do bàn phím điện thoại thực hiện.",
-    "The dictionary is saved in this browser for the current StatHop address. Speech recognition is still handled by your phone's keyboard.",
+    "Từ điển được lưu trong trình duyệt cho địa chỉ Remo-Stu hiện tại. Việc nhận dạng giọng nói vẫn do bàn phím điện thoại thực hiện.",
+    "The dictionary is saved in this browser for the current Remo-Stu address. Speech recognition is still handled by your phone's keyboard.",
   ],
   vocabularyReview: ["Bản gợi ý — xem trước khi áp dụng:", "Suggested draft — review before applying:"],
   vocabularyApply: ["Áp dụng gợi ý", "Apply suggestions"],
@@ -173,7 +173,7 @@ const language = pageLanguage({
     "This QR code has expired or has already been used. Create a new code on your computer and scan it.",
   ],
   pairConfirm: ["Nhập mã xác nhận", "Enter the confirmation code"],
-  pairConfirmDetail: ["Nhập mã 6 số đang hiện trong StatHop trên máy tính.", "Enter the 6-digit code that StatHop shows on the computer."],
+  pairConfirmDetail: ["Nhập mã 6 số đang hiện trong Remo-Stu trên máy tính.", "Enter the 6-digit code that Remo-Stu shows on the computer."],
   pairConfirmLabel: ["Mã 6 số", "6-digit code"],
   pairTypedLabel: ["Không quét được? Nhập mã 6 số hiện cùng mã QR", "Can’t scan? Enter the 6-digit code shown with the QR code"],
   pairTypedExpired: ["Mã này không còn dùng được. Hãy tạo mã mới trên máy tính.", "This code no longer works. Create a new one on the computer."],
@@ -184,14 +184,14 @@ const language = pageLanguage({
   disconnected: ["Đã ngắt kết nối. Quét mã QR mới trên máy tính.", "Disconnected. Scan a new QR code from your computer."],
   resumeRequired: ["PC đã ngắt kết nối. Bấm Thử kết nối lại khi bạn muốn nối lại.", "The PC disconnected this phone. Tap Reconnect when you want to reconnect."],
   bookmarkHint: ["Đã ghi nhớ điện thoại. Lưu trang này làm dấu trang để mở lại lần sau.", "Phone remembered. Bookmark this page so you can open it again."],
-  homeScreenHint: ["Đã ghi nhớ ứng dụng này. Mở lại bằng biểu tượng StatHop khi hai thiết bị cùng mạng.", "This app is remembered. Reopen the StatHop icon when both devices are on the same network."],
+  homeScreenHint: ["Đã ghi nhớ ứng dụng này. Mở lại bằng biểu tượng Remo-Stu khi hai thiết bị cùng mạng.", "This app is remembered. Reopen the Remo-Stu icon when both devices are on the same network."],
   inputDenied: ["Quyền nhập liệu của điện thoại đã tắt trên PC. Bản nháp vẫn ở đây.", "Input access was turned off on the PC. Your draft is still here."],
   sessionLost: [
     "Phiên đã ngắt khi đang gửi. Hãy kiểm tra ô trên máy tính trước khi gửi lại.",
     "The session ended during a send. Check the destination field before sending again.",
   ],
   invalidText: ["Nội dung cần có chữ hoặc ký hiệu và tối đa 2.000 ký tự.", "Enter some text, up to 2,000 characters."],
-  formattedUnsupported: ["Máy tính chưa hỗ trợ giữ xuống dòng và tab. Hãy cập nhật StatHop trên máy tính.", "This computer cannot preserve line breaks and tabs. Update StatHop on your computer."],
+  formattedUnsupported: ["Máy tính chưa hỗ trợ giữ xuống dòng và tab. Hãy cập nhật Remo-Stu trên máy tính.", "This computer cannot preserve line breaks and tabs. Update Remo-Stu on your computer."],
   formattedTranslation: ["Để giữ xuống dòng và tab, hãy chọn Giữ nguyên tại Ngôn ngữ đầu ra trên máy tính rồi gửi lại.", "To preserve line breaks and tabs, select Original as the output language on your computer and send again."],
   previewOffline: ["LibreTranslate trên PC chưa sẵn sàng. Bản nháp vẫn ở đây.", "LibreTranslate on the PC is unavailable. Your draft is still here."],
   previewFailed: ["Chưa dịch được. Kiểm tra mô hình dịch trên PC rồi thử lại.", "Could not translate. Check the language models on the PC and try again."],
@@ -218,8 +218,8 @@ const language = pageLanguage({
     "Click the destination field on your computer, release any held keys, then tap Send.",
   ],
   blocked: [
-    "Máy tính chưa nhận được chữ. Kiểm tra quyền hoặc trạng thái nhập liệu của StatHop.",
-    "Your computer could not accept the text. Check StatHop's typing access or status.",
+    "Máy tính chưa nhận được chữ. Kiểm tra quyền hoặc trạng thái nhập liệu của Remo-Stu.",
+    "Your computer could not accept the text. Check Remo-Stu's typing access or status.",
   ],
   uncertain: [
     "Máy tính có thể đã chèn một phần. Hãy kiểm tra ô trước khi gửi tiếp.",
@@ -246,8 +246,8 @@ const language = pageLanguage({
     "Set up once for this pairing session. Keep the connection details private."],
   sharePrepare: ["Hiện thông tin kết nối", "Show connection details"],
   shareAndroidGuide: [
-    "Dán liên kết vào ứng dụng StatHop trên Android và chọn Lưu kết nối. Bôi đen chữ trong ứng dụng khác, chọn Chia sẻ rồi chọn Gửi tới StatHop.",
-    "Paste this link into the Android StatHop app and select Save connection. Select text in another app, then choose Share → Send to StatHop.",
+    "Dán liên kết vào ứng dụng Remo-Stu trên Android và chọn Lưu kết nối. Bôi đen chữ trong ứng dụng khác, chọn Chia sẻ rồi chọn Gửi tới Remo-Stu.",
+    "Paste this link into the Android Remo-Stu app and select Save connection. Select text in another app, then choose Share → Send to Remo-Stu.",
   ],
   shareAppleGuide: [
     "Giữ trang này mở khi chuyển sang Phím tắt. Sao chép lần lượt hai giá trị dưới đây vào bước 2.",
@@ -261,8 +261,8 @@ const language = pageLanguage({
   shareFailed: ["Chưa lấy được thông tin kết nối. Hãy thử lại.", "Could not get the connection details. Try again."],
   shortcutTitle: ["Tạo Phím tắt trên iPhone", "Create an iPhone shortcut"],
   shortcutCreate: [
-    "Mở ứng dụng Phím tắt, bấm + và đặt tên “Gửi tới StatHop”. Bật Hiển thị trong bảng chia sẻ và chỉ giữ loại đầu vào Văn bản.",
-    "Open Shortcuts, tap + and name the shortcut “Send to StatHop”. Enable Show in Share Sheet and keep only Text as the input type.",
+    "Mở ứng dụng Phím tắt, bấm + và đặt tên “Gửi tới Remo-Stu”. Bật Hiển thị trong bảng chia sẻ và chỉ giữ loại đầu vào Văn bản.",
+    "Open Shortcuts, tap + and name the shortcut “Send to Remo-Stu”. Enable Show in Share Sheet and keep only Text as the input type.",
   ],
   shortcutValues: [
     "Thêm hai tác vụ Văn bản. Dán URL cho Phím tắt ở trên vào tác vụ đầu. Dán toàn bộ Authorization, gồm cả Bearer, vào tác vụ thứ hai. Dùng đầu ra của hai tác vụ làm biến URL và Authorization cho các bước sau.",
@@ -281,12 +281,12 @@ const language = pageLanguage({
     "Read receipt from the same POST result in step 3. Add If receipt has any value. Inside it, add Get Contents of URL with the same URL, POST and Authorization header. Set the body to JSON and add a text field named confirm with receipt as its value to acknowledge the result.",
   ],
   shortcutUse: [
-    "Đặt con trỏ vào ô đích trên máy tính. Trên iPhone, bôi đen chữ trong ứng dụng rồi chọn Chia sẻ → Gửi tới StatHop.",
-    "To use it, place the cursor in the destination field on your computer. On iPhone, select text in an app, then choose Share → Send to StatHop.",
+    "Đặt con trỏ vào ô đích trên máy tính. Trên iPhone, bôi đen chữ trong ứng dụng rồi chọn Chia sẻ → Gửi tới Remo-Stu.",
+    "To use it, place the cursor in the destination field on your computer. On iPhone, select text in an app, then choose Share → Send to Remo-Stu.",
   ],
   shortcutSession: [
-    "Sau khi ngắt ghép đôi hoặc khởi động lại StatHop trên máy tính, quét QR mới và cập nhật hai tác vụ Văn bản trong Phím tắt. Nếu chưa có xác nhận gửi, thử lại cùng đoạn chữ trong cùng phiên ghép đôi.",
-    "After disconnecting the phone or restarting StatHop on your computer, scan a new QR code and update the two Text actions in the shortcut. If the send is unconfirmed, retry the same selection within the same pairing session.",
+    "Sau khi ngắt ghép đôi hoặc khởi động lại Remo-Stu trên máy tính, quét QR mới và cập nhật hai tác vụ Văn bản trong Phím tắt. Nếu chưa có xác nhận gửi, thử lại cùng đoạn chữ trong cùng phiên ghép đôi.",
+    "After disconnecting the phone or restarting Remo-Stu on your computer, scan a new QR code and update the two Text actions in the shortcut. If the send is unconfirmed, retry the same selection within the same pairing session.",
   ],
 });
 
@@ -1350,16 +1350,20 @@ async function readAddresses(origin = "") {
 // The QR code opens the IP address, which every phone can reach. A phone that
 // can also look up the PC's .local name moves there before it pairs, because a
 // bookmark of the name still works after the router gives the PC another IP.
-// Android 11 and older cannot, and stay here.
+// Android 11 and older cannot, and stay here. A phone with Tailscale on moves to
+// that address instead, because its bookmark also works on mobile data.
 async function moveToName() {
   if (!numericAddress.test(location.origin) || rememberedPhone.available()) return false;
-  const { name } = await readAddresses();
-  if (!namedAddress.test(name)) return false;
-  const { direct } = await readAddresses(name);
-  if (direct !== location.origin) return false;
-  movingToName = true;
-  location.replace(name + "/" + (location.search || "") + location.hash);
-  return true;
+  const { name, away } = await readAddresses();
+  for (const target of [numericAddress.test(away) && away, namedAddress.test(name) && name]) {
+    if (!target || target === location.origin) continue;
+    const { direct } = await readAddresses(target);
+    if (direct !== location.origin) continue;
+    movingToName = true;
+    location.replace(target + "/" + (location.search || "") + location.hash);
+    return true;
+  }
+  return false;
 }
 
 async function connect(interactive = false, appPairCode = "", digits = "", typedCode = "") {

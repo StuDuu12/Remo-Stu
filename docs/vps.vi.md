@@ -2,16 +2,16 @@
 
 [English](vps.md)
 
-StatHop trên Windows hiện CPU, RAM, ổ đĩa, tốc độ mạng và độ trễ của các máy chủ, trên máy tính và trên điện thoại. Chỉ nhập địa chỉ IP thì chưa đủ. Cần chuẩn bị hai thứ:
+Remo-Stu trên Windows hiện CPU, RAM, ổ đĩa, tốc độ mạng và độ trễ của các máy chủ, trên máy tính và trên điện thoại. Chỉ nhập địa chỉ IP thì chưa đủ. Cần chuẩn bị hai thứ:
 
-- **Khóa SSH.** StatHop đăng nhập bằng khóa trên máy tính của bạn và không có ô nhập mật khẩu.
-- **Prometheus và Node Exporter trên VPS.** Node Exporter đo máy chủ, Prometheus lưu số liệu, còn StatHop đọc số liệu đó qua SSH.
+- **Khóa SSH.** Remo-Stu đăng nhập bằng khóa trên máy tính của bạn và không có ô nhập mật khẩu.
+- **Prometheus và Node Exporter trên VPS.** Node Exporter đo máy chủ, Prometheus lưu số liệu, còn Remo-Stu đọc số liệu đó qua SSH.
 
 | Bước | Làm ở đâu | Việc cần làm |
 | --- | --- | --- |
 | [1](#1-đưa-khóa-ssh-lên-vps) | PowerShell trên máy tính | Đưa khóa SSH lên VPS |
 | [2](#2-cài-bộ-đo-trên-vps) | VPS | Cài bộ đo |
-| [3](#3-thêm-vps-vào-stathop) | StatHop | Thêm VPS |
+| [3](#3-thêm-vps-vào-stathop) | Remo-Stu | Thêm VPS |
 
 Trong mọi lệnh, thay `USER` bằng tài khoản trên VPS, thường là `root`, và `SERVER_IP` bằng địa chỉ IP của VPS. Nếu SSH không dùng cổng 22, viết `ssh -p CỔNG` thay cho `ssh`.
 
@@ -23,7 +23,7 @@ Mở **PowerShell** trên máy tính và tạo khóa. Nếu bạn đã có khóa
 if (!(Test-Path "$env:USERPROFILE\.ssh\id_ed25519.pub")) { ssh-keygen -t ed25519 }
 ```
 
-Bấm Enter ở mọi câu hỏi. Để trống mật khẩu của khóa (passphrase), vì StatHop không gõ thay bạn được. Ai dùng được khóa này đều đăng nhập được vào VPS, nên hãy giữ tệp khóa trên máy của bạn. Nếu muốn đặt mật khẩu cho khóa, hãy thêm khóa vào `ssh-agent`.
+Bấm Enter ở mọi câu hỏi. Để trống mật khẩu của khóa (passphrase), vì Remo-Stu không gõ thay bạn được. Ai dùng được khóa này đều đăng nhập được vào VPS, nên hãy giữ tệp khóa trên máy của bạn. Nếu muốn đặt mật khẩu cho khóa, hãy thêm khóa vào `ssh-agent`.
 
 Gửi khóa lên VPS:
 
@@ -39,7 +39,7 @@ Kiểm tra lại:
 ssh -o BatchMode=yes USER@SERVER_IP "echo OK"
 ```
 
-Phải hiện `OK` mà không hỏi gì. Khi bước này chưa được thì StatHop cũng chưa kết nối được.
+Phải hiện `OK` mà không hỏi gì. Khi bước này chưa được thì Remo-Stu cũng chưa kết nối được.
 
 ## 2. Cài bộ đo trên VPS
 
@@ -95,7 +95,7 @@ Khối lệnh thêm hai dịch vụ nhỏ, không sửa ứng dụng, cơ sở d
 
 Với VPS quan trọng, hãy tạo snapshot trước khi cài.
 
-## 3. Thêm VPS vào StatHop
+## 3. Thêm VPS vào Remo-Stu
 
 1. Mở **Nguồn dữ liệu** và tìm mục **VPS từ xa**.
 2. Bấm **Thêm VPS** trước tiên. Biểu mẫu có thể đang hiện một VPS bạn đã lưu, và khi lưu lại, bạn sẽ ghi đè lên VPS cũ đó.
@@ -108,13 +108,13 @@ VPS đã sẵn sàng khi trạng thái là **Trực tuyến**:
 
 ![Danh sách máy chủ có một VPS đang trực tuyến, kèm CPU, RAM và ping](images/vps/connected-vi.png)
 
-StatHop đọc số liệu mỗi phút. Làm lại ba bước này cho mỗi VPS mới. Khóa ở bước 1 dùng chung được cho mọi VPS.
+Remo-Stu đọc số liệu mỗi phút. Làm lại ba bước này cho mỗi VPS mới. Khóa ở bước 1 dùng chung được cho mọi VPS.
 
 ## Nếu chưa kết nối được
 
-StatHop hiện lý do ngay dưới biểu mẫu.
+Remo-Stu hiện lý do ngay dưới biểu mẫu.
 
-| StatHop báo | Cần làm |
+| Remo-Stu báo | Cần làm |
 | --- | --- |
 | Cài OpenSSH Client… | Trong Windows, mở **Cài đặt**, tìm **Tính năng tùy chọn** và thêm **OpenSSH Client** |
 | Xác minh khóa máy chủ… | Chạy `ssh USER@SERVER_IP` một lần trong PowerShell và gõ `yes`. Nếu SSH cảnh báo khóa **đã thay đổi** mà bạn không cài lại VPS, hãy hỏi nhà cung cấp trước |
@@ -127,7 +127,7 @@ StatHop hiện lý do ngay dưới biểu mẫu.
 
 ## VPS đã có Prometheus
 
-StatHop dùng được Prometheus có sẵn khi:
+Remo-Stu dùng được Prometheus có sẵn khi:
 
 - Job của Node Exporter tên là `node-exporter`. Các gói cài sẵn thường đặt là `node`. Hãy sửa `job_name` trong `prometheus.yml` rồi khởi động lại Prometheus.
 - Job này chỉ đo đúng một máy chủ.
@@ -143,7 +143,7 @@ Tạo đường chuyển tiếp trong PowerShell, nhập mật khẩu và giữ 
 ssh -N -L 127.0.0.1:19090:127.0.0.1:9090 USER@SERVER_IP
 ```
 
-Trong StatHop, chọn **Thêm VPS → Tùy chọn nâng cao → Dùng cổng chuyển tiếp trên PC** và nhập `19090` vào **Cổng trên PC**. Khi bạn đóng cửa sổ, số liệu ngừng cập nhật.
+Trong Remo-Stu, chọn **Thêm VPS → Tùy chọn nâng cao → Dùng cổng chuyển tiếp trên PC** và nhập `19090` vào **Cổng trên PC**. Khi bạn đóng cửa sổ, số liệu ngừng cập nhật.
 
 ## Gỡ bộ đo
 
@@ -151,4 +151,4 @@ Trong StatHop, chọn **Thêm VPS → Tùy chọn nâng cao → Dùng cổng chu
 sudo apt purge prometheus prometheus-node-exporter
 ```
 
-Lệnh này xóa cả số liệu đã lưu. Trong StatHop, bấm **Sửa** ở dòng của VPS, rồi **Xóa VPS**.
+Lệnh này xóa cả số liệu đã lưu. Trong Remo-Stu, bấm **Sửa** ở dòng của VPS, rồi **Xóa VPS**.

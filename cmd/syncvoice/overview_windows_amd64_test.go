@@ -34,7 +34,7 @@ func TestOverviewDataBehindStudioLoadingView(t *testing.T) {
 		t.Fatal("unread account represented incorrectly")
 	}
 	if hasVisibleStyle(v.backing) || hasVisibleStyle(d.studio.host) || !hasVisibleStyle(d.studio.placeholder) {
-		t.Fatal("the loading window should show only the StatHop status")
+		t.Fatal("the loading window should show only the Remo-Stu status")
 	}
 }
 

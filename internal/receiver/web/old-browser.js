@@ -1,4 +1,4 @@
-// Runs first and explains why StatHop does not work in an old browser, such as
+// Runs first and explains why Remo-Stu does not work in an old browser, such as
 // Safari on an iPhone 6. Write it in the JavaScript of 2009: a browser that
 // cannot read the other scripts must be able to read this one.
 (function () {
@@ -17,8 +17,8 @@
   var lines = [];
   if (apple) {
     var device = apple[1], version = apple[2] + "." + apple[3];
-    lines.push(text(device + " này đang dùng iOS " + version + ". StatHop cần iOS 15.4 trở lên.",
-      "This " + device + " has iOS " + version + ". StatHop needs iOS 15.4 or later."));
+    lines.push(text(device + " này đang dùng iOS " + version + ". Remo-Stu cần iOS 15.4 trở lên.",
+      "This " + device + " has iOS " + version + ". Remo-Stu needs iOS 15.4 or later."));
     lines.push(text("Hãy vào Cài đặt → Cài đặt chung → Cập nhật phần mềm.", "Go to Settings → General → Software Update."));
     if (Number(apple[2]) < 13) {
       lines.push(device === "iPad"
@@ -28,11 +28,11 @@
           "iPhone 6, 6 Plus, 5s and older cannot get iOS 15. Use another phone."));
     }
   } else if (android) {
-    lines.push(text("Trình duyệt này quá cũ. Hãy cập nhật Chrome trong CH Play rồi mở lại StatHop.",
-      "This browser is too old. Update Chrome in the Play Store, then open StatHop again."));
+    lines.push(text("Trình duyệt này quá cũ. Hãy cập nhật Chrome trong CH Play rồi mở lại Remo-Stu.",
+      "This browser is too old. Update Chrome in the Play Store, then open Remo-Stu again."));
   } else {
-    lines.push(text("Trình duyệt này quá cũ. Hãy cập nhật rồi mở lại StatHop.",
-      "This browser is too old. Update it, then open StatHop again."));
+    lines.push(text("Trình duyệt này quá cũ. Hãy cập nhật rồi mở lại Remo-Stu.",
+      "This browser is too old. Update it, then open Remo-Stu again."));
   }
 
   var notice = document.createElement("div");
@@ -44,7 +44,7 @@
     notice.appendChild(element);
     return element;
   }
-  add("h1", text("StatHop chưa chạy được trên trình duyệt này", "StatHop does not work in this browser"));
+  add("h1", text("Remo-Stu chưa chạy được trên trình duyệt này", "Remo-Stu does not work in this browser"));
   for (var i = 0; i < lines.length; i++) add("p", lines[i]);
   if (current) {
     var open = add("button", text("Vẫn mở, một số phần có thể lỗi", "Open anyway, some parts may fail"));

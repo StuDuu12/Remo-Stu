@@ -26,7 +26,7 @@ function navigate(name, notify = true) {
     if (name==="inbox") renderTransfers(desktopData);
     action("page", 0, name);
   }
-  document.title = "StatHop · " + (wizard ? studioText("Thiết lập") : pages.get(name).querySelector("h1").textContent);
+  document.title = "Remo-Stu · " + (wizard ? studioText("Thiết lập") : pages.get(name).querySelector("h1").textContent);
   window.scrollTo(0, pageScroll.get(name) || 0);
 }
 

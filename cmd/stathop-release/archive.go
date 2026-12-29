@@ -86,12 +86,12 @@ func describe(path, tag, name string) (updates.Statement, error) {
 	if err != nil {
 		return updates.Statement{}, err
 	}
-	// StatHop refuses a package without its program at the top.
+	// Remo-Stu refuses a package without its program at the top.
 	archive, err := zip.NewReader(file, size)
 	if err == nil {
-		err = errors.New("không có StatHop.exe trong tệp ZIP")
+		err = errors.New("không có Remo-Stu.exe trong tệp ZIP")
 		for _, entry := range archive.File {
-			if entry.Name == "StatHop.exe" {
+			if entry.Name == "Remo-Stu.exe" {
 				err = nil
 			}
 		}

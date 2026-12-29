@@ -3,7 +3,7 @@
 // The picture of the PC screen. Updates and input are encrypted here, because
 // the default connection uses plain HTTP.
 const screenCipher = (() => {
-  const context = "StatHop screen view v1\n", continues = "StatHop screen resume v1\n";
+  const context = "Remo-Stu screen view v1\n", continues = "Remo-Stu screen resume v1\n";
   const encode = bytes => {
     let text = "";
     for (let i = 0; i < bytes.length; i += 4096) text += String.fromCharCode(...bytes.subarray(i, i + 4096));
@@ -762,7 +762,7 @@ function phoneScreen({ language, token, unauthorized, sign, input }) {
     const at = computer || "PC";
     switch (reason) {
       case "off": return [word("Xem màn hình đang tắt", "Screen viewing is off"),
-        word(`Trên ${at}, mở StatHop → Điều khiển từ xa và bật Xem màn hình.`, `On ${at}, open StatHop → Remote control and switch on View screen.`)];
+        word(`Trên ${at}, mở Remo-Stu → Điều khiển từ xa và bật Xem màn hình.`, `On ${at}, open Remo-Stu → Remote control and switch on View screen.`)];
       case "denied": return [word("Máy tính đã từ chối", "The PC refused"), word("Bạn có thể hỏi lại nếu bấm nhầm.", "You can ask again if that was a mistake.")];
       case "expired": return [word("Không ai trả lời trên máy tính", "Nobody answered on the PC"), word("Hãy đến gần máy tính, rồi hỏi lại và bấm Cho phép.", "Go to the PC, ask again and choose Allow.")];
       case "idle": return [word("Đã dừng vì không có thao tác", "Stopped because nobody touched it"), word("Bạn đổi thời gian này trong Điều khiển từ xa trên máy tính.", "Change this time under Remote control on the PC.")];

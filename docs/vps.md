@@ -2,16 +2,16 @@
 
 [Tiếng Việt](vps.vi.md)
 
-StatHop on Windows shows the CPU, RAM, disk, network speed and latency of your servers, on the PC and on the phone. An IP address alone is not enough. Two things have to be ready:
+Remo-Stu on Windows shows the CPU, RAM, disk, network speed and latency of your servers, on the PC and on the phone. An IP address alone is not enough. Two things have to be ready:
 
-- **An SSH key.** StatHop signs in with the key on your PC and has no field for a password.
-- **Prometheus and Node Exporter on the server.** Node Exporter measures the server, Prometheus keeps the numbers, and StatHop reads them through SSH.
+- **An SSH key.** Remo-Stu signs in with the key on your PC and has no field for a password.
+- **Prometheus and Node Exporter on the server.** Node Exporter measures the server, Prometheus keeps the numbers, and Remo-Stu reads them through SSH.
 
 | Step | Where | What |
 | --- | --- | --- |
 | [1](#1-give-the-server-your-ssh-key) | PowerShell on the PC | Give the server your SSH key |
 | [2](#2-install-the-monitoring-tools) | The server | Install the monitoring tools |
-| [3](#3-add-the-server-to-stathop) | StatHop | Add the server |
+| [3](#3-add-the-server-to-stathop) | Remo-Stu | Add the server |
 
 In every command, replace `USER` with your account on the server, often `root`, and `SERVER_IP` with its address. If SSH does not use port 22, write `ssh -p PORT` in place of `ssh`.
 
@@ -23,7 +23,7 @@ Open **PowerShell** on the PC and create a key. If you already have one, this co
 if (!(Test-Path "$env:USERPROFILE\.ssh\id_ed25519.pub")) { ssh-keygen -t ed25519 }
 ```
 
-Press Enter at every question. Leave the passphrase empty, because StatHop cannot type it. Whoever can use this key can sign in to your server, so keep the file on your PC. If you want a passphrase, add the key to `ssh-agent`.
+Press Enter at every question. Leave the passphrase empty, because Remo-Stu cannot type it. Whoever can use this key can sign in to your server, so keep the file on your PC. If you want a passphrase, add the key to `ssh-agent`.
 
 Send the key to the server:
 
@@ -39,7 +39,7 @@ Check that it works:
 ssh -o BatchMode=yes USER@SERVER_IP "echo OK"
 ```
 
-You should see `OK` without a question. StatHop cannot connect before this works.
+You should see `OK` without a question. Remo-Stu cannot connect before this works.
 
 ## 2. Install the monitoring tools
 
@@ -95,7 +95,7 @@ It adds two small services and does not change your apps, databases, containers 
 
 On an important server, make a snapshot first.
 
-## 3. Add the server to StatHop
+## 3. Add the server to Remo-Stu
 
 1. Open **Data sources** and find **Remote VPS**.
 2. Choose **Add VPS** first. The form may show a server that you saved before, and saving would then change that server.
@@ -108,11 +108,11 @@ The server is ready when its status is **Online**:
 
 ![Server list with one server online, its CPU, RAM and ping](images/vps/connected-en.png)
 
-StatHop reads the server every minute. Repeat the three steps for each new server. The key from step 1 can be used for all of them.
+Remo-Stu reads the server every minute. Repeat the three steps for each new server. The key from step 1 can be used for all of them.
 
 ## If it does not connect
 
-StatHop shows the reason under the form.
+Remo-Stu shows the reason under the form.
 
 | Message | What to do |
 | --- | --- |
@@ -127,7 +127,7 @@ StatHop shows the reason under the form.
 
 ## The server already has Prometheus
 
-StatHop can use it when:
+Remo-Stu can use it when:
 
 - the job of Node Exporter is called `node-exporter`. Packages often call it `node`. Change `job_name` in `prometheus.yml` and restart Prometheus.
 - this job measures exactly one server.
@@ -143,7 +143,7 @@ Make a tunnel in PowerShell, type the password and keep the window open:
 ssh -N -L 127.0.0.1:19090:127.0.0.1:9090 USER@SERVER_IP
 ```
 
-In StatHop choose **Add VPS → Advanced options → Use forwarded port on PC** and enter `19090` under **PC port**. The numbers stop when you close the window.
+In Remo-Stu choose **Add VPS → Advanced options → Use forwarded port on PC** and enter `19090` under **PC port**. The numbers stop when you close the window.
 
 ## Remove the monitoring tools
 
@@ -151,4 +151,4 @@ In StatHop choose **Add VPS → Advanced options → Use forwarded port on PC** 
 sudo apt purge prometheus prometheus-node-exporter
 ```
 
-This also deletes the collected numbers. In StatHop, choose **Edit** next to the server, then **Remove VPS**.
+This also deletes the collected numbers. In Remo-Stu, choose **Edit** next to the server, then **Remove VPS**.

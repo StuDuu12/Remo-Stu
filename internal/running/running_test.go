@@ -88,13 +88,13 @@ func TestOnlyWhatAPersonStartedIsShown(t *testing.T) {
 		run(60, 10, 100, "claude.exe", ""), run(61, 60, 100, "cmd.exe", `cmd /c npx -y some-mcp`), run(62, 61, 100, "node.exe", `node some-mcp\index.js`), // a helper
 		run(70, 10, 500, "node.exe", `"C:\Program Files\Adobe\node.exe" "C:\Program Files\Adobe\js\main.js"`), // a helper
 		run(80, 10, 5, "cmd.exe", `cmd /c ""D:\backup.bat" "`), run(81, 80, 5, "robocopy.exe", ""),
-		run(self, 10, 700, "StatHop.exe", ""), run(901, self, 1, "node.exe", `node usage.js`),
+		run(self, 10, 700, "Remo-Stu.exe", ""), run(901, self, 1, "node.exe", `node usage.js`),
 		run(90, 10, 60, "pycharm64.exe", ""), run(91, 90, 2, "python.exe", `python bot.py`),
 		run(95, 22, 3, "notepad.exe", ""), // a window, though it came from a terminal
 	}
 	windows := []window{
 		{20, "npm run dev", "CASCADIA_HOSTING_WINDOW_CLASS"}, {50, "● main.go - web - Visual Studio Code", "Chrome_WidgetWin_1"}, {50, "docs - Visual Studio Code", "Chrome_WidgetWin_1"},
-		{95, "*mật khẩu.txt - Notepad", "Notepad"}, {10, "Tải xuống", "CabinetWClass"}, {self, "StatHop", "x"}, {90, "bot – bot.py", "SunAwtFrame"}, {30, "cmd", "ConsoleWindowClass"},
+		{95, "*mật khẩu.txt - Notepad", "Notepad"}, {10, "Tải xuống", "CabinetWClass"}, {self, "Remo-Stu", "x"}, {90, "bot – bot.py", "SunAwtFrame"}, {30, "cmd", "ConsoleWindowClass"},
 	}
 	r := analyze(processes, windows, self, now)
 	want := "Node.js:npm run dev, :ffmpeg, Python:nightly.py, Python:train.py, Command Prompt:backup.bat, Python:bot.py"

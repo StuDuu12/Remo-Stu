@@ -43,12 +43,12 @@ func (d *desktop) openLog(dir string) {
 		crash.Close()
 	}
 	version := windows.RtlGetVersion()
-	log.Info("StatHop started", "version", updates.Version, "windows", version.BuildNumber)
+	log.Info("Remo-Stu started", "version", updates.Version, "windows", version.BuildNumber)
 }
 
 func (d *desktop) closeLog() {
 	if d.logs.closer != nil {
-		d.logger().Info("StatHop closed")
+		d.logger().Info("Remo-Stu closed")
 		_ = debug.SetCrashOutput(nil, debug.CrashOptions{})
 		d.logs.closer.Close()
 	}
